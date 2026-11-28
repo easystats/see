@@ -123,6 +123,8 @@ print.see_performance_pp_check <- function(
 ) {
   orig_x <- x
   check_range <- isTRUE(attributes(x)$check_range)
+  x_limits <- .default_value(x, "x_limits", x_limits)
+  type <- .default_value(x, "type", type, missing(type))
 
   # handle alias
   dots <- list(...)
@@ -175,9 +177,10 @@ plot.see_performance_pp_check <- function(
   x_limits = NULL,
   ...
 ) {
+  orig_x <- x
   check_range <- isTRUE(attributes(x)$check_range)
   x_limits <- .default_value(x, "x_limits", x_limits)
-  type <- .default_value(x, "type", type)
+  type <- .default_value(x, "type", type, missing(type))
 
   # handle alias
   dots <- list(...)
@@ -204,7 +207,7 @@ plot.see_performance_pp_check <- function(
 
   # Combine with range plot if requested, otherwise return just p1
   if (isTRUE(check_range)) {
-    p2 <- .plot_pp_check_range(x, size_bar, colors = colors)
+    p2 <- .plot_pp_check_range(orig_x, size_bar, colors = colors)
     plots(p1, p2)
   } else {
     p1
@@ -230,7 +233,6 @@ plot.see_performance_pp_check <- function(
   ...
 ) {
   # Save original object for the range plot
-  plot_type <- attributes(x)$type
   is_stan <- attributes(x)$is_stan
 
   theme <- .set_default_theme(
@@ -243,19 +245,10 @@ plot.see_performance_pp_check <- function(
   )
 
   # Validate and set the plot type
-  if (
-    missing(type) &&
-      !is.null(plot_type) &&
-      plot_type %in%
-        c("density", "discrete_dots", "discrete_interval", "discrete_both")
-  ) {
-    type <- plot_type
-  } else {
-    type <- insight::validate_argument(
-      type,
-      c("density", "discrete_dots", "discrete_interval", "discrete_both")
-    )
-  }
+  type <- insight::validate_argument(
+    type,
+    c("density", "discrete_dots", "discrete_interval", "discrete_both")
+  )
 
   # Ensure the data is prepared for plotting
   if (!inherits(x, "data_plot")) {

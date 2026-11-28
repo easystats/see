@@ -285,6 +285,9 @@
 
 
 # extract default value from attribute, or set default if NULL
-.default_value <- function(x, value, default = NULL) {
+.default_value <- function(x, value, default = NULL, default_missing = TRUE) {
+  if (isFALSE(default_missing) && !is.null(default)) {
+    return(default)
+  }
   attr(x, value, exact = TRUE) %||% default
 }
