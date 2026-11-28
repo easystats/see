@@ -150,7 +150,7 @@ print.see_performance_pp_check <- function(
 
   # Build and append range plot if requested
   if (isTRUE(check_range)) {
-    p2 <- .plot_pp_check_range(orig_x, size_bar, colors = colors)
+    p2 <- .plot_pp_check_range(x, size_bar, colors = colors)
     graphics::plot(plots(p1, p2, n_columns = 1))
   } else {
     suppressWarnings(graphics::plot(p1))
@@ -177,7 +177,6 @@ plot.see_performance_pp_check <- function(
   x_limits = NULL,
   ...
 ) {
-  orig_x <- x
   check_range <- isTRUE(attributes(x)$check_range)
   x_limits <- .default_value(x, "x_limits", x_limits)
   type <- .default_value(x, "type", type, missing(type))
@@ -207,7 +206,7 @@ plot.see_performance_pp_check <- function(
 
   # Combine with range plot if requested, otherwise return just p1
   if (isTRUE(check_range)) {
-    p2 <- .plot_pp_check_range(orig_x, size_bar, colors = colors)
+    p2 <- .plot_pp_check_range(x, size_bar, colors = colors)
     plots(p1, p2)
   } else {
     p1
