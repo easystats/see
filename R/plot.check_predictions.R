@@ -16,8 +16,6 @@ data_plot.performance_pp_check <- function(x, type = "density", ...) {
     return(x)
   }
 
-  columns <- colnames(x)
-
   # 2. Prepare ordinal models --------------------------------------------------
   # For ordinal models, the simulated response might be numeric, while the
   # original response is an ordered factor. We fix the simulations to match here.
@@ -46,7 +44,7 @@ data_plot.performance_pp_check <- function(x, type = "density", ...) {
   dataplot$key[dataplot$key == "y"] <- "Observed data"
 
   # Create a grouping variable tying the long rows back to original columns
-  dataplot$grp <- rep(seq_len(nrow(x)), each = ncol(x))
+  dataplot$grp <- rep(seq_len(ncol(x)), times = nrow(x))
 
   # 4. Attach metadata ---------------------------------------------------------
   attr(dataplot, "info") <- list(
