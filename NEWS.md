@@ -1,6 +1,36 @@
 # see (devel)
 
+## Changes
+
+* `plot()` for `check_model()` now prints a message when a row or column of
+  panels gets less than one inch of plot area on the graphics device. This
+  happens, for example, in the default 7 x 5 inch figures of Quarto and
+  R Markdown HTML documents. The message gives the figure size at which the
+  panels fit (easystats/performance#638).
+
+* New `geom_raincloud()` draws a raincloud plot. For each group, it draws a
+  half violin, the median with 66% and 95% quantile intervals, and the raw
+  observations as jittered points on the other side. Its `shade` argument
+  shades quantile intervals behind the points, for example
+  `shade = c(0.5, 0.8, 0.95)`. It needs the *ggdist* package (#135).
+
+* New `geom_lightbeam()` to draw the beams of lighthouse plots. `plot()` for
+  `modelbased::estimate_contrasts()` now uses it (#135).
+
+* Improved computation speed of `plot.check_predictions()` for discrete count
+  data with a large number of iterations.
+
 ## Bug fixes
+
+* `plot.check_predictions()` no longer plots observed data points with zero
+  counts when `type` is set to a discrete option (`"discrete_dots"`,
+  `"discrete_intervals"`, or `"discrete_both"`), preventing misleading visual
+  overlaps with extreme predicted values. Furthermore, rare predicted counts
+  whose median and confidence interval are zero are now visually distinguished
+  using smaller, semi-transparent points.
+
+* `plot.check_predictions()` no longer overrides the `type` option
+  (`"discrete_dots"`, `"discrete_intervals"`, or `"discrete_both"`).
 
 * `check_model()` plots now use the `base_size`, `size_title` and
   `size_axis_title` arguments of `performance::check_model()`. Before, these
@@ -40,25 +70,6 @@
   these plots were wrong, and some plots warned that "longer object length
   is not a multiple of shorter object length". The plots now use all prior
   rows (#494).
-
-## Changes
-
-* `plot()` for `check_model()` now prints a message when a row or column of
-  panels gets less than one inch of plot area on the graphics device. This
-  happens, for example, in the default 7 x 5 inch figures of Quarto and
-  R Markdown HTML documents. The message gives the figure size at which the
-  panels fit (easystats/performance#638).
-
-* New `geom_raincloud()` draws a raincloud plot. For each group, it draws a
-  half violin, the median with 66% and 95% quantile intervals, and the raw
-  observations as jittered points on the other side. Its `shade` argument
-  shades quantile intervals behind the points, for example
-  `shade = c(0.5, 0.8, 0.95)`. It needs the *ggdist* package (#135).
-
-* New `geom_lightbeam()` to draw the beams of lighthouse plots. `plot()` for
-  `modelbased::estimate_contrasts()` now uses it (#135).
-
-## Bug fixes
 
 * `geom_violindot()` now works when only `y` (or only `x`) is mapped.
 
