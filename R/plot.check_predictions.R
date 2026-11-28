@@ -46,7 +46,7 @@ data_plot.performance_pp_check <- function(x, type = "density", ...) {
   dataplot$key[dataplot$key == "y"] <- "Observed data"
 
   # Create a grouping variable tying the long rows back to original columns
-  dataplot$grp <- rep(seq_len(ncol(x)), each = nrow(x))
+  dataplot$grp <- rep(seq_len(nrow(x)), each = ncol(x))
 
   # 4. Attach metadata ---------------------------------------------------------
   attr(dataplot, "info") <- list(
