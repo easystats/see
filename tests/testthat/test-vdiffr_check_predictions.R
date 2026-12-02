@@ -71,6 +71,66 @@ test_that("check_predicions - type and x_limits arguments work", {
       x_limits = c(0, 20)
     ))
   )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-1",
+    fig = plot(performance::check_predictions(
+      quine.nb1,
+      x_limits = c(0, 20),
+      type = "discrete_dots"
+    ))
+  )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-2",
+    fig = plot(performance::check_predictions(
+      quine.nb1,
+      x_limits = c(0, 20),
+      type = "discrete_both"
+    ))
+  )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-3",
+    fig = plot(performance::check_predictions(
+      quine.nb1,
+      x_limits = c(0, 20),
+      type = "discrete_interval"
+    ))
+  )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-4",
+    fig = plot(
+      performance::check_predictions(
+        quine.nb1,
+        x_limits = c(0, 20)
+      ),
+      type = "discrete_dots"
+    )
+  )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-5",
+    fig = plot(
+      performance::check_predictions(
+        quine.nb1,
+        x_limits = c(0, 20)
+      ),
+      type = "discrete_both"
+    )
+  )
+
+  expect_doppelganger_with_seed(
+    title = "check_predicions_xlim_2, type-6",
+    fig = plot(
+      performance::check_predictions(
+        quine.nb1,
+        x_limits = c(0, 20)
+      ),
+      type = "discrete_interval"
+    )
+  )
 })
 
 test_that("check_predictions, brms-wiener", {

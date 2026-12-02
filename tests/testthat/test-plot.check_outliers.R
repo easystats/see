@@ -17,7 +17,7 @@ test_that("`plot.see_check_outliers()` works", {
   )
 
   skip_if_not_installed("ggrepel")
-  skip_on_os("linux")
+  # skip_on_os("linux")
 
   set.seed(123)
   vdiffr::expect_doppelganger(

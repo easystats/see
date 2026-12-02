@@ -14,6 +14,7 @@ test_that("`plot.see_performance_roc()` works", {
 
   vdiffr::expect_doppelganger(
     title = "plot.see_performance_roc() works",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
