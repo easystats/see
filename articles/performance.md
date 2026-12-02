@@ -336,7 +336,7 @@ check will not be shown in the visual check.
 
 \
 [`check_autocorrelation`](https://easystats.github.io/performance/reference/check_autocorrelation.html)`(`[`lm`](https://rdrr.io/r/stats/lm.html)`(``formula ``=`` ``wt`` ``~`` ``mpg``, data ``=`` ``mtcars``)``)`\
-`#> Warning: Autocorrelated residuals detected (p = 0.006).`
+`#> Warning: Autocorrelated residuals detected (p = 0.008).`
 
 ## Compare Model Performances
 
