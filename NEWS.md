@@ -71,6 +71,30 @@
   is not a multiple of shorter object length". The plots now use all prior
   rows (#494).
 
+* `plot()` for `bayesfactor_models` objects with `n_pies = "many"` and `value =
+  "probability"` now labels pie slices with their pairwise posterior
+  probabilities (`BF / (1 + BF)`) instead of overall posterior probabilities,
+  matching the actual slice proportions.
+
+## Changes
+
+* `plot()` for `check_model()` now prints a message when a row or column of
+  panels gets less than one inch of plot area on the graphics device. This
+  happens, for example, in the default 7 x 5 inch figures of Quarto and
+  R Markdown HTML documents. The message gives the figure size at which the
+  panels fit (easystats/performance#638).
+
+* New `geom_raincloud()` draws a raincloud plot. For each group, it draws a
+  half violin, the median with 66% and 95% quantile intervals, and the raw
+  observations as jittered points on the other side. Its `shade` argument
+  shades quantile intervals behind the points, for example
+  `shade = c(0.5, 0.8, 0.95)`. It needs the *ggdist* package (#135).
+
+* New `geom_lightbeam()` to draw the beams of lighthouse plots. `plot()` for
+  `modelbased::estimate_contrasts()` now uses it (#135).
+
+## Bug fixes
+
 * `geom_violindot()` now works when only `y` (or only `x`) is mapped.
 
 * `position` in `geom_violindot()` now sets the position of the half violins,
