@@ -123,7 +123,7 @@ print.see_performance_pp_check <- function(
 ) {
   orig_x <- x
   check_range <- isTRUE(attributes(x)$check_range)
-  x_limits <- .default_value(x, "x_limits", x_limits)
+  x_limits <- .default_value(x, "x_limits", x_limits, missing(x_limits))
   type <- .default_value(x, "type", type, missing(type))
 
   # handle alias
