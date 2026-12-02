@@ -41,6 +41,11 @@
   is not a multiple of shorter object length". The plots now use all prior
   rows (#494).
 
+* `plot()` for `bayesfactor_models` objects with `n_pies = "many"` and `value =
+  "probability"` now labels pie slices with their pairwise posterior
+  probabilities (`BF / (1 + BF)`) instead of overall posterior probabilities,
+  matching the actual slice proportions.
+
 ## Changes
 
 * `plot()` for `check_model()` now prints a message when a row or column of
