@@ -45,6 +45,9 @@
   The documented palette `"black_first_original"` now exists as well; before,
   only `"black_original"` worked.
 
+- Bayesian equivalence plots estimate each density from the full posterior
+  before clipping its ridge to the reported interval (#22).
+
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
   reference (easystats/performance#807).
