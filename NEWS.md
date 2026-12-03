@@ -22,6 +22,9 @@
 
 ## Bug fixes
 
+- `plot()` for `bayestestR::point_estimate()` separates the estimation labels
+  vertically so nearby estimates remain readable (#41).
+
 - `plot.check_predictions()` no longer plots observed data points with zero
   counts when `type` is set to a discrete option (`"discrete_dots"`,
   `"discrete_intervals"`, or `"discrete_both"`), preventing misleading visual
