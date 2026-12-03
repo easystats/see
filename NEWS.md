@@ -2,6 +2,9 @@
 
 ## Changes
 
+- Effect size equivalence plots can distinguish decisions in grayscale with
+  `plot(..., show_shapes = TRUE)` (#253).
+
 - `plot()` for `check_model()` now prints a message when a row or column of
   panels gets less than one inch of plot area on the graphics device. This
   happens, for example, in the default 7 x 5 inch figures of Quarto and
