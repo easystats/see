@@ -69,7 +69,8 @@ plot.see_performance_simres <- function(
   }
 
   # prepare arguments, based on transformation
-  if (is.null(transform)) {
+  is_uniform <- is.null(transform)
+  if (is_uniform) {
     res <- stats::residuals(x)
     dp <- list(min = 0, max = 1, lower.tail = TRUE, log.p = FALSE)
     dp_band <- list(min = 0, max = 1)
@@ -110,6 +111,7 @@ plot.see_performance_simres <- function(
         distribution = dfun,
         dparams = dp_band,
         alpha = alpha,
+        identity = is_uniform,
         detrend = detrend
       ),
       qqplotr::stat_qq_line(
@@ -117,6 +119,7 @@ plot.see_performance_simres <- function(
         dparams = dp,
         linewidth = size_line,
         colour = colors[1],
+        identity = is_uniform,
         detrend = detrend
       ),
       qqplotr::stat_qq_point(
@@ -125,6 +128,7 @@ plot.see_performance_simres <- function(
         size = size_point,
         alpha = alpha_dot,
         colour = colors[2],
+        identity = is_uniform,
         detrend = detrend
       )
     )
@@ -135,6 +139,22 @@ plot.see_performance_simres <- function(
     }
   } else {
     insight::format_alert("For confidence bands, please install `qqplotr`.")
+    reference_line <- if (is_uniform) {
+      ggplot2::geom_abline(
+        intercept = 0,
+        slope = 1,
+        linewidth = size_line,
+        colour = colors[1]
+      )
+    } else {
+      ggplot2::geom_qq_line(
+        linewidth = size_line,
+        colour = colors[1],
+        na.rm = TRUE,
+        distribution = dfun,
+        dparams = dp
+      )
+    }
     qq_stuff <- list(
       ggplot2::geom_qq(
         shape = 16,
@@ -144,18 +164,12 @@ plot.see_performance_simres <- function(
         size = size_point,
         colour = colors[2]
       ),
-      ggplot2::geom_qq_line(
-        linewidth = size_line,
-        colour = colors[1],
-        na.rm = TRUE,
-        distribution = dfun,
-        dparams = dp
-      )
+      reference_line
     )
     y_lab <- "Sample Quantiles"
   }
 
-  if (is.null(transform)) {
+  if (is_uniform) {
     p_title <- "Distribution of Quantile Residuals"
     p_x <- "Standard Uniform Distribution Quantiles"
   } else if (identical(transform, stats::qnorm)) {
