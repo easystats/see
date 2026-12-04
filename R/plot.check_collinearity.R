@@ -230,7 +230,7 @@ plot.see_check_collinearity <- function(
           expression(atop(
             "Variance Inflation",
             "Factor (" *
-              plain(GVIF)^{
+              plain(GVIF)^{ # nolint: unnecessary_nesting_linter (plotmath grouping)
                 1 / plain(df)
               } *
               ", log-scaled)"
@@ -238,7 +238,7 @@ plot.see_check_collinearity <- function(
         } else {
           expression(
             "Variance Inflation Factor (" *
-              plain(GVIF)^{
+              plain(GVIF)^{ # nolint: unnecessary_nesting_linter (plotmath grouping)
                 1 / plain(df)
               } *
               ", log-scaled)"

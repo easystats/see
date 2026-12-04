@@ -50,9 +50,9 @@
 
 # the check_model() panel reads the intervals from attr(x$VIF, "CI")
 .vif_check_model <- function(model, ci) {
-  cm <- performance::check_model(model, check = "vif", panel = FALSE)
-  attr(cm$VIF, "CI") <- ci
-  cm
+  model_checks <- performance::check_model(model, check = "vif", panel = FALSE)
+  attr(model_checks$VIF, "CI") <- ci
+  model_checks
 }
 
 # the plot reads the VIFs from the stored copy in attr(x, "data")
