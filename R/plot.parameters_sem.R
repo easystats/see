@@ -38,11 +38,12 @@ data_plot.parameters_sem <- function(
     edges$Component == "Loading",
     "From"
   ])
+  loading_nodes <- unique(edges$from[edges$Component == "Loading"])
 
   edges <- edges[
     tolower(edges$Component) %in%
       component &
-      edges$from != edges$to &
+      (edges$Component == "Mean" | edges$from != edges$to) &
       edges$Coefficient_abs >= threshold_coefficient &
       edges$p < threshold_p,
   ]
@@ -67,7 +68,7 @@ data_plot.parameters_sem <- function(
   mean_node <- NULL
   is_mean <- edges$Component == "Mean"
   if (any(is_mean)) {
-    node_names <- unique(c(edges$from, edges$to))
+    node_names <- unique(c(edges$from[!is_mean], edges$to))
     mean_node <- make.unique(c(node_names, "1"))[length(node_names) + 1L]
     edges$from[is_mean] <- mean_node
   }
@@ -105,16 +106,15 @@ data_plot.parameters_sem <- function(
   edges <- edges[colSums(!is.na(edges)) > 0L]
 
   # Identify nodes
-  if ("loading" %in% type && "Loading" %in% edges$Component) {
-    # after the reversal above, latent factors are in "from"
-    latent_nodes <- data.frame(
-      Name = unique(as.character(edges[edges$Component == "Loading", "from"])),
-      Latent = TRUE,
-      stringsAsFactors = FALSE
-    )
-  } else {
-    latent_nodes <- NULL
+  latent_names <- intersect(edges$to[is_mean], loading_nodes)
+  if ("loading" %in% type) {
+    latent_names <- union(edges$from[edges$Component == "Loading"], latent_names)
   }
+  latent_nodes <- data.frame(
+    Name = latent_names,
+    Latent = rep(TRUE, length(latent_names)),
+    stringsAsFactors = FALSE
+  )
 
   manifest_nodes <- data.frame(
     Name = unique(c(edges$from, edges$to)),

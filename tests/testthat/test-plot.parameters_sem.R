@@ -49,6 +49,10 @@ test_that("SEM plot data includes paths from the constant to the means", {
 
 test_that("the SEM constant node does not replace a variable named 1", {
   params <- cfa_params(meanstructure = TRUE, component = "mean")
+  params$From[] <- "1"
+  ordinary <- data_plot(params, component = "mean", ci = FALSE)
+  expect_identical(attr(ordinary, "mean_node"), "1")
+
   params$To[[1]] <- "1"
   dp <- data_plot(params, component = "mean", ci = FALSE)
 
@@ -56,6 +60,22 @@ test_that("the SEM constant node does not replace a variable named 1", {
   expect_false(identical(attr(dp, "mean_node"), "1"))
   expect_identical(dp$edges$to[[1]], "1")
 })
+
+test_that("mean-only SEM plots retain estimated latent means as latent nodes", {
+  model <- lavaan::cfa(
+    "visual =~ x1 + x2 + x3
+     x1 ~ 0*1
+     visual ~ 1",
+    data = lavaan::HolzingerSwineford1939,
+    meanstructure = TRUE
+  )
+  params <- parameters::model_parameters(model, component = c("loading", "mean"))
+  dp <- data_plot(params, component = "mean", ci = FALSE)
+
+  expect_setequal(dp$nodes$Name[dp$nodes$Latent], "visual")
+  expect_setequal(dp$nodes$Name[!dp$nodes$Latent], c("1", "x1", "x2", "x3"))
+})
+
 
 test_that("SEM plots show the means as paths from a triangle labelled 1", {
   skip_if_not_installed("ggraph")
