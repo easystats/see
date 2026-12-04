@@ -39,7 +39,7 @@ test_that("SEM plot data includes paths from the constant to the means", {
   expect_true(mean_node %in% dp$nodes$Name)
   expect_identical(mean_paths$from, rep(mean_node, nrow(means)))
   expect_identical(mean_paths$to, means$To)
-  expect_equal(mean_paths$Coefficient, means$Coefficient)
+  expect_identical(mean_paths$Coefficient, means$Coefficient)
 
   no_means <- data_plot(params, component = "loading")
   expect_null(attr(no_means, "mean_node"))
