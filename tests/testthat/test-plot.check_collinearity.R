@@ -93,6 +93,23 @@ test_that("`plot.see_check_collinearity()` works", {
 })
 
 
+test_that("collinearity plots describe the plotted VIF bands", {
+  cc <- .with_vif(.vif_mtcars(), 1:4, vif = c(5, 10, 4.9, NA_real_))
+  expect_match(
+    ggplot2::get_alt_text(plot(cc)),
+    "below 5 for 1, from 5 to under 10 for 1, and 10 or higher for 1",
+    fixed = TRUE
+  )
+
+  model <- .vif_check_model(.vif_mtcars_model(), .vif_mtcars_ci)
+  expect_match(
+    ggplot2::get_alt_text(plot(model)$VIF),
+    "below 5 for 1, from 5 to under 10 for 3, and 10 or higher for 0",
+    fixed = TRUE
+  )
+})
+
+
 test_that("plot of VIF intervals running off the top has a caption", {
   cc <- .vif_inf()
   expect_identical(plot(cc)$labels$caption, .vif_inf_caption)

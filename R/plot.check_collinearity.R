@@ -2,7 +2,10 @@
 #'
 #' The `plot()` method for the `performance::check_collinearity()` function.
 #'
-#' @details If a term with a VIF below 2 has an upper confidence limit that is
+#' @details The plot includes alternative text that reports how many plotted
+#' terms fall in each VIF band.
+#'
+#' If a term with a VIF below 2 has an upper confidence limit that is
 #' infinite or above the top of the plot, the plot has a caption. The caption
 #' says that the interval formula fails near VIF = 1, and that this is not
 #' high collinearity.
@@ -136,6 +139,14 @@ plot.see_check_collinearity <- function(
 
   # make sure legend is properly sorted
   x$group <- factor(x$group, levels = c("low", "moderate", "high"))
+  band_counts <- table(x$group[stats::complete.cases(x[c("x", "y")])])
+  alt <- sprintf(
+    paste(
+      "Collinearity plot. Variance inflation factors are below 5 for %d,",
+      "from 5 to under 10 for %d, and 10 or higher for %d of the plotted terms."
+    ),
+    band_counts[1], band_counts[2], band_counts[3]
+  )
   levels(x$group) <- c("Low (< 5)", "Moderate (< 10)", "High (\u2265 10)")
   names(colors) <- c("Low (< 5)", "Moderate (< 10)", "High (\u2265 10)")
 
@@ -240,7 +251,8 @@ plot.see_check_collinearity <- function(
           sep = ifelse(is_check_model, "\n", " ")
         )
       },
-      caption = caption
+      caption = caption,
+      alt = alt
     ) +
     ggplot2::scale_color_manual(
       values = colors,

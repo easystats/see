@@ -2,6 +2,9 @@
 
 ## Changes
 
+- Collinearity plots include alternative text that summarizes how many terms
+  fall in each VIF band (#127).
+
 - `plot()` for `check_model()` now prints a message when a row or column of
   panels gets less than one inch of plot area on the graphics device. This
   happens, for example, in the default 7 x 5 inch figures of Quarto and
