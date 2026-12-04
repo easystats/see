@@ -27,7 +27,7 @@
 \method{plot}{see_parameters_sem}(
   x,
   data = NULL,
-  component = c("regression", "correlation", "loading"),
+  component = c("regression", "correlation", "loading", "mean"),
   type = component,
   threshold_coefficient = NULL,
   threshold_p = NULL,
@@ -95,7 +95,8 @@ plotted on a log scale? (default: \code{FALSE})}
 statistical model.}
 
 \item{component}{Character indicating which component of the model should be
-plotted.}
+plotted. In SEM plots, \code{"mean"} draws the means and intercepts supplied in
+\code{x} as paths from a triangle labelled \code{1}.}
 
 \item{threshold_coefficient}{Numeric, threshold at which value coefficients will be displayed.}
 

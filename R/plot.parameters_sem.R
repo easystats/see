@@ -2,7 +2,7 @@
 data_plot.parameters_sem <- function(
   x,
   data = NULL,
-  component = c("regression", "correlation", "loading"),
+  component = c("regression", "correlation", "loading", "mean"),
   type = component,
   threshold_coefficient = NULL,
   threshold_p = NULL,
@@ -49,7 +49,7 @@ data_plot.parameters_sem <- function(
 
   if (nrow(edges) == 0L) {
     available <- intersect(
-      c("regression", "correlation", "loading"),
+      c("regression", "correlation", "loading", "mean"),
       tolower(x$Component)
     )
     insight::format_error(
@@ -61,6 +61,15 @@ data_plot.parameters_sem <- function(
         "."
       )
     )
+  }
+
+  # The mean paths share a constant node that does not appear in the model.
+  mean_node <- NULL
+  is_mean <- edges$Component == "Mean"
+  if (any(is_mean)) {
+    node_names <- unique(c(edges$from, edges$to))
+    mean_node <- make.unique(c(node_names, "1"))[length(node_names) + 1L]
+    edges$from[is_mean] <- mean_node
   }
 
   edges$Coefficient_abs <- NULL
@@ -118,6 +127,7 @@ data_plot.parameters_sem <- function(
   nodes <- rbind(manifest_nodes, latent_nodes)
 
   dataplot <- list(edges = edges, nodes = nodes)
+  attr(dataplot, "mean_node") <- mean_node
   class(dataplot) <- c("data_plot", "see_parameters_sem", class(dataplot))
   dataplot
 }
@@ -133,7 +143,7 @@ data_plot.parameters_sem <- function(
 plot.see_parameters_sem <- function(
   x,
   data = NULL,
-  component = c("regression", "correlation", "loading"),
+  component = c("regression", "correlation", "loading", "mean"),
   type = component,
   threshold_coefficient = NULL,
   threshold_p = NULL,
@@ -201,13 +211,18 @@ plot.see_parameters_sem <- function(
       )
   }
 
-  # Plot regressions
-  if ("regression" %in% component && "Regression" %in% x$edges$Component) {
+  # Plot regressions and mean paths
+  line_components <- intersect(component, c("regression", "mean"))
+  if (any(tolower(x$edges$Component) %in% line_components)) {
     p <- p +
       ggraph::geom_edge_link(
         aes(
-          alpha = as.numeric(.data$Component == "Regression"),
-          label = .data$Label_Regression,
+          alpha = as.numeric(tolower(.data$Component) %in% line_components),
+          label = ifelse(
+            tolower(.data$Component) %in% line_components,
+            .data$Label,
+            ""
+          ),
           color = .data$Coefficient
         ),
         label_dodge = unit(2, "mm"),
@@ -220,12 +235,18 @@ plot.see_parameters_sem <- function(
       )
   }
 
+  mean_node <- attr(x, "mean_node", exact = TRUE)
   p <- p +
     ggraph::geom_node_point(
-      aes(colour = .data$Latent, shape = .data$Latent),
+      aes(
+        colour = .data$Latent,
+        shape = ifelse(.data$Name %in% mean_node, "Mean", .data$Latent)
+      ),
       size = size_point
     ) +
-    ggraph::geom_node_text(aes(label = .data$Name)) +
+    ggraph::geom_node_text(
+      aes(label = ifelse(.data$Name %in% mean_node, "1", .data$Name))
+    ) +
     ggraph::scale_edge_colour_gradient2(
       guide = "none",
       high = "#4CAF50",
@@ -233,7 +254,7 @@ plot.see_parameters_sem <- function(
       low = "#E91E63"
     ) +
     scale_alpha(guide = "none", range = c(0, 1)) +
-    scale_shape_manual(values = c(`FALSE` = 15, `TRUE` = 19)) +
+    scale_shape_manual(values = c(`FALSE` = 15, `TRUE` = 19, Mean = 2)) +
     ggraph::scale_edge_alpha(guide = "none", range = c(0, 1)) +
     scale_x_continuous(expand = expansion(c(0.10, 0.10))) +
     scale_y_continuous(expand = expansion(c(0.10, 0.10))) +
