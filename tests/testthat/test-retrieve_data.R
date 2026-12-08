@@ -330,7 +330,7 @@ test_that("plot() finds a function-local model named `x`, `data` or `obj_name`",
     plot(bayestestR::p_direction(x))
   })
   plot_data <- as_user_fn(function(model_value) {
-    data <- model_value
+    data <- model_value # nolint: object_overwrite_linter.
     plot(bayestestR::p_direction(data))
   })
   plot_obj_name <- as_user_fn(function(model_value) {
