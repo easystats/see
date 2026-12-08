@@ -153,14 +153,15 @@ add_plot_attributes <- function(x) {
   # a long deparsed list, such as in `describe_distribution(list(...))`, is
   # stored as several strings, which is no object name
   if (!is.null(obj_name) && length(obj_name) == 1L) {
-    # first try, parent frame
-    dat <- tryCatch(
-      get(obj_name, envir = parent.frame()),
-      error = function(e) NULL
-    )
+    # first try, the calling functions. Frames of this package are skipped,
+    # because their arguments, such as `x` and `data`, are no user objects.
+    # The same holds for the result itself, which other plot methods and
+    # generics hold as `x`. A model in a calling function wins over a global
+    # object of the same name.
+    dat <- .dynGet(obj_name, ifnotfound = NULL, skip_own = TRUE, reject = x)
 
     if (is.null(dat)) {
-      # second try, global env
+      # second try, global env and the search path
       dat <- tryCatch(
         get(obj_name, envir = globalenv()),
         error = function(e) NULL
@@ -170,11 +171,6 @@ add_plot_attributes <- function(x) {
 
   if (is.null(dat)) {
     dat <- attr(x, "data", exact = TRUE)
-  }
-
-  if (is.null(dat) && !is.null(obj_name) && length(obj_name) == 1L) {
-    # then the calling functions, starting with this one
-    dat <- .dynGet(obj_name, ifnotfound = NULL)
   }
 
   if (is.null(dat) && !is.null(obj_name)) {
@@ -201,7 +197,9 @@ add_plot_attributes <- function(x) {
     call. = FALSE
   ),
   minframe = 1L,
-  inherits = FALSE
+  inherits = FALSE,
+  skip_own = FALSE,
+  reject = NULL
 ) {
   # deparsing a string would add quotes, so `get0()` would look for `"\"m\""`
   if (!is.character(x)) {
@@ -209,6 +207,7 @@ add_plot_attributes <- function(x) {
   }
   n <- sys.nframe()
   myObj <- structure(list(.b = as.raw(7)), foo = 47L)
+  own_env <- topenv(environment(.dynGet))
   while (n > minframe) {
     n <- n - 1L
     # frames of functions in package base, such as tryCatch() or lapply(),
@@ -218,13 +217,16 @@ add_plot_attributes <- function(x) {
     if (!is.null(fun_env) && isBaseNamespace(topenv(fun_env))) {
       next
     }
+    if (skip_own && !is.null(fun_env) && identical(topenv(fun_env), own_env)) {
+      next
+    }
     env <- sys.frame(n)
     # a missing argument of that name gives an error, so that frame is skipped
     r <- tryCatch(
       get0(x, envir = env, inherits = inherits, ifnotfound = myObj),
       error = function(e) myObj
     )
-    if (!identical(r, myObj)) {
+    if (!identical(r, myObj) && !identical(r, reject)) {
       return(r)
     }
   }
