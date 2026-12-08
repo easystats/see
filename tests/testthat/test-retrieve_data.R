@@ -352,6 +352,17 @@ test_that("plot() prefers a function-local model over a global object of the sam
   expect_identical(prior_parameters(p), model_parameters(m_wt))
 })
 
+test_that("plot() prefers a global model over a local of the same name in a package function", {
+  # stands in for a function of another package, such as purrr::map(), whose
+  # frame holds a local `n`
+  pkg_fun <- function(f, n) f()
+  environment(pkg_fun) <- asNamespace("stats")
+  plot_global <- as_user_fn(function() plot(bayestestR::p_direction(n), priors = TRUE))
+  p <- with_global("n", m_wt, suppressMessages(pkg_fun(plot_global, m_hp)))
+  suppressMessages(expect_draws(p))
+  expect_identical(prior_parameters(p), model_parameters(m_wt))
+})
+
 test_that("plot() of `estimate_density()` draws for a function-local model named like a local of tryCatch()", {
   # some of see's plot methods, such as plot() for estimate_density(), call
   # the lookup inside tryCatch(), whose frames hold `name` and `classes`
