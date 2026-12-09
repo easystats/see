@@ -43,6 +43,20 @@ test_that("nearby point estimates have separate label heights", {
   )))
 })
 
+test_that("spacing_text changes label heights", {
+  draws <- seq(-2, 2, length.out = 1001)
+  result <- bayestestR::point_estimate(draws, centrality = "all")
+  label_y <- function(...) {
+    built <- ggplot2::ggplot_build(plot(result, ...))
+    label_layers <- Filter(function(layer) "label" %in% names(layer), built$data)
+    vapply(label_layers, function(layer) unique(layer$y), numeric(1))
+  }
+  default <- label_y()
+  wide <- label_y(spacing_text = 0.2)
+  expect_equal(diff(wide) / diff(default), rep(0.2 / 0.06, 2), tolerance = 1e-6)
+  expect_equal(default[1], wide[1], tolerance = 1e-6)
+})
+
 test_that("`plot.see_point_estimate()` rstanarm snapshot", {
   skip_on_cran()
   skip_if_not_installed("vdiffr")

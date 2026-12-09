@@ -83,6 +83,11 @@ data_plot.map_estimate <- data_plot.point_estimate
 #' @param show_labels Logical. If `TRUE`, the text labels for the point
 #'   estimates (i.e. *"Mean"*, *"Median"* and/or *"MAP"*) are shown.
 #'   Multiple labels are placed at different heights above the density.
+#' @param spacing_text Numeric. Vertical distance between stacked labels, as a
+#'   fraction of the maximum of the density. The default of `0.06` places
+#'   three labels about one text line apart at the default `size_text` on a
+#'   7 x 5 inch device. Increase it for larger text or smaller devices.
+#'   Only used if `show_labels = TRUE`.
 #' @inheritParams data_plot
 #' @inheritParams plot.see_bayesfactor_parameters
 #' @inheritParams plot.see_check_outliers
@@ -106,6 +111,7 @@ plot.see_point_estimate <- function(
   data = NULL,
   size_point = 2,
   size_text = 3.5,
+  spacing_text = 0.06,
   panel = TRUE,
   show_labels = TRUE,
   show_intercept = FALSE,
@@ -144,10 +150,9 @@ plot.see_point_estimate <- function(
       median = !is.null(median_x) && !is.null(median_y),
       map = !is.null(map_x) && !is.null(map_y)
     )
-    label_spacing <- 0.15
-    label_y <- max_y * (1.05 + label_spacing * (cumsum(present) - 1L))
+    label_y <- max_y * (1.05 + spacing_text * (cumsum(present) - 1L))
     extra_labels <- if (show_labels) max(sum(present) - 1L, 0L) else 0L
-    ylim <- max_y * (1.15 + label_spacing * extra_labels)
+    ylim <- max_y * (1.15 + spacing_text * extra_labels)
 
     p_object <- ggplot(i, aes(x = .data$x, y = .data$y, group = .data$group))
 

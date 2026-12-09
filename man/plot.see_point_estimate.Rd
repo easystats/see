@@ -9,6 +9,7 @@
   data = NULL,
   size_point = 2,
   size_text = 3.5,
+  spacing_text = 0.06,
   panel = TRUE,
   show_labels = TRUE,
   show_intercept = FALSE,
@@ -26,6 +27,12 @@ statistical model.}
 \item{size_point}{Numeric specifying size of point-geoms.}
 
 \item{size_text}{Numeric value specifying size of text labels.}
+
+\item{spacing_text}{Numeric. Vertical distance between stacked labels, as a
+fraction of the maximum of the density. The default of \code{0.06} places
+three labels about one text line apart at the default \code{size_text} on a
+7 x 5 inch device. Increase it for larger text or smaller devices.
+Only used if \code{show_labels = TRUE}.}
 
 \item{panel}{Logical, if \code{TRUE}, plots are arranged as panels; else,
 single plots are returned.}
