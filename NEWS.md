@@ -2,6 +2,9 @@
 
 ## Changes
 
+- Outlier plots include alternative text that reports how many observations
+  are flagged and by which methods (#127).
+
 - Collinearity plots include alternative text that summarizes how many terms
   fall in each VIF band (#127).
 
