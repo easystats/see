@@ -31,7 +31,7 @@ test_that("nearby point estimates have separate label heights", {
   label_y <- vapply(text, function(layer) unique(layer$y), numeric(1))
 
   expect_length(text, 3L)
-  expect_equal(label_x[1], label_x[2])
+  expect_equal(label_x[1], label_x[2]) # nolint: expect_identical_linter.
   expect_true(all(diff(label_y) > 0))
   expect_lt(max(label_y), built$layout$panel_params[[1]]$y.range[2])
 
