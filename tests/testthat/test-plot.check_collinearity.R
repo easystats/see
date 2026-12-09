@@ -50,9 +50,9 @@
 
 # the check_model() panel reads the intervals from attr(x$VIF, "CI")
 .vif_check_model <- function(model, ci) {
-  cm <- performance::check_model(model, check = "vif", panel = FALSE)
-  attr(cm$VIF, "CI") <- ci
-  cm
+  model_checks <- performance::check_model(model, check = "vif", panel = FALSE)
+  attr(model_checks$VIF, "CI") <- ci
+  model_checks
 }
 
 # the plot reads the VIFs from the stored copy in attr(x, "data")
@@ -89,6 +89,23 @@ test_that("`plot.see_check_collinearity()` works", {
   vdiffr::expect_doppelganger(
     title = "plot.check_collinearity",
     fig = plot(result)
+  )
+})
+
+
+test_that("collinearity plots describe the plotted VIF bands", {
+  cc <- .with_vif(.vif_mtcars(), 1:4, vif = c(5, 10, 4.9, NA_real_))
+  expect_match(
+    ggplot2::get_alt_text(plot(cc)),
+    "below 5 for 1, from 5 to under 10 for 1, and 10 or higher for 1",
+    fixed = TRUE
+  )
+
+  model <- .vif_check_model(.vif_mtcars_model(), .vif_mtcars_ci)
+  expect_match(
+    ggplot2::get_alt_text(plot(model)$VIF),
+    "below 5 for 1, from 5 to under 10 for 3, and 10 or higher for 0",
+    fixed = TRUE
   )
 })
 

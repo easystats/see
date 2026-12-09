@@ -46,6 +46,9 @@ A ggplot2-object.
 The \code{plot()} method for the \code{performance::check_collinearity()} function.
 }
 \details{
+The plot includes alternative text that reports how many plotted
+terms fall in each VIF band.
+
 If a term with a VIF below 2 has an upper confidence limit that is
 infinite or above the top of the plot, the plot has a caption. The caption
 says that the interval formula fails near VIF = 1, and that this is not
