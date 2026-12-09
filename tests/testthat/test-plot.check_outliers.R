@@ -146,15 +146,14 @@ test_that("outlier plots have alternative text with the flagged count", {
     p <- suppressMessages(plot(single, type = type, verbose = FALSE))
     expect_identical(
       ggplot2::get_alt_text(p),
-      sprintf(
-        "Outlier plot. %d of 34 observations are flagged as outliers by zscore_robust.",
-        sum(single)
-      )
+      "Outlier plot. 2 of 34 observations are flagged as outliers by zscore_robust."
     )
   }
-  expect_match(
+  expect_identical(
     ggplot2::get_alt_text(plot(multi, verbose = FALSE)),
-    "by zscore_robust, iqr.",
-    fixed = TRUE
+    paste(
+      "Outlier plot. 2 of 34 observations are flagged as outliers by more than",
+      "half of these methods: zscore_robust, iqr."
+    )
   )
 })

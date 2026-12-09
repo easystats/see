@@ -162,11 +162,18 @@ plot.see_check_outliers <- function(
 
 
 .outliers_alt_text <- function(x, methods) {
+  # "optics_xi" is a threshold of "optics", not a separate method
+  methods_used <- setdiff(methods, "optics_xi")
+  flagged_by <- toString(methods_used)
+  # performance flags an observation when more than half of the methods do
+  if (length(methods_used) > 1) {
+    flagged_by <- paste("more than half of these methods:", flagged_by)
+  }
   sprintf(
     "Outlier plot. %d of %d observations are flagged as outliers by %s.",
     sum(x, na.rm = TRUE),
     length(x),
-    toString(methods)
+    flagged_by
   )
 }
 
