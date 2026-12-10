@@ -78,3 +78,46 @@ test_that("`plot.see_equivalence_test()` labels the interval", {
   p <- plot(result)
   expect_identical(sort(unique(p$data$HDI)), c("90% HDI", "95% HDI"))
 })
+
+test_that("data-frame equivalence ridges retain the full posterior density", {
+  skip_if_not_installed("ggridges")
+  draws <- data.frame(theta = qnorm(ppoints(1500)))
+  result <- bayestestR::equivalence_test(
+    draws,
+    ci = c(0.5, 0.9),
+    verbose = FALSE
+  )
+  ridges <- ggplot2::get_layer_data(plot(result, data = draws), 4)
+  full <- stats::density(draws$theta)
+
+  for (i in seq_len(nrow(result))) {
+    ridge <- ridges[ridges$PANEL == i, , drop = FALSE]
+    expect_identical(range(ridge$x), c(result$CI_low[i], result$CI_high[i]))
+    expect_identical(
+      ridge$height,
+      stats::approx(full$x, full$y, xout = ridge$x)$y
+    )
+  }
+})
+
+test_that("model equivalence ridges retain the full posterior density", {
+  skip_if_not_installed("ggridges")
+  set.seed(123)
+  model <- stats::lm(mpg ~ wt, data = mtcars)
+  simulated <- parameters::simulate_model(model, iterations = 200)
+  result <- bayestestR::equivalence_test(
+    simulated,
+    range = c(-0.1, 0.1),
+    ci = 0.9,
+    verbose = FALSE
+  )
+  ridges <- ggplot2::get_layer_data(plot(result), 4)
+  interval <- result[result$Parameter == "wt", ]
+  full <- stats::density(attr(result, "data", exact = TRUE)$wt)
+
+  expect_identical(range(ridges$x), c(interval$CI_low, interval$CI_high))
+  expect_identical(
+    ridges$height,
+    stats::approx(full$x, full$y, xout = ridges$x)$y
+  )
+})
