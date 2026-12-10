@@ -153,14 +153,16 @@ add_plot_attributes <- function(x) {
   # a long deparsed list, such as in `describe_distribution(list(...))`, is
   # stored as several strings, which is no object name
   if (!is.null(obj_name) && length(obj_name) == 1L) {
-    # first try, parent frame
-    dat <- tryCatch(
-      get(obj_name, envir = parent.frame()),
-      error = function(e) NULL
-    )
+    # first try, user code in the calling functions. Frames of package
+    # functions are skipped, because their arguments and locals, such as `x`
+    # and `data` in see or `i` and `n` in purrr::map(), are no user objects.
+    # The same holds for the result itself, which other plot methods and
+    # generics hold as `x`. A model in a calling function wins over a global
+    # object of the same name.
+    dat <- .dynGet(obj_name, ifnotfound = NULL, user_only = TRUE, reject = x)
 
     if (is.null(dat)) {
-      # second try, global env
+      # second try, global env and the search path
       dat <- tryCatch(
         get(obj_name, envir = globalenv()),
         error = function(e) NULL
@@ -201,7 +203,9 @@ add_plot_attributes <- function(x) {
     call. = FALSE
   ),
   minframe = 1L,
-  inherits = FALSE
+  inherits = FALSE,
+  user_only = FALSE,
+  reject = NULL
 ) {
   # deparsing a string would add quotes, so `get0()` would look for `"\"m\""`
   if (!is.character(x)) {
@@ -218,13 +222,17 @@ add_plot_attributes <- function(x) {
     if (!is.null(fun_env) && isBaseNamespace(topenv(fun_env))) {
       next
     }
+    # with `user_only`, frames of functions in any package are skipped
+    if (user_only && !is.null(fun_env) && !identical(topenv(fun_env), globalenv())) {
+      next
+    }
     env <- sys.frame(n)
     # a missing argument of that name gives an error, so that frame is skipped
     r <- tryCatch(
       get0(x, envir = env, inherits = inherits, ifnotfound = myObj),
       error = function(e) myObj
     )
-    if (!identical(r, myObj)) {
+    if (!identical(r, myObj) && !identical(r, reject)) {
       return(r)
     }
   }

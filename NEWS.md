@@ -28,6 +28,10 @@
 
 ## Bug fixes
 
+- `plot()` finds the model or data of a result by the name stored in it. A
+  model that exists only inside the calling function now wins over a global
+  object of the same name. A model named `x` is also found (#311).
+
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
   reference (easystats/performance#807).
