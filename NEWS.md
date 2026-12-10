@@ -5,6 +5,9 @@
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
+- Effect size equivalence plots can distinguish decisions in grayscale with
+  `plot(..., show_shapes = TRUE)` (#253).
+
 - Collinearity plots include alternative text that summarizes how many terms
   fall in each VIF band (#127).
 
