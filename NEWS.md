@@ -25,6 +25,9 @@
 
 ## Bug fixes
 
+- `palette_okabeito()` and `palette_oi()` no longer warn about an unknown
+  palette when called with the default `palette`. The default is now `"full"`.
+
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
   reference (easystats/performance#807).

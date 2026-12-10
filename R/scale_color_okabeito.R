@@ -242,7 +242,7 @@ okabeito_palettes <- list(
 #'
 #' @export
 palette_okabeito <- function(
-  palette = "full_amber",
+  palette = "full",
   reverse = FALSE,
   order = 1:9,
   ...

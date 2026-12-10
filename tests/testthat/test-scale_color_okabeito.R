@@ -93,3 +93,9 @@ test_that("scale_color_okabeito() works correctly", {
       scale_fill_oi(palette = "black_first")
   )
 })
+
+test_that("palette_okabeito() default palette is valid", {
+  expect_silent(pal <- palette_okabeito())
+  expect_identical(pal(3), unname(okabeito_palettes$full[1:3]))
+  expect_identical(palette_oi()(2), pal(2))
+})
