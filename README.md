@@ -23,7 +23,7 @@ communicable, and well-rounded scientific reporting.
 [![CRAN](https://www.r-pkg.org/badges/version/see)](https://cran.r-project.org/package=see)
 [![see status
 badge](https://easystats.r-universe.dev/badges/see)](https://easystats.r-universe.dev)
-[![R-CMD-check](https://github.com/easystats/see/workflows/R-CMD-check/badge.svg?branch=main)](https://github.com/easystats/see/actions)
+[![R-CMD-check](https://github.com/easystats/see/actions/workflows/R-CMD-check-main.yaml/badge.svg?branch=main)](https://github.com/easystats/see/actions/workflows/R-CMD-check-main.yaml)
 [![codecov](https://codecov.io/gh/easystats/see/branch/main/graph/badge.svg)](https://app.codecov.io/gh/easystats/see)
 
 The *see* package is available on CRAN, while its latest development

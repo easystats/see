@@ -249,7 +249,7 @@ geom_violindot <- function(
 # The default position of the dots. Groups that share a position are dodged
 # as the half violins are (each box set to [x, x + w] first, as in
 # `.violinhalf_box()`), and the dots of each dodged group go between the lower
-# edge of its dodge cell and the cell's centre, which is the half of the cell
+# edge of its dodge cell and the cell's center, which is the half of the cell
 # that an unflipped half violin leaves free. A group alone at its position
 # keeps its box [x - w, x]. Then the dots move away from the half violin by
 # `gap` times the axis resolution, but a dodged group's box keeps its lower

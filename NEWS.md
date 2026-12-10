@@ -2,6 +2,9 @@
 
 ## Changes
 
+- `plot()` for `check_outliers()` adds alternative text that reports how many
+  observations are flagged and by which methods (#127).
+
 - Collinearity plots include alternative text that summarizes how many terms
   fall in each VIF band (#127).
 
@@ -135,7 +138,7 @@
   package (`ggdist::stat_slab()` and `ggdist::geom_dots()`), which they now
   need (version 3.3.3 or later). They work with facets and free scales (#81,
   #385), and the plots look a little different. Dodged groups each take half
-  of their dodge cell, from its centre, as before. The dots of
+  of their dodge cell, from its center, as before. The dots of
   `geom_violindot()` were not dodged before. By default, they now go in the
   other half of the cell (they overlap a flipped half violin). The new `interval` argument
   adds the median with 66% and 95% intervals (#68). The `binwidth` default of
@@ -245,7 +248,7 @@
   easystats-ecosystem. However, `linewidth` remains as an alias, since this is
   the name of the corresponding ggplot2-argument.
 
-* `plot()` for `check_heteroscedasticity()` now works for GLM's and models from
+* `plot()` for `check_heteroscedasticity()` now works for GLMs and models from
   package *glmmTMB*. Previously, `check_heteroscedasticity()` worked for linear
   models only.
 
