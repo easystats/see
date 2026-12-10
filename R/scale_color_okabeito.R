@@ -220,6 +220,7 @@ okabeito_palettes <- list(
   full = okabeito_colors(black_first = FALSE, amber = TRUE),
   black_first = okabeito_colors(black_first = TRUE, amber = TRUE),
   full_original = okabeito_colors(black_first = FALSE, amber = FALSE),
+  black_first_original = okabeito_colors(black_first = TRUE, amber = FALSE),
   black_original = okabeito_colors(black_first = TRUE, amber = FALSE)
 )
 
