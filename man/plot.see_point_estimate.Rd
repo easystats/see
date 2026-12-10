@@ -9,6 +9,7 @@
   data = NULL,
   size_point = 2,
   size_text = 3.5,
+  spacing_text = 0.06,
   panel = TRUE,
   show_labels = TRUE,
   show_intercept = FALSE,
@@ -27,13 +28,18 @@ statistical model.}
 
 \item{size_text}{Numeric value specifying size of text labels.}
 
+\item{spacing_text}{Numeric. Vertical distance between stacked labels, as a
+fraction of the maximum of the density. The default of \code{0.06} places
+three labels about one text line apart at the default \code{size_text} on a
+7 x 5 inch device. Increase it for larger text or smaller devices.
+Only used if \code{show_labels = TRUE}.}
+
 \item{panel}{Logical, if \code{TRUE}, plots are arranged as panels; else,
 single plots are returned.}
 
 \item{show_labels}{Logical. If \code{TRUE}, the text labels for the point
-estimates (i.e. \emph{"Mean"}, \emph{"Median"} and/or \emph{"MAP"}) are
-shown. You may set \code{show_labels = FALSE} in case of overlapping
-labels, and add your own legend or footnote to the plot.}
+estimates (i.e. \emph{"Mean"}, \emph{"Median"} and/or \emph{"MAP"}) are shown.
+Multiple labels are placed at different heights above the density.}
 
 \item{show_intercept}{Logical, if \code{TRUE}, the intercept-parameter is included
 in the plot. By default, it is hidden because in many cases the

@@ -28,6 +28,11 @@
 
 ## Bug fixes
 
+- `plot()` for `bayestestR::point_estimate()` separates the estimation labels
+  vertically so nearby estimates remain readable (#41). The new argument
+  `spacing_text` sets the vertical distance between the labels as a fraction of
+  the density maximum.
+
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
   reference (easystats/performance#807).
