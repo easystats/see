@@ -8,6 +8,10 @@ skip_if_not_installed("performance")
 
 # Helper function for reproducible vdiffr tests
 expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
+  # check_model() plots label outliers with ggrepel and draw QQ bands with
+  # qqplotr if these are installed, so the snapshots need both
+  skip_if_not_installed("ggrepel")
+  skip_if_not_installed("qqplotr")
   set.seed(seed)
   vdiffr::expect_doppelganger(
     title = title,
@@ -255,6 +259,9 @@ test_that("plot outliers skips smooth for low N", {
   )
 
   themodel <- glm(this_male_mated ~ TrtLin, data = sdata, family = binomial)
+  # check_model() omits the homogeneity panel for binary outcomes since
+  # performance 0.20.0.22 (easystats/performance#1037)
+  skip_if_not_installed("performance", minimum_version = "0.20.0.22")
 
   expect_doppelganger_with_seed(
     title = "outliers_plot_low_N",
