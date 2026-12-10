@@ -112,10 +112,11 @@ of the response. With the default backend, if the model response is
 \code{log(y)}, \code{log(y, base = b)}, \code{log2(y)}, or \code{log10(y)}, these contrasts are
 ratios of the back-transformed means, and the plot draws them as ratios. If
 \code{insight::find_transformation()} reports the transformation \code{"identity"},
-as it does for an untransformed response and for \code{scale(y)}, the plot draws
-them as differences. For other transformations, such as \code{sqrt(y)}, and for
+as it does for an untransformed response, the plot draws them as
+differences. For other transformations, such as \code{sqrt(y)}, and for
 transformations that \code{insight::find_transformation()} does not recognize,
-the plot stops with an error. With \code{backend = "emmeans"}, which sets
+the plot stops with an error. insight 1.7.0.15 and later do not recognize
+\code{scale(y)}, and earlier versions report it as \code{"identity"}. With \code{backend = "emmeans"}, which sets
 \code{transform = TRUE} by default, the contrasts are differences of the
 back-transformed means, and the plot draws them as differences. The plot
 draws ratio contrasts estimated with \code{transform = TRUE} as ratios if

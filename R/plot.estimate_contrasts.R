@@ -711,10 +711,11 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
 #' `log(y)`, `log(y, base = b)`, `log2(y)`, or `log10(y)`, these contrasts are
 #' ratios of the back-transformed means, and the plot draws them as ratios. If
 #' `insight::find_transformation()` reports the transformation `"identity"`,
-#' as it does for an untransformed response and for `scale(y)`, the plot draws
-#' them as differences. For other transformations, such as `sqrt(y)`, and for
+#' as it does for an untransformed response, the plot draws them as
+#' differences. For other transformations, such as `sqrt(y)`, and for
 #' transformations that `insight::find_transformation()` does not recognize,
-#' the plot stops with an error. With `backend = "emmeans"`, which sets
+#' the plot stops with an error. insight 1.7.0.15 and later do not recognize
+#' `scale(y)`, and earlier versions report it as `"identity"`. With `backend = "emmeans"`, which sets
 #' `transform = TRUE` by default, the contrasts are differences of the
 #' back-transformed means, and the plot draws them as differences. The plot
 #' draws ratio contrasts estimated with `transform = TRUE` as ratios if
