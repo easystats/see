@@ -30,7 +30,7 @@ plot(x, title = "", ci = TRUE, caption = TRUE, flip = TRUE, ...)
 
 - caption:
 
-  Logical, indicating if a caption summarizing the anova results for the
+  Logical, indicating if a caption summarizing the ANOVA results for the
   analysis should be included.
 
 - flip:

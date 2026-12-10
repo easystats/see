@@ -47,7 +47,7 @@ CRAN release: 2026-10-16
   and free scales ([\#81](https://github.com/easystats/see/issues/81),
   [\#385](https://github.com/easystats/see/issues/385)), and the plots
   look a little different. Dodged groups each take half of their dodge
-  cell, from its centre, as before. The dots of
+  cell, from its center, as before. The dots of
   [`geom_violindot()`](https://easystats.github.io/see/reference/geom_violindot.md)
   were not dodged before. By default, they now go in the other half of
   the cell (they overlap a flipped half violin). The new `interval`
@@ -204,7 +204,7 @@ CRAN release: 2026-09-01
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
   [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
-  now works for GLM’s and models from package *glmmTMB*. Previously,
+  now works for GLMs and models from package *glmmTMB*. Previously,
   [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   worked for linear models only.
 
