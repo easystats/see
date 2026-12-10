@@ -14,7 +14,7 @@
 \item{ci}{Logical, indicating if the confidence intervals should be included
 in the graph.}
 
-\item{caption}{Logical, indicating if a caption summarizing the anova results
+\item{caption}{Logical, indicating if a caption summarizing the ANOVA results
 for the analysis should be included.}
 
 \item{flip}{Logical. If \code{TRUE} (the default), the groups are on the
