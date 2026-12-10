@@ -113,6 +113,8 @@ test_that("`plot.see_check_outliers()` leaves out rows without a distance", {
   kept <- setdiff(seq_along(dist), missing_rows)
   kept <- kept[order(dist[kept])]
 
+  # the scree plot labels points with ggrepel
+  skip_if_not_installed("ggrepel")
   p <- plot(co, type = "scree", verbose = FALSE)
   expect_no_error(ggplot2::ggplot_build(p))
   expect_identical(p$data$id, kept)

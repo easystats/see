@@ -10,6 +10,7 @@ test_that("`plot.see_rope()` works", {
 })
 
 test_that("`plot.see_rope()` snapshot", {
+  skip_if_not_installed("ggridges")
   x <- bayestestR::distribution_normal(1000, mean = 0.5, sd = 1)
   result <- bayestestR::rope(x, range = c(-0.1, 0.1))
   expect_s3_class(plot(result), c("gg", "ggplot"))
