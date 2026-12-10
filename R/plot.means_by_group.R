@@ -4,7 +4,7 @@
 #'
 #' @param x  An object returned `datawizard::means_by_group()`.
 #' @param title String, can be used to specify a plot title.
-#' @param caption Logical, indicating if a caption summarizing the anova results
+#' @param caption Logical, indicating if a caption summarizing the ANOVA results
 #' for the analysis should be included.
 #' @param ci Logical, indicating if the confidence intervals should be included
 #' in the graph.
