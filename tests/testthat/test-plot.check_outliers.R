@@ -139,6 +139,8 @@ test_that("`plot.see_check_outliers()` leaves out rows without a distance", {
 })
 
 test_that("outlier plots have alternative text with the flagged count", {
+  # the scree plot, also the fallback of "dots" without leverage, needs ggrepel
+  skip_if_not_installed("ggrepel")
   dat <- rbind(mtcars[1:4], 42, 55)
   single <- performance::check_outliers(dat, method = "zscore_robust")
   multi <- performance::check_outliers(dat, method = c("zscore_robust", "iqr"))
