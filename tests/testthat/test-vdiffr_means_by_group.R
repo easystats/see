@@ -1,5 +1,7 @@
 skip_on_cran()
 skip_if_not_installed("vdiffr")
+# means_by_group() computes the intervals with emmeans if it is installed
+skip_if_not_installed("emmeans")
 
 test_that("datawizard means_by_group rendered correctly", {
   set.seed(123)
