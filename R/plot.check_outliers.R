@@ -31,7 +31,10 @@
 #' @inheritParams plot.see_check_normality
 #' @inheritParams print.see_performance_pp_check
 #'
-#' @details When using `type = "scree"`, the function will provide a
+#' @details The plot includes alternative text that reports how many
+#' observations are flagged as outliers and by which methods.
+#'
+#' When using `type = "scree"`, the function will provide a
 #' scree-style distance plot that highlights two types of outliers.
 #' Observations exceeding the specified threshold are shown in warm colors,
 #' while observations following the largest jump ("elbow", or the specified
@@ -114,9 +117,9 @@ plot.see_check_outliers <- function(
   influential_obs <- attributes(x)$influential_obs
 
   if (length(outlier_methods) > 1 || type == "bars") {
-    .plot_outliers_multimethod(x, rescale_distance = rescale_distance)
+    p <- .plot_outliers_multimethod(x, rescale_distance = rescale_distance)
   } else if (type == "dots" && !is.null(influential_obs)) {
-    .plot_diag_outliers_dots(
+    p <- .plot_diag_outliers_dots(
       influential_obs,
       show_labels = show_labels,
       size_text = size_text,
@@ -129,7 +132,7 @@ plot.see_check_outliers <- function(
       colors = colors
     )
   } else if (type == "count") {
-    .plot_diag_outliers_dots_count(
+    p <- .plot_diag_outliers_dots_count(
       x,
       show_labels = show_labels,
       size_text = size_text,
@@ -141,7 +144,7 @@ plot.see_check_outliers <- function(
       ... # to change bins because of warning
     )
   } else {
-    .plot_scree(
+    p <- .plot_scree(
       x,
       rescale_distance = rescale_distance,
       elbow_threshold = elbow_threshold,
@@ -153,6 +156,25 @@ plot.see_check_outliers <- function(
       ...
     )
   }
+
+  p + ggplot2::labs(alt = .outliers_alt_text(x, outlier_methods))
+}
+
+
+.outliers_alt_text <- function(x, methods) {
+  # "optics_xi" is a threshold of "optics", not a separate method
+  methods_used <- setdiff(methods, "optics_xi")
+  flagged_by <- toString(methods_used)
+  # performance flags an observation when more than half of the methods do
+  if (length(methods_used) > 1) {
+    flagged_by <- paste("more than half of these methods:", flagged_by)
+  }
+  sprintf(
+    "Outlier plot. %d of %d observations are flagged as outliers by %s.",
+    sum(x, na.rm = TRUE),
+    length(x),
+    flagged_by
+  )
 }
 
 

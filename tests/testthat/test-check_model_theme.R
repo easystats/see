@@ -4,6 +4,10 @@ skip_if_not_installed("ggplot2")
 skip_if_not_installed("vdiffr")
 
 expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
+  # check_model() plots label outliers with ggrepel and draw QQ bands with
+  # qqplotr if these are installed, so the snapshots need both
+  skip_if_not_installed("ggrepel")
+  skip_if_not_installed("qqplotr")
   set.seed(seed)
   vdiffr::expect_doppelganger(
     title = title,
