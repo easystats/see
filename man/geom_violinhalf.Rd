@@ -117,7 +117,7 @@ Create a half-violin plot. The half violins are drawn with
 (version 3.3.3 or later). By default, each half violin is at most 0.45
 times the spacing of the categorical axis wide (0.45 units on a discrete
 axis), as before. When groups are dodged, as with \code{fill} mapped to a second
-variable, each group takes half of its dodge cell, from the cell's centre
+variable, each group takes half of its dodge cell, from the cell's center
 toward its side, as in see 0.14.
 }
 \examples{

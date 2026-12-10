@@ -29,6 +29,15 @@ contrasts_by_fixture <- function() {
   )
 }
 
+# insight 1.7.0.15 and later report scale() as an unknown transformation
+# (easystats/insight#1324); earlier versions report it as the identity
+scale_is_identity <- function() {
+  identical(
+    insight::find_transformation(lm(scale(mpg) ~ am, data = mtcars)),
+    "identity"
+  )
+}
+
 contrasts_iris <- function(data = iris) {
   model <- lm(Sepal.Width ~ Species, data = data)
   list(
@@ -739,10 +748,16 @@ test_that("lighthouse plots draw back-transformed log contrasts as ratios", {
   expect_geometry(estimates(lm(log2(mpg) ~ am, data = d)), "ratio")
   expect_geometry(estimates(lm(log(mpg, base = 2) ~ am, data = d)), "ratio")
   expect_geometry(estimates(lm(mpg ~ am, data = d)), "difference")
-  # insight reports scale() as the identity
-  scaled <- lm(scale(mpg) ~ am, data = d)
-  expect_identical(insight::find_transformation(scaled), "identity")
-  expect_geometry(estimates(scaled), "difference")
+  scaled <- estimates(lm(scale(mpg) ~ am, data = d))
+  if (scale_is_identity()) {
+    expect_geometry(scaled, "difference")
+  } else {
+    expect_match(
+      error_text(plot(scaled$contrasts, scaled$means)),
+      "unknown",
+      fixed = TRUE
+    )
+  }
   expect_geometry(estimates(lg, transform = FALSE), "difference")
 
   sqrt_case <- estimates(lm(sqrt(mpg) ~ am, data = d))
@@ -913,11 +928,8 @@ test_that("`show_data = TRUE` stops when the contrasts or means are not on the s
     ),
     regexp = "unknown"
   )
-  # insight calls this transformation "identity"
-  expect_identical(
-    insight::find_transformation(lm(scale(mpg) ~ am, data = d)),
-    "identity"
-  )
+  # the means of scale(mpg) are not on the scale of the raw data, whether
+  # insight reports scale() as the identity or as unknown
   expect_error(plot_data(lm(scale(mpg) ~ am, data = d)), regexp = "transform")
   # means on the link scale
   model <- glm(gear ~ am, data = d, family = poisson)
@@ -1185,10 +1197,12 @@ test_that("`show_data = TRUE` accepts only the log of the response column itself
   skip_if_not_installed("marginaleffects")
 
   d <- contrasts_by_fixture()$data
-  for (model in list(
-    lm(log(mpg / 10) ~ am, data = d),
-    lm(scale(mpg) ~ am, data = d)
-  )) {
+  models <- list(lm(log(mpg / 10) ~ am, data = d))
+  # for an unknown transformation, the plot without `show_data` already stops
+  if (scale_is_identity()) {
+    models <- c(models, list(lm(scale(mpg) ~ am, data = d)))
+  }
+  for (model in models) {
     contrasts <- modelbased::estimate_contrasts(
       model,
       contrast = "am",
@@ -1849,7 +1863,7 @@ test_that("lighthouse plots of back-transformed contrasts draw a geometry the es
   geometric_means <- tapply(d$mpg, d$cyl, function(v) exp(mean(log(v))))
   expected <- c(
     "mpg" = "difference",
-    "scale(mpg)" = "difference",
+    "scale(mpg)" = if (scale_is_identity()) "difference" else "stop",
     "log(mpg)" = "ratio",
     "log2(mpg)" = "ratio",
     "log10(mpg)" = "ratio",

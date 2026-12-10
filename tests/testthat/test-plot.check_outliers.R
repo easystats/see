@@ -113,6 +113,8 @@ test_that("`plot.see_check_outliers()` leaves out rows without a distance", {
   kept <- setdiff(seq_along(dist), missing_rows)
   kept <- kept[order(dist[kept])]
 
+  # the scree plot labels points with ggrepel
+  skip_if_not_installed("ggrepel")
   p <- plot(co, type = "scree", verbose = FALSE)
   expect_no_error(ggplot2::ggplot_build(p))
   expect_identical(p$data$id, kept)
@@ -136,4 +138,26 @@ test_that("`plot.see_check_outliers()` leaves out rows without a distance", {
   attr(co, "data") <- dat
   p <- plot(co, type = "scree", verbose = FALSE)
   expect_identical(p$data$id, rownames(mtcars)[kept])
+})
+
+test_that("outlier plots have alternative text with the flagged count", {
+  # the scree plot, also the fallback of "dots" without leverage, needs ggrepel
+  skip_if_not_installed("ggrepel")
+  dat <- rbind(mtcars[1:4], 42, 55)
+  single <- performance::check_outliers(dat, method = "zscore_robust")
+  multi <- performance::check_outliers(dat, method = c("zscore_robust", "iqr"))
+  for (type in c("dots", "scree", "count", "bars")) {
+    p <- suppressMessages(plot(single, type = type, verbose = FALSE))
+    expect_identical(
+      ggplot2::get_alt_text(p),
+      "Outlier plot. 2 of 34 observations are flagged as outliers by zscore_robust."
+    )
+  }
+  expect_identical(
+    ggplot2::get_alt_text(plot(multi, verbose = FALSE)),
+    paste(
+      "Outlier plot. 2 of 34 observations are flagged as outliers by more than",
+      "half of these methods: zscore_robust, iqr."
+    )
+  )
 })
