@@ -2,6 +2,10 @@
 
 ## Changes
 
+- `plot()` for `model_parameters()` of categorical `brms` models facets the
+  parameters by response category and drops the `mu<category>_` prefix from
+  the parameter labels (#480).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 

@@ -195,6 +195,7 @@ plot.see_parameters_model <- function(
   if (is_bayesian) {
     cleaned_parameters <- model_attributes$parameter_info
     if (!is.null(cleaned_parameters)) {
+      x$Parameter_raw <- x$Parameter
       x <- merge(x, cleaned_parameters, sort = FALSE)
       x$Parameter <- x$Cleaned_Parameter
       if (all(x$Group == "")) {
@@ -242,6 +243,21 @@ plot.see_parameters_model <- function(
   is_meta_bma <- !is.null(mc) &&
     any(mc %in% c("meta_random", "meta_fixed", "meta_bma"))
 
+  # categorical brms models name parameters "b_mu<category>_<term>". The
+  # category becomes a column that is used to facet the plot
+  mu_pattern <- "^(b_|r_|sd_|cor_)?(mu[^_]+)_"
+  raw_parameter <- if ("Parameter_raw" %in% colnames(x)) x$Parameter_raw else x$Parameter
+  if (
+    !is.null(mc) &&
+      "brmsfit" %in% mc &&
+      !"Response" %in% colnames(x) &&
+      all(grepl(mu_pattern, raw_parameter)) &&
+      length(unique(sub(paste0(mu_pattern, ".*$"), "\\2", raw_parameter))) > 1L
+  ) {
+    x$Response <- sub(paste0(mu_pattern, ".*$"), "\\2", raw_parameter)
+    has_response <- TRUE
+  }
+
   # minor fixes for Bayesian models
   if (
     !is.null(mc) &&
@@ -250,6 +266,9 @@ plot.see_parameters_model <- function(
       length(cp) == length(x$Parameter)
   ) {
     x$Parameter <- cp
+  }
+  if (isTRUE(has_response) && all(grepl(mu_pattern, raw_parameter))) {
+    x$Parameter <- sub(mu_pattern, "", x$Parameter)
   }
 
   if (isTRUE(show_density)) {
