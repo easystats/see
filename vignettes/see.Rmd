@@ -1,0 +1,87 @@
+---
+title: "Getting Started with the see Package"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Getting Started with the see Package}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 7,
+  fig.height = 4.5
+)
+can_run <- requireNamespace("ggplot2", quietly = TRUE) &&
+  requireNamespace("parameters", quietly = TRUE)
+knitr::opts_chunk$set(eval = can_run)
+```
+
+The **see** package provides the plotting methods of the *easystats* packages. It builds on **ggplot2** and adds `plot()` methods for the output of functions from **bayestestR**, **correlation**, **datawizard**, **effectsize**, **modelbased**, **parameters**, and **performance**. It also provides ggplot2 geoms, themes, and color scales. The package is described in the paper cited at the end of this article.
+
+## How the plot methods work
+
+The `plot()` methods dispatch on the class of the object that an easystats function returns. Load **see** and call `plot()` on the result.
+
+```{r}
+library(see)
+library(parameters)
+
+model <- lm(mpg ~ wt + cyl, data = mtcars)
+result <- model_parameters(model)
+plot(result)
+```
+
+Each method returns a `ggplot` object. Further ggplot2 layers modify the result in the usual way.
+
+```{r}
+library(ggplot2)
+
+plot(result) + labs(title = "Regression coefficients")
+```
+
+The articles of this website show the plots for each package: [bayestestR](https://easystats.github.io/see/articles/bayestestR.html), [correlation](https://easystats.github.io/see/articles/correlation.html), [datawizard](https://easystats.github.io/see/articles/datawizard.html), [effectsize](https://easystats.github.io/see/articles/effectsize.html), [modelbased](https://easystats.github.io/see/articles/modelbased.html), [parameters](https://easystats.github.io/see/articles/parameters.html), and [performance](https://easystats.github.io/see/articles/performance.html).
+
+## Themes
+
+`theme_modern()` and `theme_lucid()` are ggplot2 themes with a minimal design.
+
+```{r}
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  theme_modern()
+```
+
+## Color scales
+
+The package provides discrete and continuous color scales, such as `scale_color_okabeito()`, `scale_color_material()`, and `scale_color_flat()`. Each scale has a `scale_fill_*()` counterpart. The article on [color scales](https://easystats.github.io/see/articles/seecolorscales.html) lists all palettes.
+
+```{r}
+ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
+  geom_point(size = 2) +
+  theme_modern() +
+  scale_color_okabeito()
+```
+
+## Geoms
+
+The geoms extend ggplot2 for common statistical displays. `geom_violinhalf()` draws half violins, which are useful next to a point or box layer.
+
+```{r}
+ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
+  geom_violinhalf() +
+  theme_modern() +
+  scale_fill_okabeito()
+```
+
+## Citation
+
+Lüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P., & Makowski, D. (2021). see: An R package for visualizing statistical models. *Journal of Open Source Software*, *6*(64), 3393. <https://doi.org/10.21105/joss.03393>

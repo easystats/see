@@ -2,6 +2,10 @@
 
 ## Changes
 
+* New article "Getting Started with the see Package". The article carries the
+  name of the package, so the website shows it as the "Get started" page
+  (easystats/easystats#196).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
