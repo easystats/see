@@ -2,6 +2,8 @@
 
 ## Changes
 
+- `citation("see")` returns an entry for the package in addition to the entry for the JOSS paper (easystats/easystats#319).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 

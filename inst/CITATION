@@ -1,3 +1,5 @@
+citation(auto = meta)
+
 bibentry(
   bibtype="Article",
   title="{see}: An {R} Package for Visualizing Statistical Models",
