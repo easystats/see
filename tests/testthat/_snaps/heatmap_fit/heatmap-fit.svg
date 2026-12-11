@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' data-engine-version='2.0' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.07; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDAuMTN8NjYzLjY3fDIyLjc4fDU0NS4xMQ=='>
+    <rect x='40.13' y='22.78' width='623.54' height='522.33' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDAuMTN8NjYzLjY3fDIyLjc4fDU0NS4xMQ==)'>
+<rect x='40.13' y='22.78' width='623.54' height='522.33' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<image width='623.54' height='544.09' x='40.13' y='11.90' preserveAspectRatio='none' image-rendering='pixelated' xlink:href='data:image/png;base64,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'/>
+<line x1='-574.25' y1='1067.44' x2='1282.64' y2='-499.55' style='stroke-width: 1.07; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<polyline points='52.60,535.29 77.55,545.11 102.49,545.11 127.43,545.11 152.37,545.11 177.31,545.11 202.25,537.38 227.20,500.20 252.14,453.28 277.08,397.73 302.02,335.49 326.96,269.06 351.90,181.79 376.84,106.84 401.79,53.66 426.73,22.78 451.67,22.78 476.61,22.78 501.55,22.78 526.49,22.78 551.44,22.78 576.38,22.78 601.32,22.78 626.26,57.97 651.20,107.79 ' style='stroke-width: 2.13; stroke-linecap: butt;' />
+<rect x='40.13' y='22.78' width='623.54' height='522.33' style='stroke-width: 1.07; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='35.20' y='548.14' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.00</text>
+<text x='35.20' y='417.56' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.25</text>
+<text x='35.20' y='286.98' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.50</text>
+<text x='35.20' y='156.39' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.75</text>
+<text x='35.20' y='25.81' text-anchor='end' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>1.00</text>
+<polyline points='37.39,545.11 40.13,545.11 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='37.39,414.53 40.13,414.53 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='37.39,283.95 40.13,283.95 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='37.39,153.37 40.13,153.37 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='37.39,22.78 40.13,22.78 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='44.71,547.85 44.71,545.11 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='199.45,547.85 199.45,545.11 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='354.19,547.85 354.19,545.11 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='508.94,547.85 508.94,545.11 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<text x='44.71' y='556.10' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.00</text>
+<text x='199.45' y='556.10' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.25</text>
+<text x='354.19' y='556.10' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.50</text>
+<text x='508.94' y='556.10' text-anchor='middle' style='font-size: 8.80px; fill: #4D4D4D; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.75</text>
+<text x='351.90' y='568.24' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='99.67px' lengthAdjust='spacingAndGlyphs'>Predicted probability</text>
+<text transform='translate(13.05,283.95) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: sans;' textLength='100.29px' lengthAdjust='spacingAndGlyphs'>Observed proportion</text>
+<rect x='674.63' y='233.08' width='39.89' height='101.73' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<text x='674.63' y='241.79' style='font-size: 11.00px; font-family: sans;' textLength='36.08px' lengthAdjust='spacingAndGlyphs'>p-value</text>
+<image width='17.28' height='86.40' x='674.63' y='248.41' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAO0lEQVQ4jWP4////f6b///8zQAgGBgYGJO6oGHaxgTdqaCsZAB3UNmAQ24bgDh07Bp062hlAHb2EDQUAl+5oDSQANoEAAAAASUVORK5CYII='/>
+<polyline points='688.46,334.67 691.91,334.67 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='688.46,313.14 691.91,313.14 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='688.46,291.61 691.91,291.61 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='688.46,270.09 691.91,270.09 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='688.46,248.56 691.91,248.56 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='678.09,334.67 674.63,334.67 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='678.09,313.14 674.63,313.14 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='678.09,291.61 674.63,291.61 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='678.09,270.09 674.63,270.09 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='678.09,248.56 674.63,248.56 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<text x='697.39' y='337.70' style='font-size: 8.80px; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.00</text>
+<text x='697.39' y='316.17' style='font-size: 8.80px; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.25</text>
+<text x='697.39' y='294.64' style='font-size: 8.80px; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.50</text>
+<text x='697.39' y='273.11' style='font-size: 8.80px; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>0.75</text>
+<text x='697.39' y='251.59' style='font-size: 8.80px; font-family: sans;' textLength='17.13px' lengthAdjust='spacingAndGlyphs'>1.00</text>
+<text x='40.13' y='14.56' style='font-size: 13.20px; font-family: sans;' textLength='68.98px' lengthAdjust='spacingAndGlyphs'>heatmap_fit</text>
+</g>
+</svg>

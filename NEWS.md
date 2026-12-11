@@ -23,6 +23,10 @@
 - New `geom_lightbeam()` to draw the beams of lighthouse plots. `plot()` for
   `modelbased::estimate_contrasts()` now uses it (#135).
 
+- New `heatmap_fit()` plots the fit of a binomial `glm()` or of predicted
+  probabilities to a binary outcome as a LOESS smooth over a heat map of
+  simulated p-values, after Esarey and Pierce (2012) (#25).
+
 - Improved computation speed of `plot.check_predictions()` for discrete count
   data with a large number of iterations.
 
