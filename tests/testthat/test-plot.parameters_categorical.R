@@ -1,0 +1,12 @@
+test_that("plot.see_parameters_model() facets categorical brms models by category", {
+  skip_if_not_installed("parameters")
+  skip_if_not_installed("insight")
+  skip_if_offline()
+  m <- insight::download_model("brms_categorical_1_fct")
+  skip_if(is.null(m))
+  p <- plot(parameters::model_parameters(m, effects = "fixed"))
+  expect_s3_class(p, "gg")
+  expect_s3_class(p$facet, "FacetWrap")
+  expect_setequal(unique(as.character(p$data$Response)), c("mu4", "mu5"))
+  expect_false(any(grepl("mu[0-9]", p$data$Parameter)))
+})
