@@ -174,11 +174,13 @@ of the response. With the default backend, if the model response is
 <code>log(y)</code>, <code>log(y, base = b)</code>, <code>log2(y)</code>, or <code>log10(y)</code>, these contrasts are
 ratios of the back-transformed means, and the plot draws them as ratios. If
 <code><a href="https://easystats.github.io/insight/reference/find_transformation.html" class="external-link">insight::find_transformation()</a></code> reports the transformation <code>"identity"</code>,
-as it does for an untransformed response and for <code>scale(y)</code>, the plot draws
-them as differences. For other transformations, such as <code>sqrt(y)</code>, and for
+as it does for an untransformed response, the plot draws them as
+differences. For other transformations, such as <code>sqrt(y)</code>, and for
 transformations that <code><a href="https://easystats.github.io/insight/reference/find_transformation.html" class="external-link">insight::find_transformation()</a></code> does not recognize,
-the plot stops with an error. With <code>backend = "emmeans"</code>, which sets
-<code>transform = TRUE</code> by default, the contrasts are differences of the
+the plot stops with an error. insight 1.7.0.15 and later do not recognize
+<code>scale(y)</code>, and earlier versions report it as <code>"identity"</code>. With
+<code>backend = "emmeans"</code>, which sets <code>transform = TRUE</code> by default, the
+contrasts are differences of the
 back-transformed means, and the plot draws them as differences. The plot
 draws ratio contrasts estimated with <code>transform = TRUE</code> as ratios if
 <code><a href="https://easystats.github.io/insight/reference/find_transformation.html" class="external-link">insight::find_transformation()</a></code> reports the transformation <code>"identity"</code>.

@@ -139,14 +139,15 @@ contrasts are ratios of the back-transformed means, and the plot draws
 them as ratios. If
 [`insight::find_transformation()`](https://easystats.github.io/insight/reference/find_transformation.html)
 reports the transformation `"identity"`, as it does for an untransformed
-response and for `scale(y)`, the plot draws them as differences. For
-other transformations, such as `sqrt(y)`, and for transformations that
+response, the plot draws them as differences. For other transformations,
+such as `sqrt(y)`, and for transformations that
 [`insight::find_transformation()`](https://easystats.github.io/insight/reference/find_transformation.html)
-does not recognize, the plot stops with an error. With
-`backend = "emmeans"`, which sets `transform = TRUE` by default, the
-contrasts are differences of the back-transformed means, and the plot
-draws them as differences. The plot draws ratio contrasts estimated with
-`transform = TRUE` as ratios if
+does not recognize, the plot stops with an error. insight 1.7.0.15 and
+later do not recognize `scale(y)`, and earlier versions report it as
+`"identity"`. With `backend = "emmeans"`, which sets `transform = TRUE`
+by default, the contrasts are differences of the back-transformed means,
+and the plot draws them as differences. The plot draws ratio contrasts
+estimated with `transform = TRUE` as ratios if
 [`insight::find_transformation()`](https://easystats.github.io/insight/reference/find_transformation.html)
 reports the transformation `"identity"`. For other transformations, it
 stops with an error, because for a transformed response they are not

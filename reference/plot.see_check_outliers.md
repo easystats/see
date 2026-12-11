@@ -115,6 +115,9 @@ A ggplot2-object.
 
 ## Details
 
+The plot includes alternative text that reports how many observations
+are flagged as outliers and by which methods.
+
 When using `type = "scree"`, the function will provide a scree-style
 distance plot that highlights two types of outliers. Observations
 exceeding the specified threshold are shown in warm colors, while
