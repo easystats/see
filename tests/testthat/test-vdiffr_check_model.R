@@ -136,7 +136,7 @@ test_that("plot.see_check_homogeneity() renders correctly", {
 
 test_that("plot.see_check_outliers() renders correctly", {
   set.seed(123)
-  model <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  model <- lm_mtcars()
 
   # Test outliers with default theme
   expect_doppelganger_with_seed(

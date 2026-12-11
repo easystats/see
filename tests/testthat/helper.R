@@ -15,6 +15,12 @@ if (
   )
 }
 
+# model shared by many tests, fitted anew in each call so that tests stay
+# independent of each other
+lm_mtcars <- function() {
+  stats::lm(mpg ~ wt + cyl + gear + disp, data = datasets::mtcars)
+}
+
 # Variant for plot snapshots that differ between operating systems. Linux
 # snapshots live in `_snaps/linux/`, all others in `_snaps/windows`. Calling one
 # `expect_doppelganger()` per plot with this variant keeps the snapshot names
