@@ -192,16 +192,18 @@ plot.see_parameters_model <- function(
   # do we have a measure for meta analysis (to label axis)
   meta_measure <- model_attributes$measure
 
+  raw_parameter <- x$Parameter
   if (is_bayesian) {
     cleaned_parameters <- model_attributes$parameter_info
     if (!is.null(cleaned_parameters)) {
       x <- merge(x, cleaned_parameters, sort = FALSE)
-      x$Parameter <- x$Cleaned_Parameter
       if (all(x$Group == "")) {
         x$Group <- NULL
       } else {
         x <- x[!startsWith(x$Group, "SD/Cor"), , drop = FALSE]
       }
+      raw_parameter <- x$Parameter
+      x$Parameter <- x$Cleaned_Parameter
     }
     attributes(x) <- c(attributes(x), model_attributes)
   }
@@ -251,7 +253,6 @@ plot.see_parameters_model <- function(
   ) {
     x$Parameter <- cp
   }
-
   if (isTRUE(show_density)) {
     insight::check_if_installed("ggdist")
 
@@ -390,6 +391,13 @@ plot.see_parameters_model <- function(
       names(pretty_names) <- gsub("^\\:(.*)", "\\1", names(pretty_names))
     }
   }
+
+  facets <- .add_categorical_brms_response(
+    x, raw_parameter, pretty_names, has_response, model_attributes, show_density
+  )
+  x <- facets$data
+  pretty_names <- facets$pretty_names
+  has_response <- facets$has_response
 
   # make sure components are sorted in original order, not alphabetically
   if (has_effects) {
@@ -934,6 +942,35 @@ plot.see_parameters_model <- function(
     geom_vline(xintercept = estimate, colour = "grey70") +
     geom_point(size = size_point, colour = "#34465d") +
     labs(y = "Standard Error", x = measure)
+}
+
+
+.add_categorical_brms_response <- function(
+  x, raw_parameter, pretty_names, has_response, model_attributes, show_density
+) {
+  # Older parameters versions omit response labels for categorical brms models.
+  category_prefix <- "^b_mu([^_]+)_"
+  if (
+    isTRUE(model_attributes$ordinal_model) &&
+      "brmsfit" %in% model_attributes$model_class &&
+      identical(model_attributes$effects, "fixed") &&
+      !isTRUE(show_density) &&
+      !any(c("Group", "Response") %in% names(x)) &&
+      all(grepl(category_prefix, raw_parameter))
+  ) {
+    response <- sub(paste0(category_prefix, ".*$"), "\\1", raw_parameter)
+    if (length(unique(response)) > 1L) {
+      x$Response <- response
+      has_response <- TRUE
+      uncleaned <- which(x$Parameter == raw_parameter | x$Parameter == sub("^b_", "", raw_parameter))
+      x$Parameter[uncleaned] <- sub(category_prefix, "", raw_parameter[uncleaned])
+      if (!is.null(names(pretty_names))) {
+        names(pretty_names) <- sub(category_prefix, "", names(pretty_names))
+      }
+    }
+  }
+
+  list(data = x, pretty_names = pretty_names, has_response = has_response)
 }
 
 

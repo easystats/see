@@ -10,6 +10,10 @@
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
+- Forest plots of fixed parameters from categorical `brms` models facet by
+  response category when older versions of *parameters* omit the response
+  labels (#480).
+
 - SEM plots draw means and intercepts as paths from a triangle labelled `1` (#113).
 
 - Collinearity plots include alternative text that summarizes how many terms
