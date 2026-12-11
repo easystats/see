@@ -4,7 +4,7 @@
 \alias{plot.see_estimate_contrasts}
 \title{Plot method for estimating contrasts}
 \usage{
-\method{plot}{see_estimate_contrasts}(x, data = NULL, show_data = FALSE, ...)
+\method{plot}{see_estimate_contrasts}(x, data = NULL, show_data = FALSE, show_difference = FALSE, ...)
 }
 \arguments{
 \item{x}{An object.}
@@ -43,6 +43,14 @@ example, a numeric \code{by} variable has values that the means were not
 estimated at. Data at factor or character \code{by} levels that the
 contrasts lack are left out instead.
 }}
+
+\item{show_difference}{Logical. If \code{TRUE}, the plot draws the point estimate
+of each contrast as a line through its beam, from the mean of \code{Level1} to
+the mean of \code{Level1} minus the estimate (or divided by the estimate for
+ratios). The estimate comes from the column named in the \code{coef_name}
+attribute of the contrasts, else from the first of the columns
+\code{Difference}, \code{Ratio}, \code{Median}, \code{Mean}, and \code{MAP}. The plot stops with an
+error if the contrasts have none of these columns.}
 
 \item{...}{Arguments passed to or from other methods.}
 }

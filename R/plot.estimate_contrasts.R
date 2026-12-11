@@ -611,6 +611,13 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
   # a difference is Mean1 - Mean2 and a ratio is Mean1 / Mean2, so the
   # lighthouse at Level2 spans the values of Mean2 that the interval allows
   tip <- if (geometry == "ratio") `/` else `-`
+  # the tip of the point estimate of the contrast, for `show_difference`
+  estimate <- .contrast_estimate_column(polygons)
+  polygons$Tip <- if (is.na(estimate)) {
+    NA_real_
+  } else {
+    tip(polygons$Mean1, polygons[[estimate]])
+  }
   polygons <- rbind(
     cbind(
       polygons,
@@ -742,6 +749,13 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
 #' @inheritParams data_plot
 #' @param data The estimated means, obtained with
 #'   `modelbased::estimate_means()`.
+#' @param show_difference Logical. If `TRUE`, the plot draws the point estimate
+#'   of each contrast as a line through its beam, from the mean of `Level1` to
+#'   the mean of `Level1` minus the estimate (or divided by the estimate for
+#'   ratios). The estimate comes from the column named in the `coef_name`
+#'   attribute of the contrasts, else from the first of the columns
+#'   `Difference`, `Ratio`, `Median`, `Mean`, and `MAP`. The plot stops with an
+#'   error if the contrasts have none of these columns.
 #' @param show_data Logical. If `TRUE`, the plot draws the raw data of the model
 #'   as jittered points behind the lighthouses. The raw data come from
 #'   `insight::get_data()` for the model stored in `x`, not from `data`. A
@@ -853,8 +867,16 @@ plot.see_estimate_contrasts <- function(
   x,
   data = NULL,
   show_data = FALSE,
+  show_difference = FALSE,
   ...
 ) {
+  if (
+    !is.logical(show_difference) ||
+      length(show_difference) != 1L ||
+      is.na(show_difference)
+  ) {
+    insight::format_error("`show_difference` must be `TRUE` or `FALSE`.")
+  }
   if (!is.logical(show_data) || length(show_data) != 1L || is.na(show_data)) {
     insight::format_error("`show_data` must be `TRUE` or `FALSE`.")
   }
@@ -891,6 +913,16 @@ plot.see_estimate_contrasts <- function(
       )
   }
 
+  beams <- .lightbeams(x$geom_polygon)
+  if (show_difference && all(is.na(beams$yend))) {
+    insight::format_error(
+      paste(
+        "`show_difference = TRUE` needs a column with the estimate of the",
+        "contrasts, such as `Difference`, `Ratio`, or `Median`."
+      )
+    )
+  }
+
   # blank layer of the means first, so the x axis keeps their order
   p <- p +
     ggplot2::geom_blank(
@@ -898,7 +930,7 @@ plot.see_estimate_contrasts <- function(
       ggplot2::aes(x = .data$x)
     ) +
     geom_lightbeam(
-      data = .lightbeams(x$geom_polygon),
+      data = beams,
       ggplot2::aes(
         x = .data$x,
         y = .data$y,
@@ -909,7 +941,24 @@ plot.see_estimate_contrasts <- function(
       ),
       alpha = 0.1,
       na.rm = TRUE
-    ) +
+    )
+  # the point estimate of each contrast, as a line through its beam
+  if (show_difference) {
+    p <- p +
+      ggplot2::geom_segment(
+        data = beams,
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          yend = .data$yend,
+          group = .data$group
+        ),
+        color = "grey30",
+        na.rm = TRUE
+      )
+  }
+  p <- p +
     ggplot2::geom_pointrange(
       data = x$geom_pointrange,
       ggplot2::aes(
@@ -954,6 +1003,23 @@ plot.see_estimate_contrasts <- function(
 }
 
 
+# the column with the point estimate of a contrast, or NA if there is none
+#' @keywords internal
+.contrast_estimate_column <- function(contrasts) {
+  coef_name <- attr(contrasts, "coef_name", exact = TRUE)
+  candidates <- c(
+    if (is.character(coef_name) && length(coef_name) == 1L) coef_name,
+    "Difference",
+    "Ratio",
+    "Median",
+    "Mean",
+    "MAP"
+  )
+  candidates <- candidates[candidates %in% names(contrasts)]
+  if (length(candidates)) candidates[1] else NA_character_
+}
+
+
 # one row per beam, from the three polygon rows per contrast (the estimate of
 # Level1, then the two tips at Level2)
 #' @keywords internal
@@ -972,6 +1038,7 @@ plot.see_estimate_contrasts <- function(
   beams$xend <- polygons$x[vertex(2L)]
   beams$ymin <- polygons$y[vertex(2L)]
   beams$ymax <- polygons$y[vertex(3L)]
+  beams$yend <- polygons$Tip[vertex(1L)]
   beams
 }
 

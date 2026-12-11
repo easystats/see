@@ -105,3 +105,32 @@ test_that("lighthouse plots match the labels of emmeans contrasts", {
     fig = plot_lighthouse(c("4", "6", "8"), FALSE)
   )
 })
+
+test_that("lighthouse plots draw the estimate of each contrast", {
+  data(iris)
+
+  model <- lm(Sepal.Width ~ Species, data = iris)
+  contrasts <- modelbased::estimate_contrasts(model, contrast = "Species")
+  means <- modelbased::estimate_means(model, by = "Species")
+
+  p <- plot(contrasts, means, show_difference = TRUE)
+  layer <- p$layers[[which(
+    vapply(p$layers, function(i) inherits(i$geom, "GeomSegment"), logical(1))
+  )]]
+  expect_equal(
+    layer$data$yend,
+    layer$data$y - contrasts$Difference[match(
+      paste(layer$data$Level1, layer$data$Level2),
+      paste(contrasts$Level1, contrasts$Level2)
+    )]
+  )
+  expect_error(
+    plot(contrasts, means, show_difference = NA),
+    regexp = "show_difference"
+  )
+
+  vdiffr::expect_doppelganger(
+    title = "`plot.estimate_contrasts()` works - lighthouse, with difference",
+    fig = plot(contrasts, means, show_difference = TRUE)
+  )
+})
