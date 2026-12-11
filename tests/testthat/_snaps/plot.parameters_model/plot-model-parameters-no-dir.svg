@@ -52,9 +52,9 @@
 <text x='29.70' y='225.02' text-anchor='end' style='font-size: 12.10px; font-family: sans;' textLength='14.80px' lengthAdjust='spacingAndGlyphs'>cyl</text>
 <text x='29.70' y='111.05' text-anchor='end' style='font-size: 12.10px; font-family: sans;' textLength='12.10px' lengthAdjust='spacingAndGlyphs'>wt</text>
 <polyline points='40.66,517.17 714.52,517.17 ' style='stroke-width: 1.07; stroke-linecap: square;' />
-<text x='72.37' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='10.76px' lengthAdjust='spacingAndGlyphs'>-6</text>
-<text x='243.88' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='10.76px' lengthAdjust='spacingAndGlyphs'>-4</text>
-<text x='415.39' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='10.76px' lengthAdjust='spacingAndGlyphs'>-2</text>
+<text x='72.37' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='13.80px' lengthAdjust='spacingAndGlyphs'>−6</text>
+<text x='243.88' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='13.80px' lengthAdjust='spacingAndGlyphs'>−4</text>
+<text x='415.39' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='13.80px' lengthAdjust='spacingAndGlyphs'>−2</text>
 <text x='586.89' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='6.73px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='377.59' y='567.78' text-anchor='middle' style='font-size: 13.20px; font-family: sans;' textLength='62.37px' lengthAdjust='spacingAndGlyphs'>Coefficient</text>
 <text x='5.48' y='15.70' style='font-size: 14.85px; font-family: sans;' textLength='201.44px' lengthAdjust='spacingAndGlyphs'>plot.model_parameters_no_dir</text>

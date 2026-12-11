@@ -2,6 +2,9 @@
 
 ## Changes
 
+- `plot()` for `model_parameters()` labels negative axis values with a
+  typographic minus sign (U+2212) instead of a hyphen (#191).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 

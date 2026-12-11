@@ -265,6 +265,12 @@
 }
 
 
+# default ggplot2 axis labels, with a typographic minus sign (U+2212)
+.label_minus <- function(x) {
+  sub("-", "−", format(x, trim = TRUE, justify = "left"), fixed = TRUE)
+}
+
+
 .is_integer <- function(x) {
   is.numeric(x) && all(floor(x) == x, na.rm = TRUE)
 }
