@@ -870,16 +870,8 @@ plot.see_estimate_contrasts <- function(
   show_difference = FALSE,
   ...
 ) {
-  if (
-    !is.logical(show_difference) ||
-      length(show_difference) != 1L ||
-      is.na(show_difference)
-  ) {
-    insight::format_error("`show_difference` must be `TRUE` or `FALSE`.")
-  }
-  if (!is.logical(show_data) || length(show_data) != 1L || is.na(show_data)) {
-    insight::format_error("`show_data` must be `TRUE` or `FALSE`.")
-  }
+  .check_flag(show_difference, "show_difference")
+  .check_flag(show_data, "show_data")
 
   contrast_data <- x
   if (!inherits(x, "data_plot")) {
@@ -1000,6 +992,15 @@ plot.see_estimate_contrasts <- function(
   }
 
   p
+}
+
+
+# a single TRUE or FALSE
+#' @keywords internal
+.check_flag <- function(x, name) {
+  if (!is.logical(x) || length(x) != 1L || is.na(x)) {
+    insight::format_error(paste0("`", name, "` must be `TRUE` or `FALSE`."))
+  }
 }
 
 
