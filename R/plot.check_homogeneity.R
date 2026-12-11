@@ -7,6 +7,9 @@
 #'
 #' @return A ggplot2-object.
 #'
+#' @details The plot includes alternative text that reports the test and its
+#' p-value.
+#'
 #' @examples
 #' library(performance)
 #'
@@ -24,6 +27,7 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
   }
 
   method <- paste0("Homogeneity of Variance (", attr(x, "method"), ")")
+  alt <- .homogeneity_alt_text(x)
 
   dat <- insight::get_data(model)
   resp <- insight::get_response(model)
@@ -125,7 +129,7 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
       }
   }
 
-  p +
+  p <- p +
     scale_fill_flat_d() +
     scale_x_discrete(labels = NULL) +
     theme_modern(
@@ -141,6 +145,28 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
       subtitle = "Groups should be evenly spread"
     ) +
     theme(plot.title.position = "plot")
+
+  .add_alt_text(p, alt)
+}
+
+
+.homogeneity_alt_text <- function(x) {
+  alt <- "Violin plots of the group mean-centered response for each group."
+  p <- suppressWarnings(as.numeric(x))[1]
+  if (is.na(p)) {
+    return(alt)
+  }
+  sprintf(
+    "%s The %s has %s, so %s.",
+    alt,
+    attr(x, "method"),
+    .alt_p(p),
+    if (p < 0.05) {
+      "the variances differ between groups"
+    } else {
+      "the variances are consistent with homogeneity"
+    }
+  )
 }
 
 

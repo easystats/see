@@ -21,6 +21,10 @@ A ggplot2-object.
 The \code{plot()} method for the \code{performance::check_homogeneity()}
 function.
 }
+\details{
+The plot includes alternative text that reports the test and its
+p-value.
+}
 \examples{
 library(performance)
 
