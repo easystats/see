@@ -18,3 +18,18 @@ test_that("plot() methods return objects that accept ggplot2 modifications", {
     expect_identical(modified$labels$title, "Custom title", info = nm)
   }
 })
+
+test_that("plot() for Mahalanobis outliers returns a labelled ggplot (#262)", {
+  skip_if_not_installed("performance")
+  skip_if_not_installed("ggrepel")
+  co <- performance::check_outliers(
+    mtcars[, c("mpg", "disp", "hp")],
+    method = "mahalanobis"
+  )
+  for (type in c("dots", "scree")) {
+    p <- plot(co, type = type, verbose = FALSE)
+    expect_s3_class(p, "ggplot")
+    expect_identical(ggplot2::get_labs(p)$y, "Mahalanobis Distance")
+    expect_no_error(ggplot2::ggplot_build(p))
+  }
+})
