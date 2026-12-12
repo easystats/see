@@ -140,3 +140,12 @@ test_that("`plot.see_parameters_model()` random parameters works", {
     fig = plot(result)
   )
 })
+
+test_that("`plot.see_parameters_model()` labels negative values with a minus sign", {
+  skip_if_not_installed("parameters")
+  m <- lm(mpg ~ wt + hp, data = mtcars)
+  p <- plot(parameters::model_parameters(m))
+  labels <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x$get_labels()
+  expect_true(any(startsWith(labels, "\u2212")))
+  expect_false(any(startsWith(labels, "-")))
+})

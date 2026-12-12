@@ -612,7 +612,10 @@ plot.see_parameters_model <- function(
           hjust = "inward",
           size = size_text
         ) +
-        xlim(c(min(new_range), max(new_range)))
+        scale_x_continuous(
+          limits = c(min(new_range), max(new_range)),
+          labels = .label_minus
+        )
     }
   }
 
@@ -641,6 +644,8 @@ plot.see_parameters_model <- function(
         limits = c(axis_range[x_low], axis_range[x_high]),
         labels = sprintf("%g", axis_range[x_low:x_high])
       )
+  } else if (!p$scales$has_scale("x")) {
+    p <- p + scale_x_continuous(labels = .label_minus)
   }
 
   # wrap plot into facets, depending on the components
