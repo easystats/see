@@ -13,9 +13,7 @@ test_that("`plot.see_estimate_contrasts()` works", {
 
 # contrasts of `am` within each level of `cyl`
 contrasts_by_fixture <- function() {
-  d <- mtcars
-  d$cyl <- factor(d$cyl)
-  d$am <- factor(d$am, labels = c("auto", "manual"))
+  d <- mtcars_factors(cyl = TRUE, am = TRUE)
   model <- lm(mpg ~ cyl * am, data = d)
   list(
     data = d,
@@ -346,7 +344,7 @@ test_that("lighthouse plots accept `contrast` and `by` given with target values"
   skip_if_not_installed("modelbased")
   skip_if_not_installed("marginaleffects")
 
-  model <- lm(Sepal.Width ~ Species, data = iris)
+  model <- lm_iris_width()
   contrasts <- modelbased::estimate_contrasts(
     model,
     contrast = "Species=c('setosa','virginica')"
@@ -356,8 +354,7 @@ test_that("lighthouse plots accept `contrast` and `by` given with target values"
   expect_identical(attr(dp, "info")$xlab, "Species")
   expect_identical(polygon_rows_per_contrast(dp$geom_polygon), 3L)
 
-  d <- mtcars
-  d$am <- factor(d$am, labels = c("auto", "manual"))
+  d <- mtcars_factors(am = TRUE)
   model <- lm(mpg ~ am * wt, data = d)
   contrasts <- modelbased::estimate_contrasts(
     model,
@@ -470,7 +467,7 @@ test_that("the suggested estimate_means() call can be pasted", {
   skip_if_not_installed("modelbased")
   skip_if_not_installed("marginaleffects")
 
-  model <- lm(Sepal.Width ~ Species, data = iris)
+  model <- lm_iris_width()
   contrasts <- modelbased::estimate_contrasts(
     model,
     contrast = 'Species=c("setosa","virginica")'
@@ -1256,7 +1253,7 @@ test_that("`show_data = TRUE` stops for data values the means lack", {
   skip_if_not_installed("modelbased")
   skip_if_not_installed("marginaleffects")
 
-  model <- lm(Sepal.Width ~ Species, data = iris)
+  model <- lm_iris_width()
   contrasts <- modelbased::estimate_contrasts(
     model,
     contrast = "Species=c('setosa','virginica')"
@@ -1269,8 +1266,7 @@ test_that("`show_data = TRUE` stops for data values the means lack", {
   expect_error(plot(contrasts, means, show_data = TRUE), regexp = "versicolor")
   expect_error(plot(contrasts, means, show_data = TRUE), regexp = "Species")
 
-  d <- mtcars
-  d$am <- factor(d$am, labels = c("auto", "manual"))
+  d <- mtcars_factors(am = TRUE)
   model <- lm(mpg ~ am * wt, data = d)
   contrasts <- modelbased::estimate_contrasts(
     model,
@@ -1620,8 +1616,7 @@ test_that("lighthouse plots draw Bayesian ratio contrasts as ratios", {
   skip_if_not_installed("marginaleffects")
   skip_if_not_installed("rstanarm")
 
-  d <- mtcars
-  d$cyl <- factor(d$cyl)
+  d <- mtcars_factors(cyl = TRUE)
   model <- suppressWarnings(rstanarm::stan_glm(
     mpg ~ cyl,
     data = d,
@@ -1666,8 +1661,7 @@ test_that("lighthouse plots draw link-scale pairs from the marginaleffects and e
   skip_if_not_installed("marginaleffects")
   skip_if_not_installed("emmeans")
 
-  d <- mtcars
-  d$cyl <- factor(d$cyl, labels = c("four", "six", "eight"))
+  d <- mtcars_factors(cyl = c("four", "six", "eight"))
   estimates <- function(model, backend, predict) {
     list(
       means = modelbased::estimate_means(
@@ -1823,8 +1817,7 @@ test_that("lighthouse plots draw ratio contrasts with `transform = TRUE` of an u
   skip_if_not_installed("modelbased")
   skip_if_not_installed("marginaleffects")
 
-  d <- mtcars
-  d$cyl <- factor(d$cyl)
+  d <- mtcars_factors(cyl = TRUE)
   lighthouse_y <- function(model, ...) {
     contrasts <- modelbased::estimate_contrasts(
       model,
@@ -1858,8 +1851,7 @@ test_that("lighthouse plots of back-transformed contrasts draw a geometry the es
   skip_if_not_installed("modelbased")
   skip_if_not_installed("marginaleffects")
 
-  d <- mtcars
-  d$cyl <- factor(d$cyl)
+  d <- mtcars_factors(cyl = TRUE)
   geometric_means <- tapply(d$mpg, d$cyl, function(v) exp(mean(log(v))))
   expected <- c(
     "mpg" = "difference",
@@ -1930,8 +1922,7 @@ test_that("link-scale estimates count as the response scale only without a trans
   skip_if_not_installed("emmeans")
   skip_if_not_installed("glmmTMB")
 
-  d <- mtcars
-  d$cyl <- factor(d$cyl, labels = c("four", "six", "eight"))
+  d <- mtcars_factors(cyl = c("four", "six", "eight"))
   expect_predict_error <- function(contrasts, means) {
     message <- error_text(data_plot(contrasts, means))
     expect_match(

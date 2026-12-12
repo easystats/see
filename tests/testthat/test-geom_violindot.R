@@ -1,11 +1,5 @@
 skip_if_not_installed("ggdist", "3.3.3")
 
-iris_long <- data.frame(
-  Species = rep(iris$Species, times = 4),
-  variable = rep(names(iris)[1:4], each = nrow(iris)),
-  values = unlist(iris[1:4], use.names = FALSE)
-)
-
 # the dots layer is the one built on ggdist's GeomDots
 dots_layer <- function(layers) {
   is_dots <- vapply(
@@ -158,7 +152,7 @@ test_that("geom_violindot() dot arguments win over base-graphics aliases", {
 
 test_that("geom_violindot() gives the dots the same space as the half violins", {
   set.seed(1)
-  d <- data.frame(x = rep(c(10, 20, 30), each = 20), y = stats::rnorm(60))
+  d <- data_spaced_x()
   p <- ggplot2::ggplot(d, ggplot2::aes(x, y, group = x)) + geom_violindot()
   is_dots <- vapply(
     p$layers,
@@ -377,7 +371,7 @@ test_that("geom_violindot() keeps the dots at their values in horizontal plots",
 
 test_that("geom_violindot() scales the dot gap with the axis resolution", {
   set.seed(1)
-  d <- data.frame(x = rep(c(10, 20, 30), each = 20), y = stats::rnorm(60))
+  d <- data_spaced_x()
   p <- ggplot2::ggplot(d, ggplot2::aes(x, y, group = x)) +
     geom_violindot(interval = TRUE)
   dots <- ggplot2::layer_data(p, length(p$layers))

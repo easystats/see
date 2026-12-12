@@ -5,7 +5,7 @@ skip_if_not_installed("marginaleffects")
 test_that("lighthouse plots render correctly", {
   data(iris)
 
-  model <- lm(Sepal.Width ~ Species, data = iris)
+  model <- lm_iris_width()
   contrasts <- modelbased::estimate_contrasts(model, contrast = "Species")
   means <- modelbased::estimate_means(model, by = "Species")
 

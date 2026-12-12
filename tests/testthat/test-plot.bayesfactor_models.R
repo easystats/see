@@ -1,8 +1,9 @@
 test_that("plot.see_bayesfactor_models() labels pairwise probabilities in many-pies mode", {
-  lm0 <- stats::lm(qsec ~ 1, data = mtcars)
-  lm1 <- stats::lm(qsec ~ drat, data = mtcars)
-  lm2 <- stats::lm(qsec ~ wt, data = mtcars)
-  lm3 <- stats::lm(qsec ~ drat + wt, data = mtcars)
+  models <- lm_qsec()
+  lm0 <- models$null
+  lm1 <- models$drat
+  lm2 <- models$wt
+  lm3 <- models$both
   result <- bayestestR::bayesfactor_models(lm1, lm2, lm3, denominator = lm0)
 
   p_many <- plot(result, n_pies = "many", value = "probability")

@@ -5,7 +5,7 @@ test_that("`plot.see_check_normality()` works", {
   skip_if_not_installed("qqplotr")
 
   set.seed(123)
-  m_lm <<- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m_lm <<- lm_mtcars()
   result1 <- performance::check_normality(m_lm)
   result2 <- performance::check_normality(m_lm)
   result3 <- performance::check_normality(m_lm)

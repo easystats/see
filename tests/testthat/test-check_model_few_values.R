@@ -17,10 +17,10 @@ skip_if_not_installed("performance")
 }
 
 few_value_models <- list(
-  list(model = lm(mpg ~ factor(am), data = mtcars), k = 2),
+  list(model = lm_mpg_am(), k = 2),
   list(model = lm(Sepal.Length ~ Species, data = iris), k = 3),
   list(model = lm(mpg ~ factor(am) + factor(vs), data = mtcars), k = 4),
-  list(model = lm(mpg ~ factor(am) * factor(vs), data = mtcars), k = 4)
+  list(model = lm_mpg_am_vs(), k = 4)
 )
 
 
@@ -68,7 +68,7 @@ test_that("few-value panels draw error bars only when show_ci is TRUE", {
 
   # performance sets `show_ci = TRUE` for this model (its interaction term is
   # not of type factor), so the test does not override the attribute
-  m <- lm(mpg ~ factor(am) * factor(vs), data = mtcars)
+  m <- lm_mpg_am_vs()
   p <- plot(performance::check_model(m, show_ci = TRUE, panel = FALSE))
   for (panel in c("NCV", "HOMOGENEITY")) {
     geoms <- .layer_geoms(p[[panel]])
@@ -98,7 +98,7 @@ test_that("a one-observation cell gets no error bar", {
 
 
 test_that("heteroscedasticity and GLM homogeneity panels use cell means", {
-  m <- lm(mpg ~ factor(am), data = mtcars)
+  m <- lm_mpg_am()
   p_het <- plot(performance::check_heteroscedasticity(m))
   expect_no_warning(ggplot2::ggplot_build(p_het))
   expect_false(.has_smooth(p_het))
