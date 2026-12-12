@@ -62,6 +62,10 @@ _([related function documentation](https://easystats.github.io/performance/refer
 Example where model is **not** a good fit.
 
 ```{r}
+#| fig.alt: >-
+#|   Binned residuals plot for a logistic model, showing the average
+#|   residual of each bin of estimated probability with error bounds, red
+#|   bars marking the bins that fall outside the bounds.
 model <- glm(vs ~ wt + mpg, data = mtcars, family = "binomial")
 result <- binned_residuals(model)
 result
@@ -72,6 +76,10 @@ plot(result)
 Example where model **is** a good fit.
 
 ```{r}
+#| fig.alt: >-
+#|   Binned residuals plot for a logistic model with the average residual
+#|   of each bin of estimated probability inside the gray error bounds,
+#|   indicating a good fit.
 model <- suppressWarnings(glm(am ~ mpg + vs + cyl, data = mtcars, family = "binomial"))
 result <- binned_residuals(model)
 result
@@ -85,6 +93,10 @@ _([related function
 documentation](https://easystats.github.io/performance/reference/check_collinearity.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Dot plot of variance inflation factors for four predictors of a linear
+#|   model, with the vertical axis on a log scale and colored bands marking
+#|   low, moderate and high collinearity.
 m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
 result <- check_collinearity(m)
 
@@ -93,6 +105,10 @@ plot(result)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Variance inflation factors for the predictors of a zero-inflated mixed
+#|   model, in conditional and zero-inflated panels. The cover and cover2
+#|   predictors lie in the high collinearity band.
 library(glmmTMB)
 data(Salamanders)
 
@@ -136,12 +152,20 @@ There are two visualization options
 ### dot-plot with contour lines
 
 ```{r}
+#| fig.alt: >-
+#|   Plot of standardized residuals against leverage with dashed contour
+#|   lines, with the observations outside the contours labeled as
+#|   influential.
 plot(result, type = "dots")
 ```
 
 ### bars indicating influential observations
 
 ```{r}
+#| fig.alt: >-
+#|   Bar plot of Cook's distance for each observation of the model with
+#|   outliers, with a dashed line as threshold and the largest bars for the
+#|   added outlier observations.
 plot(result, type = "bars")
 ```
 
@@ -157,6 +181,10 @@ result2 <- check_normality(model2)
 ### Density Plot
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Density plot of the model residuals as a shaded area with a normal
+#|   curve drawn over it, to judge whether the residuals are normally
+#|   distributed.
 plot(result2, type = "density", data = model2)
 ```
 ```{r eval=FALSE}
@@ -166,6 +194,10 @@ plot(result2, type = "density")
 ### QQ Plot
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   Q-Q plot of the residuals against standard normal quantiles with a
+#|   reference line and a gray confidence band. Most points follow the
+#|   line.
 plot(result2, type = "qq", data = model2)
 ```
 ```{r eval=FALSE}
@@ -175,6 +207,9 @@ plot(result2, type = "qq")
 ### PP Plot
 
 ```{r echo=FALSE}
+#| fig.alt: >-
+#|   P-P plot of the residuals against the standard normal cumulative
+#|   probabilities with a reference line and a gray confidence band.
 plot(result2, type = "pp", data = model2)
 ```
 ```{r eval=FALSE}
@@ -186,6 +221,10 @@ plot(result2, type = "pp")
 _([related function documentation](https://easystats.github.io/performance/reference/check_normality.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Two Q-Q plot panels, one for the random intercepts and one for the
+#|   random slopes of Days per Subject, with error bars and a reference
+#|   line.
 model <- lmer(Reaction ~ Days + (Days | Subject), sleepstudy)
 result <- check_normality(model, effects = "random")
 plot(result)
@@ -196,6 +235,10 @@ plot(result)
 _([related function documentation](https://easystats.github.io/performance/reference/check_heteroscedasticity.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of the square root of the absolute standardized residuals
+#|   against the fitted values with a smooth line, for judging whether the
+#|   variance is constant.
 model <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
 result <- check_heteroscedasticity(model)
 plot(result)
@@ -206,6 +249,10 @@ plot(result)
 _([related function documentation](https://easystats.github.io/performance/reference/check_homogeneity.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Violin plots of the group-mean-centered values of the response for
+#|   each combination of supplement and dose in ToothGrowth, with labels
+#|   for the group names, to compare variances.
 model <- lm(len ~ supp + dose, data = ToothGrowth)
 result <- check_homogeneity(model)
 plot(result)
@@ -216,6 +263,9 @@ plot(result)
 _([related function documentation](https://easystats.github.io/performance/reference/check_predictions.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Posterior predictive check with the observed mpg density as a green
+#|   line over many thin blue lines of model-simulated data.
 model <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
 check_predictions(model)
 ```
@@ -224,6 +274,10 @@ To check if the model properly captures the variation in the data, use
 `check_range = TRUE`:
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels. The top is a posterior predictive density check of mpg.
+#|   The bottom shows histograms of the minimum and maximum of simulated
+#|   data with the observed value marked.
 model <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
 check_predictions(model, check_range = TRUE)
 ```
@@ -239,6 +293,10 @@ The composition of plots when checking model assumptions depends on the type of 
 ### Logistic regression model
 
 ```{r fig.height=12, fig.width=10}
+#| fig.alt: >-
+#|   Panel of five diagnostic plots for a logistic model: posterior
+#|   predictive check, binned residuals, influential observations,
+#|   collinearity and distribution of quantile residuals.
 model <- glm(vs ~ wt + mpg, data = mtcars, family = "binomial")
 check_model(model)
 ```
@@ -246,6 +304,11 @@ check_model(model)
 ### Using different discrete plot type for posterior predictive checks
 
 ```{r fig.height=12, fig.width=10}
+#| fig.alt: >-
+#|   Panel of five diagnostic plots for a logistic model using discrete
+#|   plot types for the posterior predictive check: predictive check,
+#|   binned residuals, influential observations, collinearity and quantile
+#|   residuals.
 out <- check_model(model)
 plot(out, type = "discrete_both")
 ```
@@ -253,6 +316,11 @@ plot(out, type = "discrete_both")
 ### Modelling count data
 
 ```{r fig.height=12, fig.width=10}
+#| fig.alt: >-
+#|   Panel of six diagnostic plots for a Poisson model: posterior
+#|   predictive check, misspecified dispersion and zero-inflation,
+#|   homogeneity of variance, influential observations, collinearity and
+#|   quantile residuals.
 model <- glm(
   count ~ spp + mined + cover,
   family = poisson(),
@@ -264,6 +332,11 @@ check_model(model)
 ## Checks for linear (mixed) models
 
 ```{r fig.height=12, fig.width=10}
+#| fig.alt: >-
+#|   Panel of eight diagnostic plots for a mixed model: predictive check,
+#|   linearity, homogeneity of variance, influential observations,
+#|   collinearity, quantile residuals, and normality of residuals and
+#|   random effects.
 model <- lmer(Reaction ~ Days + (Days | Subject), sleepstudy)
 check_model(model)
 ```
@@ -292,6 +365,10 @@ normalized and larger values indicate better model performance. Hence, points
 closer to the center indicate worse fit indices.
 
 ```{r}
+#| fig.alt: >-
+#|   Radar plot comparing four linear models on normalized fit indices such
+#|   as R2, adjusted R2, RMSE, sigma, AIC and BIC. Larger values lie
+#|   farther from the center and indicate better fit.
 data(iris)
 lm1 <- lm(Sepal.Length ~ Species, data = iris)
 lm2 <- lm(Sepal.Length ~ Species + Petal.Length, data = iris)
@@ -309,6 +386,10 @@ plot(result)
 _([related function documentation](https://easystats.github.io/performance/reference/check_distribution.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   Three panels for the residuals of a mixed model: horizontal bars with
+#|   the predicted share of each candidate distribution, a density plot of
+#|   the residuals and a histogram of the residuals.
 model <- lmer(Reaction ~ Days + (Days | Subject), sleepstudy)
 result <- check_distribution(model)
 
@@ -317,6 +398,10 @@ plot(result)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Three panels for a simulated Poisson vector: horizontal bars with the
+#|   predicted share of candidate distributions, a density plot and a
+#|   histogram of the values.
 vec <- bayestestR::distribution_poisson(n = 500, lambda = 2.5)
 result <- check_distribution(vec)
 
@@ -329,6 +414,18 @@ plot(result)
 _([related function documentation](https://easystats.github.io/performance/reference/check_dag.html))_
 
 ```{r}
+#| fig.alt:
+#|   - >-
+#|       Two directed acyclic graphs side by side comparing the current
+#|       model and the required model for the effect of x on y, with nodes
+#|       colored by role and arrows showing the paths.
+#|   - >-
+#|       Directed acyclic graph of the current model specification, with
+#|       nodes colored as outcome, exposure, adjusted or unadjusted
+#|       variables and arrows showing the paths.
+#|   - >-
+#|       Directed acyclic graph of the required model specification, with
+#|       nodes colored by role and arrows showing the paths.
 dag <- check_dag(
   y ~ x + b + c,
   x ~ b,
@@ -352,6 +449,10 @@ plot(dag, which = "required")
 _([related function documentation](https://easystats.github.io/performance/reference/performance_roc.html))_
 
 ```{r}
+#| fig.alt: >-
+#|   ROC curve of a logistic model on test data, with sensitivity on the
+#|   vertical axis, 1 minus specificity on the horizontal axis and a dashed
+#|   diagonal line for chance level.
 data(iris)
 set.seed(123)
 iris$y <- rbinom(nrow(iris), size = 1, 0.3)
@@ -370,6 +471,10 @@ plot(result)
 You can also compare ROC curves for different models.
 
 ```{r}
+#| fig.alt: >-
+#|   ROC curves of two logistic models in different colors, with
+#|   sensitivity on the vertical axis, 1 minus specificity on the
+#|   horizontal axis and a dashed diagonal line for chance.
 set.seed(123)
 library(bayestestR)
 

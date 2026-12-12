@@ -84,6 +84,10 @@ estimates from MCMC draws.
 By default, all distributions are "stacked", i.e. overlaying each other.
 
 ```{r}
+#| fig.alt: >-
+#|   Overlaid density curves of the posterior distributions of the six
+#|   parameters of a Bayesian regression of Sepal.Length on Petal.Width and
+#|   Species, drawn on a shared horizontal axis.
 result <- estimate_density(model)
 
 plot(result)
@@ -92,6 +96,10 @@ plot(result)
 To get ridge lines separated by parameters, use `stack = FALSE`.
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot with one posterior density per model parameter, stacked
+#|   vertically instead of overlaid, with the parameter values on the
+#|   horizontal axis.
 plot(result, stack = FALSE)
 ```
 
@@ -101,6 +109,10 @@ For many plots, when the model has defined priors, you can add a layer from the
 prior distribution for the parameters with `priors = TRUE`.
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of the posterior density for each model parameter with
+#|   the prior density added as a gray layer, showing how far the
+#|   posteriors moved from the priors.
 plot(result, stack = FALSE, priors = TRUE)
 ```
 
@@ -111,6 +123,10 @@ _([related function documentation](https://easystats.github.io/bayestestR/refere
 There is a convenient short cut to plot posterior samples directly from `bayestestR::describe_posterior()`, which internally calls `estimate_density()` and `plot()`:
 
 ```{r}
+#| fig.alt: >-
+#|   Density plot of the posterior distributions of the model parameters,
+#|   drawn from the output of describe_posterior() and overlaid on a shared
+#|   horizontal axis.
 result <- describe_posterior(model)
 plot(result)
 ```
@@ -131,6 +147,10 @@ that is of the median's sign. Although differently expressed, this index is
 fairly similar (i.e., is strongly correlated) to the frequentist p-value
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of the posterior of each parameter with a dotted line
+#|   at zero. The area on the side of the median's sign is colored to show
+#|   the probability of direction.
 result <- p_direction(model)
 
 result
@@ -143,6 +163,14 @@ in a separate facet. Use `n_columns` to define the layout, i.e. how many columns
 are used to display the facets.
 
 ```{r fig.width=9, fig.height=9}
+#| fig.alt:
+#|   - >-
+#|       Faceted ridgeline plots of posterior distributions with the
+#|       probability of direction shaded, one panel per model effect and
+#|       component, arranged in columns, with a dotted zero line.
+#|   - >-
+#|       The same faceted ridgeline plots of the probability of direction,
+#|       arranged in a single column.
 result <- p_direction(model2, effects = "all", component = "all")
 
 result
@@ -154,6 +182,10 @@ plot(result, n_columns = NULL)
 ### Adding Prior Samples
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of the posterior of each parameter with the probability
+#|   of direction shaded and the prior density added as a gray layer, with
+#|   a dotted line at zero.
 result <- p_direction(model)
 plot(result, priors = TRUE)
 ```
@@ -170,6 +202,10 @@ Mathematically, it is defined as the proportion of the posterior distribution of
 the median sign above the threshold.
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of each parameter's posterior with a dotted line at
+#|   zero. Shading separates the area beyond the practical significance
+#|   threshold from the area within it.
 result <- p_significance(model)
 
 result
@@ -178,6 +214,14 @@ plot(result)
 ```
 
 ```{r fig.width=8, fig.height=10}
+#| fig.alt:
+#|   - >-
+#|       Faceted ridgeline plots of posterior distributions with the area
+#|       beyond the significance threshold shaded, one panel per effect and
+#|       component, arranged in columns.
+#|   - >-
+#|       The same faceted plots of practical significance, arranged in a
+#|       single column.
 result <- p_significance(model2, effects = "all", component = "all", verbose = FALSE)
 
 result
@@ -189,6 +233,10 @@ plot(result, n_columns = NULL)
 ### Adding Prior Samples
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of each parameter's posterior with the practical
+#|   significance threshold shaded and the prior density added as a gray
+#|   layer.
 result <- p_significance(model)
 plot(result, priors = TRUE)
 ```
@@ -203,6 +251,10 @@ shows the posterior distribution of related parameters and emphasizes the point
 estimate within the plot.
 
 ```{r fig.height=10}
+#| fig.alt: >-
+#|   Panels of posterior density plots, one per parameter, each with the
+#|   point estimate marked on the density curve, such as the median, mean
+#|   or MAP, and a dotted line at zero.
 result <- point_estimate(model)
 
 result
@@ -211,6 +263,9 @@ plot(result)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Posterior density of one parameter with two point estimates, the MAP
+#|   and the mean, marked on the curve and labeled.
 result <- point_estimate(model, centrality = c("map", "mean"))
 
 result
@@ -221,6 +276,9 @@ plot(result, panel = FALSE)[[2]]
 ### Adding Prior Samples
 
 ```{r fig.height=10}
+#| fig.alt: >-
+#|   Panels of posterior density plots, one per parameter, with the point
+#|   estimate marked and the prior density added in gray.
 result <- point_estimate(model)
 plot(result, priors = TRUE)
 ```
@@ -237,6 +295,10 @@ The HDI can be used in the context of uncertainty characterisation of posterior
 distributions as Credible Interval (CI).
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of the posterior of each parameter with shaded bands
+#|   for the 50%, 75%, 89% and 95% highest density intervals, colored with
+#|   the flat palette.
 result <- hdi(model, ci = c(0.5, 0.75, 0.89, 0.95))
 
 result
@@ -245,6 +307,14 @@ plot(result) + scale_fill_flat()
 ```
 
 ```{r fig.width=9, fig.height=9}
+#| fig.alt:
+#|   - >-
+#|       Faceted ridgeline plots of posterior distributions with shaded
+#|       50%, 75% and 89% highest density intervals, one panel per effect
+#|       and component, in two columns, in metro colors.
+#|   - >-
+#|       The same faceted plots of highest density intervals in a single
+#|       column, in material colors.
 result <- hdi(model2, ci = c(0.5, 0.75, 0.89), effects = "all", component = "all")
 
 plot(result, n_columns = 2) + scale_fill_metro()
@@ -261,6 +331,15 @@ and posterior distributions for each parameter (note that by default
 border.
 
 ```{r}
+#| fig.alt:
+#|   - >-
+#|       Panels of prior and posterior density curves for each parameter,
+#|       with the support interval shown as a shaded rectangle with dashed
+#|       border, in ice-blue colors.
+#|   - >-
+#|       Panels showing the updating factor (posterior over prior density)
+#|       for each parameter, with a dotted horizontal line at the BF level
+#|       and the shaded support interval, in ice-blue colors.
 library(logspline) # needed for `si()`
 
 result <- si(model, verbose = FALSE)
@@ -287,6 +366,10 @@ HDI levels, and adds a "rope" region to the plot that indicates which portion of
 the posterior distributions lies inside (and outside) the ROPE.
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of each posterior with 90% and 95% highest density
+#|   intervals in green shades and the ROPE drawn as a red band that marks
+#|   the share of the posterior inside it.
 result <- rope(model, ci = c(0.9, 0.95))
 
 result
@@ -296,6 +379,10 @@ plot(result, rope_color = "red") +
 ```
 
 ```{r fig.width=8, fig.height=10}
+#| fig.alt: >-
+#|   Faceted ridgeline plots of the posteriors with 90% and 95% HDI bands
+#|   in social media colors and a gray ROPE region, one panel per effect
+#|   and component.
 result <- rope(model2, ci = c(0.9, 0.95), effects = "all", component = "all", verbose = FALSE)
 
 result
@@ -316,6 +403,10 @@ percentage is sufficiently low, the null hypothesis is rejected. If this
 percentage is sufficiently high, the null hypothesis is accepted.
 
 ```{r}
+#| fig.alt: >-
+#|   Ridgeline plot of each parameter's posterior on a dark background,
+#|   with the HDI filled by the equivalence decision (accepted, rejected or
+#|   undecided) and the ROPE marked by vertical lines.
 result <- equivalence_test(model, verbose = FALSE)
 
 result
@@ -326,6 +417,10 @@ plot(result) +
 ```
 
 ```{r fig.width=9, fig.height=6}
+#| fig.alt: >-
+#|   Ridgeline plots on a dark background with panels for the 89% and 95%
+#|   HDI, each parameter's posterior filled by the equivalence test
+#|   decision, with vertical lines at the ROPE limits.
 result <- equivalence_test(model, ci = c(0.89, 0.95))
 
 result
@@ -336,6 +431,10 @@ plot(result) +
 ```
 
 ```{r fig.width=11, fig.height=9}
+#| fig.alt: >-
+#|   Faceted ridgeline plots of equivalence test results in three columns,
+#|   with HDI panels for each effect and component and fills showing the
+#|   decision on the null hypothesis.
 result <- equivalence_test(
   model2,
   ci = c(0.89, 0.95),
@@ -362,6 +461,10 @@ represent the density of the null at the value - the ratio of their heights is
 the value of the Savage-Dickey Bayes factor:
 
 ```{r}
+#| fig.alt: >-
+#|   Panels of prior and posterior density curves for each parameter with
+#|   two dots marking both densities at the null value, whose height ratio
+#|   gives the Savage-Dickey Bayes factor.
 result <- bayesfactor_parameters(model, verbose = FALSE)
 
 result
@@ -377,6 +480,10 @@ distribution mass of the posterior has shifted outside or inside the null
 interval relative to the prior distribution:
 
 ```{r}
+#| fig.alt: >-
+#|   Panels of prior and posterior density curves for each parameter with
+#|   two dashed vertical lines marking the interval null, used to compute
+#|   the Bayes factor.
 result <- bayesfactor_parameters(model, null = rope_range(model))
 
 result
@@ -408,6 +515,10 @@ prior odds are 1, and the posterior odds are equal to the Bayes factor.] It is
 possible to plot all compared models on one (pizza) pie:
 
 ```{r}
+#| fig.alt: >-
+#|   Pizza plot with a single pie whose slices are the compared models,
+#|   with slice area showing each model's posterior probability, in a pizza
+#|   color palette.
 plot(result, n_pies = "one", value = "probability") +
   scale_fill_pizza(reverse = TRUE)
 ```
@@ -416,6 +527,10 @@ But it is also possible to plot one pizza for each model and the denominator
 model (and who doesn't like ***more*** pizza?):
 
 ```{r}
+#| fig.alt: >-
+#|   Pizza plots with one pie for each model and the denominator model,
+#|   with pie area showing the Bayes factor against the intercept-only
+#|   model.
 plot(result, n_pies = "many", value = "BF") +
   scale_fill_flat(palette = "rainbow", reverse = TRUE)
 ```
@@ -427,5 +542,9 @@ _([related function documentation](https://easystats.github.io/performance/refer
 Posterior predictive checks can be used to look for systematic discrepancies between real and simulated data, in order to check how well the data fits to the distributional assumption of the model.
 
 ```{r}
+#| fig.alt: >-
+#|   Posterior predictive check plot with density curves of the observed
+#|   Sepal.Length and of data simulated from the model, for judging how
+#|   well they agree.
 plot(check_predictions(model))
 ```

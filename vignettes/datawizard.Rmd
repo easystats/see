@@ -63,6 +63,9 @@ _([related function documentation](https://easystats.github.io/datawizard/refere
 ### Histogram for Numbers with Fractional Part
 
 ```{r}
+#| fig.alt: >-
+#|   Histogram of Sepal.Length from the iris data showing how many flowers
+#|   fall in each length bin.
 data(iris)
 result <- describe_distribution(iris$Sepal.Length)
 result
@@ -73,12 +76,19 @@ plot(result)
 ### Add Range of Dispersion (SD or MAD)
 
 ```{r}
+#| fig.alt: >-
+#|   Histogram of Sepal.Length with a vertical line at the mean, dashed
+#|   lines one standard deviation to each side, and a shaded band between
+#|   them.
 plot(result, dispersion = TRUE)
 ```
 
 ### Thin Bars for Integer Values
 
 ```{r}
+#| fig.alt: >-
+#|   Bar plot of 1000 random integers between 1 and 100, drawn with thin
+#|   bars because the values are integers.
 set.seed(333)
 x <- sample(1:100, 1000, replace = TRUE)
 result <- describe_distribution(x)
@@ -90,12 +100,26 @@ plot(result)
 ### Use a Normal Curve instead of Ribbon
 
 ```{r}
+#| fig.alt: >-
+#|   Bar plot of the 1000 random integers with a shaded normal curve over
+#|   the bars showing the mean and spread, in place of the dashed lines and
+#|   band.
 plot(result, dispersion = TRUE, dispersion_style = "curve")
 ```
 
 ### Highlighting Categories
 
 ```{r}
+#| fig.alt:
+#|   - >-
+#|       Bar plot of the counts of letters A to J with letter D filled in
+#|       color and all other bars gray.
+#|   - >-
+#|       Bar plot of the counts of letters A to J with letters D and H
+#|       filled in different colors, others gray, using thicker bars.
+#|   - >-
+#|       Bar plot of the counts of letters A to J with D in red, H in
+#|       green, A in gold and the remaining bars in steel blue.
 set.seed(123)
 result <- describe_distribution(sample(LETTERS[1:10], 1000, TRUE))
 

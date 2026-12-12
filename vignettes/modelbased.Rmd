@@ -57,6 +57,10 @@ theme_set(theme_modern())
 # Pairwise Contrasts
 
 ```{r pairwise}
+#| fig.alt: >-
+#|   Lighthouse plot of the estimated mean Sepal.Width for each iris
+#|   species with credible intervals, with pairwise contrasts between
+#|   species drawn as beams linking the means.
 model <- stan_glm(Sepal.Width ~ Species, data = iris, refresh = 0)
 
 contrasts <- estimate_contrasts(model)
@@ -70,6 +74,10 @@ plot(contrasts, means)
 ## Interactions, with continuous interaction terms
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted mpg against weight, with one line and
+#|   confidence ribbon per gear value (3, 4, 5). All three lines fall as
+#|   weight increases.
 model <- lm(mpg ~ wt * gear, data = mtcars)
 
 result <- estimate_expectation(model, data = "grid")
@@ -79,6 +87,10 @@ plot(result)
 ## Interactions, with continuous interaction terms
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted mpg against weight with one line and confidence
+#|   ribbon for each gear level, now treated as a factor. All lines fall as
+#|   weight increases.
 mtcars$gear <- as.factor(mtcars$gear)
 model <- lm(mpg ~ wt * gear, data = mtcars)
 
@@ -87,6 +99,10 @@ plot(result)
 ```
 
 ```{r}
+#| fig.alt: >-
+#|   Line plot of predicted mpg against weight for each gear level with
+#|   confidence ribbons, drawn over the full weight range instead of the
+#|   observed range per gear.
 # full range
 result <- estimate_relation(model, by = c("wt", "gear"), preserve_range = FALSE)
 plot(result)
@@ -95,6 +111,10 @@ plot(result)
 ## Interactions between two continuous variables
 
 ```{r np-interval}
+#| fig.alt: >-
+#|   Line plot of the slope of hp on mpg across values of weight with a
+#|   confidence ribbon and a dashed zero line. The slope is negative and
+#|   significant at low weights.
 model <- lm(mpg ~ hp * wt, data = mtcars)
 
 slopes <- estimate_slopes(model, trend = "hp", by = "wt")
@@ -105,6 +125,10 @@ plot(slopes)
 # Group-level scores of mixed models
 
 ```{r mixed-intercept}
+#| fig.alt: >-
+#|   Dot plot of the random intercept estimates with intervals for each
+#|   Subject in the sleepstudy data, with subjects on the vertical axis and
+#|   the coefficient on the horizontal axis.
 model <- lmer(Reaction ~ Days + (1 | Subject), data = sleepstudy)
 
 result <- estimate_grouplevel(model)
@@ -112,6 +136,10 @@ plot(result)
 ```
 
 ```{r mixed-slope}
+#| fig.alt: >-
+#|   Two dot plot panels with intervals per Subject, one for the random
+#|   intercepts and one for the random slopes of Days, with subjects on the
+#|   vertical axis.
 model <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy)
 
 result <- estimate_grouplevel(model)
@@ -121,6 +149,10 @@ plot(result)
 # Estimate slopes
 
 ```{r slopes}
+#| fig.alt: >-
+#|   Dot plot of the slope of Petal.Length on Sepal.Width with confidence
+#|   intervals for each iris species, with a dashed horizontal line at
+#|   zero.
 model <- lm(Sepal.Width ~ Species * Petal.Length, data = iris)
 
 result <- estimate_slopes(model, trend = "Petal.Length", by = "Species")
@@ -135,6 +167,10 @@ result <- estimate_slopes(model, by = c("Sepal.Width", "Species"))
 plot(result)
 ```
 ```{r slopes-poly2, eval=can_evaluate, echo=FALSE}
+#| fig.alt: >-
+#|   Line plot of the slope of Sepal.Width on Petal.Length across
+#|   Sepal.Width, with one line and confidence ribbon per species and a
+#|   dashed line at zero.
 model <- lm(Petal.Length ~ Species * poly(Sepal.Width, 3), data = iris)
 
 result <- estimate_slopes(model, by = c("Sepal.Width", "Species"))
@@ -146,6 +182,9 @@ suppressWarnings(print(plot(result)))
 Linear-model
 
 ```{r derivatives-l}
+#| fig.alt: >-
+#|   Line plot of predicted mpg against weight from a linear model, with a
+#|   confidence ribbon. The line falls as weight increases.
 model_lm <- lm(mpg ~ wt, data = mtcars)
 
 plot(estimate_relation(model_lm))
@@ -154,6 +193,10 @@ plot(estimate_relation(model_lm))
 Non-linear model
 
 ```{r derivatives-nl}
+#| fig.alt: >-
+#|   Two stacked panels. The top shows predicted Sepal.Width from a GAM
+#|   against Petal.Length. The bottom shows the derivative with a zero
+#|   line, significant segments colored differently.
 # Fit a non-linear General Additive Model (GAM)
 model <- mgcv::gam(Sepal.Width ~ s(Petal.Length), data = iris)
 
