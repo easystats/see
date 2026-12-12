@@ -55,6 +55,15 @@ data(iris)
 _([related function documentation](https://easystats.github.io/effectsize/reference/eta_squared.html))_
 
 ```{r}
+#| fig.alt:
+#|   - >-
+#|       Dot plot of partial eta squared with confidence intervals for the
+#|       three terms of an ANOVA of mpg on am, cyl and their interaction,
+#|       with a vertical reference line at zero.
+#|   - >-
+#|       Dot plot of Cohen's d with confidence intervals for four effect
+#|       sizes converted from t values, labeled 1 to 4, with a vertical
+#|       reference line at zero.
 aov(mpg ~ factor(am) * factor(cyl), data = mtcars) |>
   eta_squared() |>
   plot()
@@ -69,6 +78,15 @@ t_to_d(t = c(1, -1.3, -3, 2.3), df_error = c(40, 35, 40, 85)) |>
 _([related function documentation](https://easystats.github.io/effectsize/reference/equivalence_test.effectsize_table.html))_
 
 ```{r}
+#| fig.alt:
+#|   - >-
+#|       Dot plot of partial eta squared with confidence intervals for the
+#|       three ANOVA terms, colored by equivalence test result, with dashed
+#|       lines marking the ROPE limits and a solid line at zero.
+#|   - >-
+#|       Dot plot of Cohen's d with confidence intervals for four effect
+#|       sizes, colored by equivalence test result, with dashed lines at
+#|       the ROPE limits of -1 and 1.
 aov(mpg ~ factor(am) * factor(cyl), data = mtcars) |>
   eta_squared() |>
   equivalence_test(range = 0.3) |>
