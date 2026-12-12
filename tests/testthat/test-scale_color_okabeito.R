@@ -95,12 +95,14 @@ test_that("scale_color_okabeito() works correctly", {
 })
 
 test_that("palette_okabeito() default palette is valid", {
-  expect_silent(pal <- palette_okabeito())
+  expect_silent(palette_okabeito())
+  pal <- palette_okabeito()
   expect_identical(pal(3), unname(okabeito_palettes$full[1:3]))
   expect_identical(palette_oi()(2), pal(2))
 })
 
 test_that("palette_okabeito() accepts the documented palette names", {
-  expect_silent(pal <- palette_okabeito("black_first_original"))
+  expect_silent(palette_okabeito("black_first_original"))
+  pal <- palette_okabeito("black_first_original")
   expect_identical(pal(2), unname(okabeito_palettes$black_original[1:2]))
 })
