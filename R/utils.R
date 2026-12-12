@@ -267,7 +267,7 @@
 
 # default ggplot2 axis labels, with a typographic minus sign (U+2212)
 .label_minus <- function(x) {
-  sub("-", "−", format(x, trim = TRUE, justify = "left"), fixed = TRUE)
+  sub("-", "\u2212", format(x, trim = TRUE, justify = "left"), fixed = TRUE)
 }
 
 
