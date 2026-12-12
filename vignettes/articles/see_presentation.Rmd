@@ -1,0 +1,69 @@
+---
+title: "The 'see' package: beautiful figures for easystats"
+author: "easystats"
+date: "2019-05-27"
+---
+
+This post was first published on the easystats blog on 2019-05-27. Code and output show the package versions of that time; see the current documentation for today's syntax.
+
+![](see_presentation_files/logo.png)
+
+## The see package
+
+[We](https://github.com/orgs/easystats/people) have recently decided to collaborate around the new [**easystats project**](https://github.com/easystats), a set of packages designed to make your life easier. This project encompasses several packages, devoted for instance to [model access](https://github.com/easystats/insight) or [Bayesian analysis](https://github.com/easystats/bayestestR), [indices of model performance](https://github.com/easystats/performance) or [visualisation](https://github.com/easystats/see).
+
+***Without further ado, please let us introduce the latest addition to the easyverse; the see package!***
+
+Essentially, [`see`](https://github.com/easystats/see) is the visualisation companion to other functions and packages in **easystats**. See the **list of functions** [here](https://easystats.github.io/see/reference/index.html). However, it also includes some nice themes and geoms:
+
+## Examples
+
+- **Better looking points** with **modern theme** and **flat design colours**
+
+```r
+library(see)
+library(ggplot2)
+
+ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+  geom_point2(size=4, alpha=0.5) +
+  scale_color_flat_d() +
+  theme_modern()
+```
+
+![](see_presentation_files/unnamed-chunk-3-1.png)
+
+- **Violin plot** with **blackboard theme** and **material design colours**
+
+```r
+ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) + 
+  geom_violindot(fill_dots = "white") + 
+  scale_fill_material_d() +
+  theme_blackboard()
+```
+
+![](see_presentation_files/unnamed-chunk-4-1.png)
+
+- **Abyss theme**
+
+```r
+library(bayestestR)
+library(rstanarm)
+
+model <- rstanarm::stan_glm(mpg ~ wt + gear + cyl + disp, data = mtcars)
+
+result <- equivalence_test(model, ci = c(.89, .95))
+
+plot(result) +
+  theme_abyss() +
+  scale_fill_flat()
+```
+
+![](see_presentation_files/unnamed-chunk-6-1.png)
+
+## Get Involved
+
+There is definitely room for improvement, and some new exciting features are already planned. Feel free to let us know how we could further improve this package!
+
+To conclude, note that *easystats* is a new project in active development. Thus, do not hesitate to contact us if **you want to get involved :)**
+
+- **Check out our other blog posts** [***here***](https://easystats.github.io/blog/posts/)!

@@ -31,3 +31,21 @@ reference:
       - add_plot_attributes
       - coord_radar
       - golden_ratio
+
+articles:
+  - title: Articles
+    contents:
+      - bayestestR
+      - correlation
+      - datawizard
+      - effectsize
+      - modelbased
+      - parameters
+      - performance
+      - seecolorscales
+      - seecolorscales_dark
+
+  - title: From the easystats blog
+    navbar: ~
+    contents:
+      - articles/see_presentation
