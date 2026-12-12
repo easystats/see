@@ -27,6 +27,10 @@
   probabilities to a binary outcome as a LOESS smooth over a heat map of
   simulated p-values, after Esarey and Pierce (2012) (#25).
 
+- New `plot()` method for `performance::performance_pcp()`. It draws the
+  expected proportion correctly predicted (ePCP) of Herron (1999) as a bar with
+  its confidence interval, with the bars of several models side by side (#25).
+
 - Improved computation speed of `plot.check_predictions()` for discrete count
   data with a large number of iterations.
 
