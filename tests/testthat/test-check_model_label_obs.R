@@ -162,3 +162,43 @@ test_that("label_obs needs the influential observations data", {
   p <- suppressMessages(plot(x, label_obs = TRUE))
   expect_null(.labels_of(p$NCV))
 })
+
+
+test_that("label_obs uses the Index column of the QQ data, if present", {
+  # QQ data with an `Index` column, as in performance with
+  # easystats/performance#1112. A mixed model has no rank mapping
+  skip_if_not_installed("lme4")
+  model <- lme4::lmer(
+    Reaction ~ Days + (Days | Subject),
+    data = lme4::sleepstudy
+  )
+  x <- suppressMessages(performance::check_model(model, panel = FALSE))
+  skip_if(is.null(x$INFLUENTIAL) || !is.data.frame(x$QQ))
+  residuals_model <- stats::residuals(model)
+  x$QQ$Index <- NULL
+  p_without <- plot(x, label_obs = 3)
+  expect_null(.labels_of(p_without$QQ))
+
+  x$QQ$Index <- order(residuals_model)
+  p <- plot(x, label_obs = 3)
+  top <- order(x$INFLUENTIAL$Cooks_Distance, decreasing = TRUE)[1:3]
+  qq_label <- .labels_of(p$QQ)
+  expect_setequal(as.integer(qq_label$label), x$INFLUENTIAL$Index[top])
+  # each label sits on the point with the rank of the residual of its
+  # observation
+  points <- .point_data(p$QQ)
+  point_row <- vapply(
+    seq_len(nrow(qq_label)),
+    function(i) {
+      which(
+        abs(points$x - qq_label$x[i]) < 1e-8 &
+          abs(points$y - qq_label$y[i]) < 1e-8
+      )
+    },
+    integer(1)
+  )
+  expect_identical(
+    point_row,
+    match(as.integer(qq_label$label), x$QQ$Index)
+  )
+})

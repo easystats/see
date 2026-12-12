@@ -49,7 +49,10 @@ Cook's distances are labeled (\code{id.n} in \code{plot.lm()}). If \code{FALSE}
 only. Requires the data of the influential observations panel, i.e.
 \code{"outliers"} in \code{check}. The Linearity and Homogeneity of Variance panels
 are labeled only if their data have as many rows as the influential
-observations data. The QQ panel is labeled for \code{lm} and \code{glm} models only.}
+observations data. The QQ panel is labeled if its data have an \code{Index}
+column (\code{performance} with easystats/performance#1112) and otherwise for
+\code{lm} and \code{glm} models only. QQ panels of simulated residuals are not
+labeled.}
 
 \item{...}{Arguments passed to or from other methods.}
 }

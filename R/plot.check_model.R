@@ -23,7 +23,10 @@
 #'   only. Requires the data of the influential observations panel, i.e.
 #'   `"outliers"` in `check`. The Linearity and Homogeneity of Variance panels
 #'   are labeled only if their data have as many rows as the influential
-#'   observations data. The QQ panel is labeled for `lm` and `glm` models only.
+#'   observations data. The QQ panel is labeled if its data have an `Index`
+#'   column (`performance` with easystats/performance#1112) and otherwise for
+#'   `lm` and `glm` models only. QQ panels of simulated residuals are not
+#'   labeled.
 #'
 #' @return A ggplot2-object.
 #'
@@ -548,19 +551,24 @@ plot.see_check_model <- function(
 }
 
 
-# The QQ data are sorted and their row names do not identify the observations.
-# For lm and glm, the plotted residuals are a monotone function of the
-# standardized residuals of the influential observations data (absolute values
-# for the half-normal plot of glm), so the rank gives the observation.
-# Returns NULL for other model classes.
+# The QQ data are sorted. Newer versions of performance have an `Index` column
+# with the observation of each point, which is used for all model classes.
+# Without it, the row names do not identify the observations. For lm and glm,
+# the plotted residuals are then a monotone function of the standardized
+# residuals of the influential observations data (absolute values for the
+# half-normal plot of glm), so the rank gives the observation. Returns NULL for
+# other model classes and for simulated residuals.
 .label_obs_qq <- function(x, model_class, index) {
   qq <- x$QQ
   influential <- x$INFLUENTIAL
+  if (is.null(qq) || !is.data.frame(qq) || inherits(qq, "performance_simres")) {
+    return(NULL)
+  }
+  if (!is.null(qq$Index) && nrow(qq) == nrow(influential)) {
+    return(list(keys = rownames(qq)[match(index, qq$Index)], labels = index))
+  }
   if (
     !isTRUE(model_class %in% c("lm", "glm", "negbin")) ||
-      is.null(qq) ||
-      !is.data.frame(qq) ||
-      inherits(qq, "performance_simres") ||
       nrow(qq) != nrow(influential) ||
       anyNA(influential$Std_Residuals)
   ) {
