@@ -28,6 +28,11 @@
 
 ## Bug fixes
 
+- `plot()` for `check_predictions()` uses the discrete plot styles for
+  multinomial models, such as `nnet::multinom()` and `brglm2::bracl()`.
+  It drew density curves over the response categories before
+  (easystats/easystats#452).
+
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
   reference (easystats/performance#807).
