@@ -142,7 +142,8 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
     ylab = y_name,
     title = paste0("Estimated ", sub("y$", "ie", y_name), "s and Contrasts"),
     x_name = x_name,
-    by = by_columns
+    by = by_columns,
+    geometry = geometry
   )
   attr(dataplot, "info")$x_display <- x_display
 
@@ -756,6 +757,13 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
 #'   attribute of the contrasts, else from the first of the columns
 #'   `Difference`, `Ratio`, `Median`, `Mean`, and `MAP`. The plot stops with an
 #'   error if the contrasts have none of these columns.
+#' @param show_draws Logical. If `TRUE`, the plot draws each posterior draw of a
+#'   contrast as a segment from the mean of `Level1` to the mean of `Level1`
+#'   minus the draw (or divided by the draw for ratios), instead of the beam of
+#'   the interval. The contrasts need the draws in the columns `iter_1`,
+#'   `iter_2`, and so on, which `modelbased::estimate_contrasts()` keeps with
+#'   its argument `keep_iterations`, for example `keep_iterations = 100`. The
+#'   plot stops with an error if the contrasts have no such columns.
 #' @param show_data Logical. If `TRUE`, the plot draws the raw data of the model
 #'   as jittered points behind the lighthouses. The raw data come from
 #'   `insight::get_data()` for the model stored in `x`, not from `data`. A
@@ -868,9 +876,11 @@ plot.see_estimate_contrasts <- function(
   data = NULL,
   show_data = FALSE,
   show_difference = FALSE,
+  show_draws = FALSE,
   ...
 ) {
   .check_flag(show_difference, "show_difference")
+  .check_flag(show_draws, "show_draws")
   .check_flag(show_data, "show_data")
 
   contrast_data <- x
@@ -920,20 +930,39 @@ plot.see_estimate_contrasts <- function(
     ggplot2::geom_blank(
       data = x$geom_pointrange,
       ggplot2::aes(x = .data$x)
-    ) +
-    geom_lightbeam(
-      data = beams,
-      ggplot2::aes(
-        x = .data$x,
-        y = .data$y,
-        xend = .data$xend,
-        ymin = .data$ymin,
-        ymax = .data$ymax,
-        group = .data$group
-      ),
-      alpha = 0.1,
-      na.rm = TRUE
     )
+  if (show_draws) {
+    # one segment per posterior draw instead of the beam of the interval
+    p <- p +
+      ggplot2::geom_segment(
+        data = .draw_segments(beams, attr(x, "info")$geometry),
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          yend = .data$yend,
+          group = .data$draw_group
+        ),
+        color = "grey30",
+        alpha = 0.1,
+        na.rm = TRUE
+      )
+  } else {
+    p <- p +
+      geom_lightbeam(
+        data = beams,
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          ymin = .data$ymin,
+          ymax = .data$ymax,
+          group = .data$group
+        ),
+        alpha = 0.1,
+        na.rm = TRUE
+      )
+  }
   # the point estimate of each contrast, as a line through its beam
   if (show_difference) {
     p <- p +
@@ -1018,6 +1047,38 @@ plot.see_estimate_contrasts <- function(
   )
   candidates <- candidates[candidates %in% names(contrasts)]
   if (length(candidates)) candidates[1] else NA_character_
+}
+
+
+# one row per posterior draw of each contrast, from the columns `iter_*` of
+# the contrasts; a draw ends at the mean of Level1 minus the draw, or divided by
+# the draw for ratios
+#' @keywords internal
+.draw_segments <- function(beams, geometry = "difference") {
+  iter_columns <- grep("^iter_[0-9]+$", names(beams), value = TRUE)
+  if (!length(iter_columns)) {
+    insight::format_error(
+      paste(
+        "`show_draws = TRUE` needs the draws of the contrasts in the columns",
+        "`iter_1`, `iter_2`, and so on. Please obtain the contrasts with",
+        "`estimate_contrasts(..., keep_iterations = 100)`."
+      )
+    )
+  }
+  n <- nrow(beams)
+  out <- beams[rep(seq_len(n), times = length(iter_columns)), ]
+  draws <- unlist(beams[iter_columns], use.names = FALSE)
+  out$yend <- if (identical(geometry, "ratio")) {
+    out$y / draws
+  } else {
+    out$y - draws
+  }
+  out$draw_group <- paste(
+    out$group,
+    rep(iter_columns, each = n),
+    sep = "_"
+  )
+  out
 }
 
 

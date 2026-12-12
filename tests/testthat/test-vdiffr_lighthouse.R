@@ -134,3 +134,62 @@ test_that("lighthouse plots draw the estimate of each contrast", {
     fig = plot(contrasts, means, show_difference = TRUE)
   )
 })
+
+
+test_that("lighthouse plots draw posterior draws as segments", {
+  skip_if_not_installed("rstanarm")
+  data(iris)
+
+  model <- suppressWarnings(rstanarm::stan_glm(
+    Sepal.Width ~ Species,
+    data = iris,
+    refresh = 0,
+    iter = 400,
+    chains = 2,
+    seed = 1
+  ))
+  contrasts <- modelbased::estimate_contrasts(
+    model,
+    contrast = "Species",
+    keep_iterations = 20
+  )
+  means <- modelbased::estimate_means(model, by = "Species")
+
+  p <- plot(contrasts, means, show_draws = TRUE)
+  expect_false(any(vapply(
+    p$layers,
+    function(i) inherits(i$geom, "GeomLightbeam"),
+    logical(1)
+  )))
+  layer <- p$layers[[which(
+    vapply(p$layers, function(i) inherits(i$geom, "GeomSegment"), logical(1))
+  )]]
+  # 3 contrasts with 20 draws each
+  expect_identical(nrow(layer$data), 60L)
+  # each draw ends at the mean of Level1 minus the draw of the contrast
+  key <- paste(contrasts$Level1, contrasts$Level2)
+  draw <- vapply(
+    seq_len(nrow(layer$data)),
+    function(i) {
+      idx <- match(paste(layer$data$Level1[i], layer$data$Level2[i]), key)
+      column <- sub("^[0-9]+_", "", layer$data$draw_group[i])
+      contrasts[[column]][idx]
+    },
+    numeric(1)
+  )
+  expect_identical(layer$data$yend, layer$data$y - draw)
+  # the draws centre on the estimate of the contrast
+  shift <- layer$data$y - layer$data$yend
+  center <- tapply(shift, paste(layer$data$Level1, layer$data$Level2), median)
+  expect_equal(
+    as.vector(center[key]),
+    contrasts$Median,
+    tolerance = 0.1
+  )
+  no_draws <- modelbased::estimate_contrasts(model, contrast = "Species")
+  expect_error(
+    plot(no_draws, means, show_draws = TRUE),
+    regexp = "keep_iterations"
+  )
+  expect_error(plot(contrasts, means, show_draws = NA), regexp = "show_draws")
+})

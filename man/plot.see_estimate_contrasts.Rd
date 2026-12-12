@@ -4,7 +4,7 @@
 \alias{plot.see_estimate_contrasts}
 \title{Plot method for estimating contrasts}
 \usage{
-\method{plot}{see_estimate_contrasts}(x, data = NULL, show_data = FALSE, show_difference = FALSE, ...)
+\method{plot}{see_estimate_contrasts}(x, data = NULL, show_data = FALSE, show_difference = FALSE, show_draws = FALSE, ...)
 }
 \arguments{
 \item{x}{An object.}
@@ -51,6 +51,14 @@ ratios). The estimate comes from the column named in the \code{coef_name}
 attribute of the contrasts, else from the first of the columns
 \code{Difference}, \code{Ratio}, \code{Median}, \code{Mean}, and \code{MAP}. The plot stops with an
 error if the contrasts have none of these columns.}
+
+\item{show_draws}{Logical. If \code{TRUE}, the plot draws each posterior draw of a
+contrast as a segment from the mean of \code{Level1} to the mean of \code{Level1}
+minus the draw (or divided by the draw for ratios), instead of the beam of
+the interval. The contrasts need the draws in the columns \code{iter_1},
+\code{iter_2}, and so on, which \code{modelbased::estimate_contrasts()} keeps with
+its argument \code{keep_iterations}, for example \code{keep_iterations = 100}. The
+plot stops with an error if the contrasts have no such columns.}
 
 \item{...}{Arguments passed to or from other methods.}
 }
