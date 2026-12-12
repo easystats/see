@@ -301,6 +301,8 @@ plot.see_check_normality <- function(
   model_info = NULL,
   model_class = NULL,
   maximum_dots = 2000,
+  label_obs = NULL,
+  size_text = NULL,
   ...
 ) {
   theme <- .set_default_theme(
@@ -312,7 +314,7 @@ plot.see_check_normality <- function(
   )
 
   # Sample data if too large for performance (issue #420)
-  x <- .sample_for_plot(x, maximum_dots = maximum_dots, ...)
+  x <- .sample_for_plot(x, maximum_dots = maximum_dots, keep = label_obs$keys, ...)
 
   qhalfnorm <- function(p) stats::qnorm((p + 1) / 2)
 
@@ -437,6 +439,23 @@ plot.see_check_normality <- function(
 
   if (!is.null(y_range)) {
     p <- p + ggplot2::ylim(y_range)
+  }
+
+  # the plotted coordinates (theoretical quantiles, detrended deviations) are
+  # taken from the point layer. Its rows are in the order of `x$y`, except for
+  # the half-normal plot, which uses the rows of `x`
+  if (!is.null(label_obs)) {
+    is_halfnorm <- isTRUE(model_info$is_binomial) ||
+      isTRUE(model_info$is_count)
+    p <- p +
+      .geom_obs_labels(
+        x,
+        label_obs,
+        size_text,
+        colors[3],
+        coordinates = .point_layer_data(p),
+        row_order = if (is_halfnorm) seq_len(nrow(x)) else order(x$y)
+      )
   }
 
   p

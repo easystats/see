@@ -13,6 +13,20 @@
 #'   If `NULL` (default), the value stored in the `check_model()` object is
 #'   used, and `TRUE` if there is none. The binned residuals panel is not
 #'   affected.
+#' @param label_obs Logical or a single positive whole number. If `TRUE`, the
+#'   observations flagged in the Influential Observations panel are labeled
+#'   with their observation numbers in the Linearity, Homogeneity of Variance,
+#'   Influential Observations and Normality of Residuals (QQ) panels, as
+#'   `plot.lm()` does. If a number `n`, the `n` observations with the largest
+#'   Cook's distances are labeled (`id.n` in `plot.lm()`). If `FALSE`
+#'   (default), the Influential Observations panel labels its own selection
+#'   only. Requires the data of the influential observations panel, i.e.
+#'   `"outliers"` in `check`. The Linearity and Homogeneity of Variance panels
+#'   are labeled only if their data have as many rows as the influential
+#'   observations data. The QQ panel is labeled if its data have an `Index`
+#'   column (`performance` with easystats/performance#1112) and otherwise for
+#'   `lm` and `glm` models only. QQ panels of simulated residuals are not
+#'   labeled.
 #'
 #' @return A ggplot2-object.
 #'
@@ -45,6 +59,7 @@ plot.see_check_model <- function(
   type = c("density", "discrete_dots", "discrete_interval", "discrete_both"),
   n_columns = 2,
   show_smooth = NULL,
+  label_obs = FALSE,
   ...
 ) {
   # Initialize an empty list to store the individual ggplot objects
@@ -118,6 +133,9 @@ plot.see_check_model <- function(
 
   # 3. Build plot panels -------------------------------------------------------
 
+  # Observations to label in all panels that show observations
+  label_ids <- .label_obs_ids(x, model_class, label_obs)
+
   # Define common arguments for plot functions to ensure consistency
   common_args <- list(
     theme = theme,
@@ -160,7 +178,9 @@ plot.see_check_model <- function(
         show_dots = show_dots,
         show_ci = show_ci,
         show_smooth = show_smooth,
-        maximum_dots = max_dots
+        maximum_dots = max_dots,
+        label_obs = label_ids$by_position,
+        size_text = size_text
       )
     )
     p$NCV <- do.call(.plot_diag_linearity, fun_args)
@@ -203,7 +223,9 @@ plot.see_check_model <- function(
         show_dots = show_dots,
         show_ci = show_ci,
         show_smooth = show_smooth,
-        maximum_dots = max_dots
+        maximum_dots = max_dots,
+        label_obs = label_ids$by_position,
+        size_text = size_text
       )
     )
     p$HOMOGENEITY <- do.call(.plot_diag_homogeneity, fun_args)
@@ -221,7 +243,8 @@ plot.see_check_model <- function(
         alpha_dot = alpha_dot,
         show_dots = show_dots,
         show_smooth = show_smooth,
-        maximum_dots = max_dots
+        maximum_dots = max_dots,
+        label_index = label_ids$index
       )
     )
     p$OUTLIERS <- do.call(.plot_diag_outliers_dots, fun_args)
@@ -266,7 +289,9 @@ plot.see_check_model <- function(
           show_dots = TRUE, # qq-plots w/o dots makes no sense
           model_info = model_info,
           model_class = model_class,
-          maximum_dots = max_dots
+          maximum_dots = max_dots,
+          label_obs = label_ids$by_qq,
+          size_text = size_text
         )
       )
       p$QQ <- do.call(.plot_diag_qq, fun_args)
@@ -467,6 +492,163 @@ plot.see_check_model <- function(
 }
 
 
+.check_label_obs <- function(label_obs) {
+  is_count <- is.numeric(label_obs) &&
+    length(label_obs) == 1 &&
+    !is.na(label_obs) &&
+    label_obs >= 1 &&
+    label_obs == round(label_obs)
+  if (!isTRUE(label_obs) && !is_count) {
+    insight::format_error(
+      "`label_obs` must be `TRUE`, `FALSE` or a single positive whole number."
+    )
+  }
+}
+
+
+# Observations to label in all panels with observations, like `id.n` in
+# `plot.lm()`. `label_obs = TRUE` selects the observations flagged in the
+# influential observations panel, a number `n` the `n` largest Cook's
+# distances. Returns the observation numbers (`index`) and, for each panel
+# type, the row names that identify the observations in the panel data, or
+# NULL.
+.label_obs_ids <- function(x, model_class, label_obs) {
+  if (is.null(label_obs) || isFALSE(label_obs)) {
+    return(NULL)
+  }
+  .check_label_obs(label_obs)
+  influential <- x$INFLUENTIAL
+  if (is.null(influential)) {
+    insight::format_alert(
+      paste(
+        "`label_obs` needs the data of the influential observations panel.",
+        "Add `\"outliers\"` to `check` in `check_model()`."
+      )
+    )
+    return(NULL)
+  }
+  if (isTRUE(label_obs)) {
+    selected <- which(influential$Influential == "Influential")
+  } else {
+    n <- min(label_obs, nrow(influential))
+    selected <- order(influential$Cooks_Distance, decreasing = TRUE)[seq_len(n)]
+  }
+  if (!length(selected)) {
+    return(NULL)
+  }
+  index <- influential$Index[selected]
+  list(
+    index = index,
+    # the rows of the linearity and homogeneity data are in the order of the
+    # model data
+    by_position = if (
+      is.null(x$NCV) || nrow(x$NCV) == nrow(influential)
+    ) {
+      list(keys = as.character(index), labels = index)
+    },
+    by_qq = .label_obs_qq(x, model_class, index)
+  )
+}
+
+
+# The QQ data are sorted. Newer versions of performance have an `Index` column
+# with the observation of each point, which is used for all model classes.
+# Without it, the row names do not identify the observations. For lm and glm,
+# the plotted residuals are then a monotone function of the standardized
+# residuals of the influential observations data (absolute values for the
+# half-normal plot of glm), so the rank gives the observation. Returns NULL for
+# other model classes and for simulated residuals.
+.label_obs_qq <- function(x, model_class, index) {
+  qq <- x$QQ
+  influential <- x$INFLUENTIAL
+  if (is.null(qq) || !is.data.frame(qq) || inherits(qq, "performance_simres")) {
+    return(NULL)
+  }
+  if (!is.null(qq$Index) && nrow(qq) == nrow(influential)) {
+    return(list(keys = rownames(qq)[match(index, qq$Index)], labels = index))
+  }
+  if (
+    !isTRUE(model_class %in% c("lm", "glm", "negbin")) ||
+      nrow(qq) != nrow(influential) ||
+      anyNA(influential$Std_Residuals)
+  ) {
+    return(NULL)
+  }
+  std_residuals <- influential$Std_Residuals
+  if (all(qq$y >= 0)) {
+    std_residuals <- abs(std_residuals)
+  }
+  rank_of_obs <- match(index, influential$Index[order(std_residuals)])
+  list(keys = rownames(qq)[rank_of_obs], labels = index)
+}
+
+
+# Text layer that labels observations in a panel. `label_obs` has the row names
+# (`keys`) of the observations in `data` and their `labels`. Coordinates are
+# `data$x` and `data$y`, unless `coordinates` are given for the rows of `data`
+# in `row_order`.
+.geom_obs_labels <- function(
+  data,
+  label_obs,
+  size_text,
+  colour,
+  coordinates = NULL,
+  row_order = seq_len(nrow(data))
+) {
+  if (is.null(label_obs)) {
+    return(NULL)
+  }
+  rows <- match(label_obs$keys, rownames(data)[row_order])
+  found <- !is.na(rows)
+  if (!any(found)) {
+    return(NULL)
+  }
+  rows <- rows[found]
+  if (is.null(coordinates)) {
+    coordinates <- data[row_order, c("x", "y"), drop = FALSE]
+  }
+  label_data <- data.frame(
+    x = coordinates$x[rows],
+    y = coordinates$y[rows],
+    label = label_obs$labels[found]
+  )
+  size_text <- size_text %||% 3
+  if (requireNamespace("ggrepel", quietly = TRUE)) {
+    ggrepel::geom_text_repel(
+      data = label_data,
+      mapping = ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
+      colour = colour,
+      size = size_text,
+      inherit.aes = FALSE
+    )
+  } else {
+    ggplot2::geom_text(
+      data = label_data,
+      mapping = ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
+      colour = colour,
+      size = size_text,
+      hjust = -0.3,
+      inherit.aes = FALSE
+    )
+  }
+}
+
+
+# Coordinates of the first point layer of a plot, as drawn
+.point_layer_data <- function(p) {
+  is_point <- vapply(
+    p$layers,
+    function(l) inherits(l$geom, "GeomPoint"),
+    logical(1)
+  )
+  if (!any(is_point)) {
+    return(NULL)
+  }
+  built <- ggplot2::ggplot_build(p)
+  built$data[[which(is_point)[1]]][c("x", "y")]
+}
+
+
 .check_show_smooth <- function(show_smooth) {
   if (!isTRUE(show_smooth) && !isFALSE(show_smooth)) {
     insight::format_error("`show_smooth` must be either `TRUE` or `FALSE`.")
@@ -498,6 +680,8 @@ plot.see_check_model <- function(
   show_ci = TRUE,
   show_smooth = TRUE,
   maximum_dots = 2000,
+  label_obs = NULL,
+  size_text = NULL,
   ...
 ) {
   # Standardize the theme
@@ -514,7 +698,7 @@ plot.see_check_model <- function(
   # performance) (issue #420)
   # cell means are computed from all rows, only the dots are downsampled
   full_data <- x
-  x <- .sample_for_plot(x, maximum_dots = maximum_dots, ...)
+  x <- .sample_for_plot(x, maximum_dots = maximum_dots, keep = label_obs$keys, ...)
 
   # Base plot initialization
   p <- ggplot2::ggplot(x, ggplot2::aes(x = .data$x, y = .data$y))
@@ -542,6 +726,7 @@ plot.see_check_model <- function(
       show_smooth = show_smooth
     ) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+    .geom_obs_labels(x, label_obs, size_text, colors[3]) +
     ggplot2::labs(
       x = "Fitted values",
       y = "Residuals",
