@@ -159,6 +159,8 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
   show_ci = TRUE,
   show_smooth = TRUE,
   maximum_dots = 2000,
+  label_obs = NULL,
+  size_text = NULL,
   ...
 ) {
   theme <- .set_default_theme(
@@ -173,7 +175,7 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
   # Sample data if too large for performance (issue #420)
   # cell means are computed from all rows, only the dots are downsampled
   full_data <- x
-  x <- .sample_for_plot(x, maximum_dots = maximum_dots, ...)
+  x <- .sample_for_plot(x, maximum_dots = maximum_dots, keep = label_obs$keys, ...)
 
   p <- ggplot2::ggplot(x, ggplot2::aes(x = .data$x, .data$y))
 
@@ -196,6 +198,7 @@ plot.see_check_homogeneity <- function(x, data = NULL, ...) {
       show_ci = show_ci,
       show_smooth = show_smooth
     ) +
+    .geom_obs_labels(x, label_obs, size_text, colors[3]) +
     ggplot2::labs(
       title = "Homogeneity of Variance",
       subtitle = if (isTRUE(show_smooth)) {

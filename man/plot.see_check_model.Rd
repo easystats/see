@@ -11,6 +11,7 @@
   type = c("density", "discrete_dots", "discrete_interval", "discrete_both"),
   n_columns = 2,
   show_smooth = NULL,
+  label_obs = FALSE,
   ...
 )
 }
@@ -37,6 +38,18 @@ only a few distinct values, the cell means with their line and error bars.
 If \code{NULL} (default), the value stored in the \code{check_model()} object is
 used, and \code{TRUE} if there is none. The binned residuals panel is not
 affected.}
+
+\item{label_obs}{Logical or a single positive whole number. If \code{TRUE}, the
+observations flagged in the Influential Observations panel are labeled
+with their observation numbers in the Linearity, Homogeneity of Variance,
+Influential Observations and Normality of Residuals (QQ) panels, as
+\code{plot.lm()} does. If a number \code{n}, the \code{n} observations with the largest
+Cook's distances are labeled (\code{id.n} in \code{plot.lm()}). If \code{FALSE}
+(default), the Influential Observations panel labels its own selection
+only. Requires the data of the influential observations panel, i.e.
+\code{"outliers"} in \code{check}. The Linearity and Homogeneity of Variance panels
+are labeled only if their data have as many rows as the influential
+observations data. The QQ panel is labeled for \code{lm} and \code{glm} models only.}
 
 \item{...}{Arguments passed to or from other methods.}
 }

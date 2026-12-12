@@ -2,6 +2,13 @@
 
 ## Changes
 
+- `plot()` for `check_model()` gains the argument `label_obs`. With
+  `label_obs = TRUE`, the observations flagged in the Influential Observations
+  panel are labeled with their observation numbers in the Linearity,
+  Homogeneity of Variance, Influential Observations and QQ panels. With a
+  number `n`, the `n` largest Cook's distances are labeled, as `id.n` in
+  `plot.lm()` (https://github.com/easystats/performance/issues/849).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
