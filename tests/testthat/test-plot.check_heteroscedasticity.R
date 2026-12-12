@@ -20,11 +20,7 @@ test_that("`plot.see_check_heteroscedasticity()` snapshot", {
 
 test_that("`plot.see_check_heteroscedasticity()`, glmmTMB", {
   set.seed(1)
-  n <- 600
-  size <- 20
-  x <- runif(n, -3, 3)
-  d <- data.frame(x = x, y = rbinom(n, size, plogis(-0.5 + 1.2 * x)))
-  d$f <- size - d$y
+  d <- data_binomial_counts()
 
   m <- glm(cbind(y, f) ~ x, family = binomial, data = d)
   expect_message(

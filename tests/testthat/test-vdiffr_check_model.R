@@ -206,7 +206,7 @@ test_that("plot.see_check_model() works with show_dots parameter", {
 test_that("plot.see_check_model() draws cell means for few fitted values", {
   # models with only categorical predictors have one fitted value per cell,
   # so cell means replace the LOESS smoother (#464)
-  model <- lm(mpg ~ factor(am) * factor(vs), data = mtcars)
+  model <- lm_mpg_am_vs()
 
   expect_doppelganger_with_seed(
     title = "check_model_cell_means_linearity",
@@ -290,11 +290,7 @@ test_that("ppc_range works", {
 
 test_that("check_model() with heterogeneity plots works", {
   set.seed(1)
-  n <- 600
-  size <- 20
-  x <- runif(n, -3, 3)
-  d <- data.frame(x = x, y = rbinom(n, size, plogis(-0.5 + 1.2 * x)))
-  d$f <- size - d$y
+  d <- data_binomial_counts()
 
   m <- glm(cbind(y, f) ~ x, family = binomial, data = d)
   expect_doppelganger_with_seed(
