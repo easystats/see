@@ -18,8 +18,10 @@
     # Otherwise use simple random sampling
     set.seed(123) # For reproducibility in plots
     sample_indices <- sample.int(n_obs, maximum_dots, replace = FALSE)
-    sample_indices <- union(sample_indices, which(rownames(data) %in% keep))
-    data <- data[sort(sample_indices), , drop = FALSE]
+    if (!is.null(keep)) {
+      sample_indices <- union(sample_indices, which(rownames(data) %in% keep))
+    }
+    data <- data[sample_indices, , drop = FALSE]
 
     # Add attribute to track sampling
     attr(data, "was_sampled") <- TRUE
