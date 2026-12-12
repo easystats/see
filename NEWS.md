@@ -23,6 +23,15 @@
 - New `geom_lightbeam()` to draw the beams of lighthouse plots. `plot()` for
   `modelbased::estimate_contrasts()` now uses it (#135).
 
+- `plot()` for `modelbased::estimate_contrasts()` gets the argument
+  `show_difference`. If `TRUE`, it draws the point estimate of each contrast
+  as a line through its lighthouse beam (#14).
+
+- `plot()` for `modelbased::estimate_contrasts()` gets the argument
+  `show_draws`. If `TRUE`, it draws each posterior draw of a contrast, kept with
+  `estimate_contrasts(keep_iterations = )`, as a segment instead of the beam of
+  the interval (#14).
+
 - Improved computation speed of `plot.check_predictions()` for discrete count
   data with a large number of iterations.
 

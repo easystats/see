@@ -142,7 +142,8 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
     ylab = y_name,
     title = paste0("Estimated ", sub("y$", "ie", y_name), "s and Contrasts"),
     x_name = x_name,
-    by = by_columns
+    by = by_columns,
+    geometry = geometry
   )
   attr(dataplot, "info")$x_display <- x_display
 
@@ -611,6 +612,13 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
   # a difference is Mean1 - Mean2 and a ratio is Mean1 / Mean2, so the
   # lighthouse at Level2 spans the values of Mean2 that the interval allows
   tip <- if (geometry == "ratio") `/` else `-`
+  # the tip of the point estimate of the contrast, for `show_difference`
+  estimate <- .contrast_estimate_column(polygons)
+  polygons$Tip <- if (is.na(estimate)) {
+    NA_real_
+  } else {
+    tip(polygons$Mean1, polygons[[estimate]])
+  }
   polygons <- rbind(
     cbind(
       polygons,
@@ -742,6 +750,20 @@ data_plot.estimate_contrasts <- function(x, data = NULL, ...) {
 #' @inheritParams data_plot
 #' @param data The estimated means, obtained with
 #'   `modelbased::estimate_means()`.
+#' @param show_difference Logical. If `TRUE`, the plot draws the point estimate
+#'   of each contrast as a line through its beam, from the mean of `Level1` to
+#'   the mean of `Level1` minus the estimate (or divided by the estimate for
+#'   ratios). The estimate comes from the column named in the `coef_name`
+#'   attribute of the contrasts, else from the first of the columns
+#'   `Difference`, `Ratio`, `Median`, `Mean`, and `MAP`. The plot stops with an
+#'   error if the contrasts have none of these columns.
+#' @param show_draws Logical. If `TRUE`, the plot draws each posterior draw of a
+#'   contrast as a segment from the mean of `Level1` to the mean of `Level1`
+#'   minus the draw (or divided by the draw for ratios), instead of the beam of
+#'   the interval. The contrasts need the draws in the columns `iter_1`,
+#'   `iter_2`, and so on, which `modelbased::estimate_contrasts()` keeps with
+#'   its argument `keep_iterations`, for example `keep_iterations = 100`. The
+#'   plot stops with an error if the contrasts have no such columns.
 #' @param show_data Logical. If `TRUE`, the plot draws the raw data of the model
 #'   as jittered points behind the lighthouses. The raw data come from
 #'   `insight::get_data()` for the model stored in `x`, not from `data`. A
@@ -853,11 +875,13 @@ plot.see_estimate_contrasts <- function(
   x,
   data = NULL,
   show_data = FALSE,
+  show_difference = FALSE,
+  show_draws = FALSE,
   ...
 ) {
-  if (!is.logical(show_data) || length(show_data) != 1L || is.na(show_data)) {
-    insight::format_error("`show_data` must be `TRUE` or `FALSE`.")
-  }
+  .check_flag(show_difference, "show_difference")
+  .check_flag(show_draws, "show_draws")
+  .check_flag(show_data, "show_data")
 
   contrast_data <- x
   if (!inherits(x, "data_plot")) {
@@ -891,25 +915,71 @@ plot.see_estimate_contrasts <- function(
       )
   }
 
+  beams <- .lightbeams(x$geom_polygon)
+  if (show_difference && all(is.na(beams$yend))) {
+    insight::format_error(
+      paste(
+        "`show_difference = TRUE` needs a column with the estimate of the",
+        "contrasts, such as `Difference`, `Ratio`, or `Median`."
+      )
+    )
+  }
+
   # blank layer of the means first, so the x axis keeps their order
   p <- p +
     ggplot2::geom_blank(
       data = x$geom_pointrange,
       ggplot2::aes(x = .data$x)
-    ) +
-    geom_lightbeam(
-      data = .lightbeams(x$geom_polygon),
-      ggplot2::aes(
-        x = .data$x,
-        y = .data$y,
-        xend = .data$xend,
-        ymin = .data$ymin,
-        ymax = .data$ymax,
-        group = .data$group
-      ),
-      alpha = 0.1,
-      na.rm = TRUE
-    ) +
+    )
+  if (show_draws) {
+    # one segment per posterior draw instead of the beam of the interval
+    p <- p +
+      ggplot2::geom_segment(
+        data = .draw_segments(beams, attr(x, "info")$geometry),
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          yend = .data$yend,
+          group = .data$draw_group
+        ),
+        color = "grey30",
+        alpha = 0.1,
+        na.rm = TRUE
+      )
+  } else {
+    p <- p +
+      geom_lightbeam(
+        data = beams,
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          ymin = .data$ymin,
+          ymax = .data$ymax,
+          group = .data$group
+        ),
+        alpha = 0.1,
+        na.rm = TRUE
+      )
+  }
+  # the point estimate of each contrast, as a line through its beam
+  if (show_difference) {
+    p <- p +
+      ggplot2::geom_segment(
+        data = beams,
+        ggplot2::aes(
+          x = .data$x,
+          y = .data$y,
+          xend = .data$xend,
+          yend = .data$yend,
+          group = .data$group
+        ),
+        color = "grey30",
+        na.rm = TRUE
+      )
+  }
+  p <- p +
     ggplot2::geom_pointrange(
       data = x$geom_pointrange,
       ggplot2::aes(
@@ -954,6 +1024,64 @@ plot.see_estimate_contrasts <- function(
 }
 
 
+# a single TRUE or FALSE
+#' @keywords internal
+.check_flag <- function(x, name) {
+  if (!is.logical(x) || length(x) != 1L || is.na(x)) {
+    insight::format_error(paste0("`", name, "` must be `TRUE` or `FALSE`."))
+  }
+}
+
+
+# the column with the point estimate of a contrast, or NA if there is none
+#' @keywords internal
+.contrast_estimate_column <- function(contrasts) {
+  coef_name <- attr(contrasts, "coef_name", exact = TRUE)
+  candidates <- c(
+    if (is.character(coef_name) && length(coef_name) == 1L) coef_name,
+    "Difference",
+    "Ratio",
+    "Median",
+    "Mean",
+    "MAP"
+  )
+  candidates <- candidates[candidates %in% names(contrasts)]
+  if (length(candidates)) candidates[1] else NA_character_
+}
+
+
+# one row per posterior draw of each contrast, from the columns `iter_*` of
+# the contrasts; a draw ends at the mean of Level1 minus the draw, or divided by
+# the draw for ratios
+#' @keywords internal
+.draw_segments <- function(beams, geometry = "difference") {
+  iter_columns <- grep("^iter_[0-9]+$", names(beams), value = TRUE)
+  if (!length(iter_columns)) {
+    insight::format_error(
+      paste(
+        "`show_draws = TRUE` needs the draws of the contrasts in the columns",
+        "`iter_1`, `iter_2`, and so on. Please obtain the contrasts with",
+        "`estimate_contrasts(..., keep_iterations = 100)`."
+      )
+    )
+  }
+  n <- nrow(beams)
+  out <- beams[rep(seq_len(n), times = length(iter_columns)), ]
+  draws <- unlist(beams[iter_columns], use.names = FALSE)
+  out$yend <- if (identical(geometry, "ratio")) {
+    out$y / draws
+  } else {
+    out$y - draws
+  }
+  out$draw_group <- paste(
+    out$group,
+    rep(iter_columns, each = n),
+    sep = "_"
+  )
+  out
+}
+
+
 # one row per beam, from the three polygon rows per contrast (the estimate of
 # Level1, then the two tips at Level2)
 #' @keywords internal
@@ -972,6 +1100,7 @@ plot.see_estimate_contrasts <- function(
   beams$xend <- polygons$x[vertex(2L)]
   beams$ymin <- polygons$y[vertex(2L)]
   beams$ymax <- polygons$y[vertex(3L)]
+  beams$yend <- polygons$Tip[vertex(1L)]
   beams
 }
 
