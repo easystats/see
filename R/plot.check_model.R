@@ -14,7 +14,10 @@
 #'   used, and `TRUE` if there is none. The binned residuals panel is not
 #'   affected.
 #'
-#' @return A ggplot2-object.
+#' @return A patchwork object of the panels, or a list of ggplot2-objects if
+#'   `panel = FALSE`. The patchwork object is not drawn when it is returned,
+#'   so it can be extended, for example with `plot(check_model(model)) &
+#'   theme_bw()`. Printing it draws the panels.
 #'
 #' @seealso See also the vignette about
 #'   [`check_model()`](https://easystats.github.io/performance/articles/check_model.html).
@@ -305,9 +308,8 @@ plot.see_check_model <- function(
   # If requested, combine into a single patchwork grid
   if (panel) {
     pw <- plots(p, n_columns = n_columns)
-    .safe_print_plots(pw, ...)
-    .check_panel_size()
-    invisible(pw)
+    pw <- .as_see_panel(pw, "see_check_model_panel")
+    pw
   } else {
     p
   }

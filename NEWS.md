@@ -2,6 +2,12 @@
 
 ## Changes
 
+- `plot()` for `check_model()` and for lists of visualisation recipes now returns
+  the plot without drawing it, so it can be extended, for example with
+  `plot(check_model(model)) & theme_bw()`. Printing the returned object draws
+  the panels. `print()` for `check_model()` still draws the plot (@M-Colley,
+  #119).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
