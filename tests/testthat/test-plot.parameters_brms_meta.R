@@ -16,6 +16,7 @@ test_that("`plot.see_parameters_brms_meta()` snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.parameters_brms_meta",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

@@ -52,6 +52,7 @@ test_that("`plot.see_performance_simres()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.performance_simres",
-    fig = plot(sim)
+    fig = plot(sim),
+    variant = snapshot_variant()
   )
 })

@@ -12,8 +12,11 @@ test_that("`plot.see_check_homogeneity()` snapshot", {
   m <- lm(len ~ supp + dose, data = ToothGrowth)
   result <- performance::check_homogeneity(m)
 
+  # the labels are placed with a random repel step
+  set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.check_homogeneity",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

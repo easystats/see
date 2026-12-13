@@ -26,12 +26,14 @@ test_that("`plot.see_si()` snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.si",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.si support_only",
-    fig = plot(result, support_only = TRUE)
+    fig = plot(result, support_only = TRUE),
+    variant = snapshot_variant()
   )
 })

@@ -10,6 +10,7 @@ test_that("`plot.see_visualisation_recipe()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.visualisation_recipe",
-    fig = plot(recipe)
+    fig = plot(recipe),
+    variant = snapshot_variant()
   )
 })

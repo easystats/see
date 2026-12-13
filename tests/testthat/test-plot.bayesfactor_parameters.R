@@ -16,6 +16,7 @@ test_that("`plot.see_bayesfactor_parameters()` snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.bayesfactor_parameters",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

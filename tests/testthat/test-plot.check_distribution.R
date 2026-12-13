@@ -18,7 +18,8 @@ test_that("`plot.see_check_distribution()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.check_distribution",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 
@@ -33,6 +34,7 @@ test_that("`plot.see_check_distribution_numeric()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.check_distribution numeric",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

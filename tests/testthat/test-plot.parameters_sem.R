@@ -35,6 +35,7 @@ test_that("`plot.see_parameters_sem()` snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.parameters_sem",
-    fig = plot(cfa_params())
+    fig = plot(cfa_params()),
+    variant = snapshot_variant()
   )
 })

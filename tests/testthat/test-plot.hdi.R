@@ -25,12 +25,14 @@ test_that("`plot.see_hdi()` snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.hdi",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.hdi show_intercept",
-    fig = plot(result, show_intercept = TRUE, show_zero = FALSE)
+    fig = plot(result, show_intercept = TRUE, show_zero = FALSE),
+    variant = snapshot_variant()
   )
 })
