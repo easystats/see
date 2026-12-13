@@ -76,7 +76,7 @@ model <- lm(wt ~ am * cyl, data = mtcars)
 plot(parameters(model))
 ```
 
-<img src="man/figures/parameters1-1.png" alt="" width="100%" />
+<img src="man/figures/parameters1-1.png" alt="Dot-and-whisker plot of the coefficients for am, cyl and their interaction from a linear model of wt, with confidence intervals and a dotted vertical line at zero." width="100%" />
 
 As *see* outputs objects of class `ggplot`, *ggplot2* functions can be
 added as layers to the plot the same as with all other *ggplot2*
@@ -93,7 +93,7 @@ plot(parameters(model)) +
   ggplot2::labs(title = "A Dot-and-Whisker Plot")
 ```
 
-<img src="man/figures/parameters2-1.png" alt="" width="100%" />
+<img src="man/figures/parameters2-1.png" alt="The same dot-and-whisker plot of the coefficients for am, cyl and their interaction, with the added title A Dot-and-Whisker Plot." width="100%" />
 
 Plotting functions for the **parameters** package are demonstrated [in
 this
@@ -119,7 +119,7 @@ result <- hdi(model, ci = c(0.5, 0.75, 0.89, 0.95))
 plot(result)
 ```
 
-<img src="man/figures/bayestestR-1.png" alt="" width="100%" />
+<img src="man/figures/bayestestR-1.png" alt="Plot of the posterior distribution of the mpg coefficient from a Bayesian regression of wt on mpg, with shaded bands for the 50%, 75%, 89% and 95% highest density intervals." width="100%" />
 
 Plotting functions for the **bayestestR** package are demonstrated [in
 this
@@ -145,7 +145,7 @@ check <- check_normality(model)
 plot(check, type = "qq")
 ```
 
-<img src="man/figures/performance-1.png" alt="" width="100%" />
+<img src="man/figures/performance-1.png" alt="Q-Q plot of the residuals of a linear model of wt on mpg against standard normal quantiles, with a reference line and a gray confidence band." width="100%" />
 
 Plotting functions for the **performance** package are demonstrated [in
 this
@@ -169,7 +169,7 @@ model <- aov(wt ~ am * cyl, data = mtcars)
 plot(omega_squared(model))
 ```
 
-<img src="man/figures/effectsize-1.png" alt="" width="100%" />
+<img src="man/figures/effectsize-1.png" alt="Dot plot of omega squared with confidence intervals for the terms am, cyl and am by cyl of an ANOVA of wt, with a vertical reference line at zero." width="100%" />
 
 Plotting functions for the **effectsize** package are demonstrated [in
 this
@@ -194,7 +194,7 @@ predicted <- estimate_expectation(model, data = "grid")
 plot(predicted, show_data = TRUE)
 ```
 
-<img src="man/figures/modelbased1-1.png" alt="" width="100%" />
+<img src="man/figures/modelbased1-1.png" alt="Line plot of predicted mpg against weight with a confidence ribbon for each gear level (3, 4, 5) and the observed data points in the background." width="100%" />
 
 One can also visualize *marginal means* (i.e., the mean at each factor
 level averaged over other predictors) using `estimate_means()`, that is
@@ -206,7 +206,7 @@ means <- estimate_means(model)
 plot(means)
 ```
 
-<img src="man/figures/modelbased2-1.png" alt="" width="100%" />
+<img src="man/figures/modelbased2-1.png" alt="Plot of the estimated mean mpg with confidence intervals for gear 3, 4 and 5, with the means connected by a line." width="100%" />
 
 Plotting functions for the **modelbased** package are demonstrated [in
 this
@@ -230,7 +230,7 @@ results <- summary(correlation(iris))
 plot(results, show_data = "points")
 ```
 
-<img src="man/figures/correlation-1.png" alt="" width="100%" />
+<img src="man/figures/correlation-1.png" alt="Correlation matrix of the iris variables as circles in the lower triangle, with circle size and color showing strength and sign, and the coefficients printed in the circles." width="100%" />
 
 Plotting functions for the **correlation** package are demonstrated [in
 this
@@ -248,7 +248,7 @@ ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
   theme_modern()
 ```
 
-<img src="man/figures/unnamed-chunk-3-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-3-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the modern theme." width="100%" />
 
 ### Lucid
 
@@ -261,7 +261,7 @@ p <- ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
 p + theme_lucid()
 ```
 
-<img src="man/figures/unnamed-chunk-4-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-4-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the lucid theme." width="100%" />
 
 ### Blackboard
 
@@ -269,7 +269,7 @@ p + theme_lucid()
 p + theme_blackboard()
 ```
 
-<img src="man/figures/unnamed-chunk-5-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-5-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the blackboard theme with a dark background." width="100%" />
 
 ### Abyss
 
@@ -277,7 +277,7 @@ p + theme_blackboard()
 p + theme_abyss()
 ```
 
-<img src="man/figures/unnamed-chunk-6-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-6-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the abyss theme with a dark blue background." width="100%" />
 
 # Palettes
 
@@ -312,7 +312,7 @@ The `plots()` function allows us to plot the figures side by side.
 plots(p1, p2, p3, n_columns = 2)
 ```
 
-<img src="man/figures/unnamed-chunk-8-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-8-1.png" alt="Three plots in a two-column layout. A boxplot and a violin plot of Sepal.Length by species, and a scatter plot of Petal.Width against Petal.Length colored by Sepal.Length." width="100%" />
 
 The `plots()` function can also be used to add **tags** (*i.e.*, labels
 for subfigures).
@@ -324,7 +324,7 @@ plots(p1, p2, p3,
 )
 ```
 
-<img src="man/figures/unnamed-chunk-9-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-9-1.png" alt="The same three plots in a two-column layout, labeled Fig. 1 to Fig. 3: boxplot and violin plot of Sepal.Length by species, and a scatter plot of Petal.Width against Petal.Length." width="100%" />
 
 # Geoms
 
@@ -345,7 +345,7 @@ new <- ggplot(iris, aes(x = Petal.Width, y = Sepal.Length)) +
 plots(normal, new, n_columns = 2)
 ```
 
-<img src="man/figures/unnamed-chunk-10-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-10-1.png" alt="Two scatter plots of Sepal.Length against Petal.Width with large semi-transparent points. The left uses points with borders and the right uses points without borders from geom_point2()." width="100%" />
 
 ## Half-violin Half-dot plot
 
@@ -359,7 +359,7 @@ ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
   scale_fill_material_d()
 ```
 
-<img src="man/figures/unnamed-chunk-11-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-11-1.png" alt="Half-violin and half-dot plot of Sepal.Length for each iris species, with the violin showing the distribution and black dots showing the observations." width="100%" />
 
 ## Radar chart (Spider plot)
 
@@ -395,7 +395,7 @@ data |>
   theme_radar()
 ```
 
-<img src="man/figures/unnamed-chunk-12-1.png" alt="" width="100%" />
+<img src="man/figures/unnamed-chunk-12-1.png" alt="Radar chart of the mean Sepal.Length, Sepal.Width, Petal.Length and Petal.Width of each iris species, drawn as one colored polygon per species." width="100%" />
 
 # Contributing and Support
 

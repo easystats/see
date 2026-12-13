@@ -67,6 +67,10 @@ Below we present one or two plotting methods for each *easystats* package, but m
 The *parameters* package converts summaries of regression model objects into data frames [@Lüdecke2020parameters]. The *see* package can take this transformed object and, for example, create a dot-and-whisker plot for the extracted regression estimates simply by passing the `parameters` class object to `plot()`.
 
 ```{r parameters1}
+#| fig.alt: >-
+#|   Dot-and-whisker plot of the coefficients for am, cyl and their
+#|   interaction from a linear model of wt, with confidence intervals and a
+#|   dotted vertical line at zero.
 library(parameters)
 library(see)
 
@@ -78,6 +82,9 @@ plot(parameters(model))
 As *see* outputs objects of class `ggplot`, *ggplot2* functions can be added as layers to the plot the same as with all other *ggplot2* visualizations. For example, we might add a title using `labs()` from *ggplot2*.
 
 ```{r parameters2}
+#| fig.alt: >-
+#|   The same dot-and-whisker plot of the coefficients for am, cyl and
+#|   their interaction, with the added title A Dot-and-Whisker Plot.
 library(parameters)
 library(see)
 
@@ -94,6 +101,10 @@ Plotting functions for the **parameters** package are demonstrated [in this vign
 Similarly, for Bayesian regression model objects, which are handled by the *bayestestR* package [@Makowski2019], the *see* package provides special plotting methods relevant for Bayesian models (e.g., Highest Density Interval, or *HDI*). Users can fit the model and pass the model results, extracted via *bayestestR*, to `plot()`.
 
 ```{r bayestestR}
+#| fig.alt: >-
+#|   Plot of the posterior distribution of the mpg coefficient from a
+#|   Bayesian regression of wt on mpg, with shaded bands for the 50%, 75%,
+#|   89% and 95% highest density intervals.
 library(bayestestR)
 library(rstanarm)
 library(see)
@@ -112,6 +123,10 @@ Plotting functions for the **bayestestR** package are demonstrated [in this vign
 The *performance* package is primarily concerned with checking regression model assumptions [@Lüdecke2020performance]. The *see* package offers tools to visualize these assumption checks, such as the normality of residuals. Users simply pass the fit model object to the relevant *performance* function (`check_normality()` in the example below). Then, this result can be passed to `plot()` to produce a *ggplot2* visualization of the check on normality of the residuals.
 
 ```{r performance}
+#| fig.alt: >-
+#|   Q-Q plot of the residuals of a linear model of wt on mpg against
+#|   standard normal quantiles, with a reference line and a gray confidence
+#|   band.
 library(performance)
 library(see)
 
@@ -128,6 +143,10 @@ Plotting functions for the **performance** package are demonstrated [in this vig
 The *effectsize* package computes a variety of effect size metrics for fitted models to assesses the practical importance of observed effects [@Ben-Shachar2020]. In conjunction with *see*, users are able to visualize the magnitude and uncertainty of effect sizes by passing the model object to the relevant *effectsize* function (`omega_squared()` in the following example), and then to `plot()`.
 
 ```{r effectsize}
+#| fig.alt: >-
+#|   Dot plot of omega squared with confidence intervals for the terms am,
+#|   cyl and am by cyl of an ANOVA of wt, with a vertical reference line at
+#|   zero.
 library(effectsize)
 library(see)
 
@@ -143,6 +162,10 @@ Plotting functions for the **effectsize** package are demonstrated [in this vign
 The *modelbased* package computes model-based estimates and predictions from fitted models [@Makowski2020modelbased]. *see* provides methods to quickly visualize these model predictions. For the following example to work, you need to have installed the *emmeans* package first.
 
 ```{r modelbased1}
+#| fig.alt: >-
+#|   Line plot of predicted mpg against weight with a confidence ribbon for
+#|   each gear level (3, 4, 5) and the observed data points in the
+#|   background.
 library(modelbased)
 library(see)
 
@@ -157,6 +180,9 @@ plot(predicted, show_data = TRUE)
 One can also visualize *marginal means* (i.e., the mean at each factor level averaged over other predictors) using `estimate_means()`, that is then passed to `plot()`.
 
 ```{r modelbased2, error=TRUE}
+#| fig.alt: >-
+#|   Plot of the estimated mean mpg with confidence intervals for gear 3, 4
+#|   and 5, with the means connected by a line.
 means <- estimate_means(model)
 
 plot(means)
@@ -169,6 +195,10 @@ Plotting functions for the **modelbased** package are demonstrated [in this vign
 The *correlation* package provides a unified syntax and human-readable code to carry out many types of correlation analysis [@Makowski2020]. A user can run `summary(correlation(data))` to create a construct a correlation matrix for the variables in a dataframe. With *see*, this matrix can be passed to `plot()` to visualize these correlations in a correlation matrix.
 
 ```{r correlation, error=FALSE}
+#| fig.alt: >-
+#|   Correlation matrix of the iris variables as circles in the lower
+#|   triangle, with circle size and color showing strength and sign, and
+#|   the coefficients printed in the circles.
 library(correlation)
 library(see)
 
@@ -184,6 +214,9 @@ Plotting functions for the **correlation** package are demonstrated [in this vig
 ### Modern
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+#|   colored by species, in the modern theme.
 library(ggplot2)
 
 ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
@@ -194,6 +227,9 @@ ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
 ### Lucid
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+#|   colored by species, in the lucid theme.
 library(ggplot2)
 
 p <- ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
@@ -205,12 +241,18 @@ p + theme_lucid()
 ### Blackboard
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+#|   colored by species, in the blackboard theme with a dark background.
 p + theme_blackboard()
 ```
 
 ### Abyss
 
 ```{r}
+#| fig.alt: >-
+#|   Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+#|   colored by species, in the abyss theme with a dark blue background.
 p + theme_abyss()
 ```
 
@@ -242,12 +284,20 @@ p3 <- ggplot(iris, aes(x = Petal.Length, y = Petal.Width, color = Sepal.Length))
 The `plots()` function allows us to plot the figures side by side.
 
 ```{r}
+#| fig.alt: >-
+#|   Three plots in a two-column layout. A boxplot and a violin plot of
+#|   Sepal.Length by species, and a scatter plot of Petal.Width against
+#|   Petal.Length colored by Sepal.Length.
 plots(p1, p2, p3, n_columns = 2)
 ```
 
 The `plots()` function can also be used to add **tags** (*i.e.*, labels for subfigures).
 
 ```{r}
+#| fig.alt: >-
+#|   The same three plots in a two-column layout, labeled Fig. 1 to Fig. 3:
+#|   boxplot and violin plot of Sepal.Length by species, and a scatter plot
+#|   of Petal.Width against Petal.Length.
 plots(p1, p2, p3,
   n_columns = 2,
   tags = paste("Fig. ", 1:3)
@@ -261,6 +311,10 @@ plots(p1, p2, p3,
 `geom_points2()` and `geom_jitter2()` allow points without borders and contour.
 
 ```{r, fig.width=9.5, fig.height=5.8}
+#| fig.alt: >-
+#|   Two scatter plots of Sepal.Length against Petal.Width with large semi-
+#|   transparent points. The left uses points with borders and the right
+#|   uses points without borders from geom_point2().
 normal <- ggplot(iris, aes(x = Petal.Width, y = Sepal.Length)) +
   geom_point(size = 8, alpha = 0.3) +
   theme_modern()
@@ -279,6 +333,10 @@ plots(normal, new, n_columns = 2)
 Create a half-violin half-dot plot, useful for visualising the distribution and the sample size at the same time.
 
 ```{r}
+#| fig.alt: >-
+#|   Half-violin and half-dot plot of Sepal.Length for each iris species,
+#|   with the violin showing the distribution and black dots showing the
+#|   observations.
 ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
   geom_violindot(fill_dots = "black") +
   theme_modern() +
@@ -288,6 +346,10 @@ ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
 ## Radar chart (Spider plot)
 
 ```{r}
+#| fig.alt: >-
+#|   Radar chart of the mean Sepal.Length, Sepal.Width, Petal.Length and
+#|   Petal.Width of each iris species, drawn as one colored polygon per
+#|   species.
 library(datawizard)
 
 # prepare the data in tidy format
