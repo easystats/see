@@ -75,7 +75,9 @@ class object to
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model``)``)`
 
-![](reference/figures/parameters1-1.png)
+![Dot-and-whisker plot of the coefficients for am, cyl and their
+interaction from a linear model of wt, with confidence intervals and a
+dotted vertical line at zero.](reference/figures/parameters1-1.png)
 
 As *see* outputs objects of class `ggplot`, *ggplot2* functions can be
 added as layers to the plot the same as with all other *ggplot2*
@@ -92,7 +94,9 @@ visualizations. For example, we might add a title using
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model``)``)`` ``+`\
 `  ``ggplot2``::`[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``title ``=`` ``"A Dot-and-Whisker Plot"``)`
 
-![](reference/figures/parameters2-1.png)
+![The same dot-and-whisker plot of the coefficients for am, cyl and
+their interaction, with the added title A Dot-and-Whisker
+Plot.](reference/figures/parameters2-1.png)
 
 Plotting functions for the **parameters** package are demonstrated [in
 this
@@ -118,7 +122,10 @@ the model results, extracted via *bayestestR*, to
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](reference/figures/bayestestR-1.png)
+![Plot of the posterior distribution of the mpg coefficient from a
+Bayesian regression of wt on mpg, with shaded bands for the 50%, 75%,
+89% and 95% highest density
+intervals.](reference/figures/bayestestR-1.png)
 
 Plotting functions for the **bayestestR** package are demonstrated [in
 this
@@ -131,7 +138,7 @@ regression model assumptions (Lüdecke et al., 2021). The *see* package
 offers tools to visualize these assumption checks, such as the normality
 of residuals. Users simply pass the fit model object to the relevant
 *performance* function
-([`check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
+([`check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
 in the example below). Then, this result can be passed to
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) to produce a
 *ggplot2* visualization of the check on normality of the residuals.
@@ -141,11 +148,13 @@ in the example below). Then, this result can be passed to
 [`library`](https://rdrr.io/r/base/library.html)`(`[`see`](https://easystats.github.io/see/)`)`\
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``wt`` ``~`` ``mpg``, data ``=`` ``mtcars``)`\
-`check`` ``<-`` `[`check_normality`](https://easystats.github.io/performance/reference/check_normality.html)`(``model``)`\
+`check`` ``<-`` `[`check_normality`](https://rdrr.io/pkg/performance/man/check_normality.html)`(``model``)`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``check``, type ``=`` ``"qq"``)`
 
-![](reference/figures/performance-1.png)
+![Q-Q plot of the residuals of a linear model of wt on mpg against
+standard normal quantiles, with a reference line and a gray confidence
+band.](reference/figures/performance-1.png)
 
 Plotting functions for the **performance** package are demonstrated [in
 this
@@ -170,7 +179,9 @@ in the following example), and then to
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`omega_squared`](https://easystats.github.io/effectsize/reference/eta_squared.html)`(``model``)``)`
 
-![](reference/figures/effectsize-1.png)
+![Dot plot of omega squared with confidence intervals for the terms am,
+cyl and am by cyl of an ANOVA of wt, with a vertical reference line at
+zero.](reference/figures/effectsize-1.png)
 
 Plotting functions for the **effectsize** package are demonstrated [in
 this
@@ -194,7 +205,9 @@ work, you need to have installed the *emmeans* package first.
 `predicted`` ``<-`` `[`estimate_expectation`](https://easystats.github.io/modelbased/reference/estimate_expectation.html)`(``model``, data ``=`` ``"grid"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``predicted``, show_data ``=`` ``TRUE``)`
 
-![](reference/figures/modelbased1-1.png)
+![Line plot of predicted mpg against weight with a confidence ribbon for
+each gear level (3, 4, 5) and the observed data points in the
+background.](reference/figures/modelbased1-1.png)
 
 One can also visualize *marginal means* (i.e., the mean at each factor
 level averaged over other predictors) using
@@ -207,7 +220,9 @@ that is then passed to
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``means``)`
 
-![](reference/figures/modelbased2-1.png)
+![Plot of the estimated mean mpg with confidence intervals for gear 3, 4
+and 5, with the means connected by a
+line.](reference/figures/modelbased2-1.png)
 
 Plotting functions for the **modelbased** package are demonstrated [in
 this
@@ -231,7 +246,10 @@ these correlations in a correlation matrix.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``results``, show_data ``=`` ``"points"``)`
 
-![](reference/figures/correlation-1.png)
+![Correlation matrix of the iris variables as circles in the lower
+triangle, with circle size and color showing strength and sign, and the
+coefficients printed in the
+circles.](reference/figures/correlation-1.png)
 
 Plotting functions for the **correlation** package are demonstrated [in
 this
@@ -248,7 +266,9 @@ vignette](https://easystats.github.io/see/articles/correlation.html).
 `  `[`geom_point2`](https://easystats.github.io/see/reference/geom_point2.md)`(``)`` ``+`\
 `  `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.md)`(``)`
 
-![](reference/figures/unnamed-chunk-3-1.png)
+![Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+colored by species, in the modern
+theme.](reference/figures/unnamed-chunk-3-1.png)
 
 ### Lucid
 
@@ -260,21 +280,27 @@ vignette](https://easystats.github.io/see/articles/correlation.html).
 \
 `p`` ``+`` `[`theme_lucid`](https://easystats.github.io/see/reference/theme_lucid.md)`(``)`
 
-![](reference/figures/unnamed-chunk-4-1.png)
+![Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+colored by species, in the lucid
+theme.](reference/figures/unnamed-chunk-4-1.png)
 
 ### Blackboard
 
 \
 `p`` ``+`` `[`theme_blackboard`](https://easystats.github.io/see/reference/theme_blackboard.md)`(``)`
 
-![](reference/figures/unnamed-chunk-5-1.png)
+![Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+colored by species, in the blackboard theme with a dark
+background.](reference/figures/unnamed-chunk-5-1.png)
 
 ### Abyss
 
 \
 `p`` ``+`` `[`theme_abyss`](https://easystats.github.io/see/reference/theme_abyss.md)`(``)`
 
-![](reference/figures/unnamed-chunk-6-1.png)
+![Scatter plot of Sepal.Length against Sepal.Width for the iris data,
+colored by species, in the abyss theme with a dark blue
+background.](reference/figures/unnamed-chunk-6-1.png)
 
 # Palettes
 
@@ -308,7 +334,10 @@ function allows us to plot the figures side by side.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, ``p3``, n_columns ``=`` ``2``)`
 
-![](reference/figures/unnamed-chunk-8-1.png)
+![Three plots in a two-column layout. A boxplot and a violin plot of
+Sepal.Length by species, and a scatter plot of Petal.Width against
+Petal.Length colored by
+Sepal.Length.](reference/figures/unnamed-chunk-8-1.png)
 
 The [`plots()`](https://easystats.github.io/see/reference/plots.md)
 function can also be used to add **tags** (*i.e.*, labels for
@@ -320,7 +349,10 @@ subfigures).
 `  tags ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``"Fig. "``, ``1``:``3``)`\
 `)`
 
-![](reference/figures/unnamed-chunk-9-1.png)
+![The same three plots in a two-column layout, labeled Fig. 1 to Fig. 3:
+boxplot and violin plot of Sepal.Length by species, and a scatter plot
+of Petal.Width against
+Petal.Length.](reference/figures/unnamed-chunk-9-1.png)
 
 # Geoms
 
@@ -341,7 +373,10 @@ allow points without borders and contour.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``normal``, ``new``, n_columns ``=`` ``2``)`
 
-![](reference/figures/unnamed-chunk-10-1.png)
+![Two scatter plots of Sepal.Length against Petal.Width with large
+semi-transparent points. The left uses points with borders and the right
+uses points without borders from
+geom_point2().](reference/figures/unnamed-chunk-10-1.png)
 
 ## Half-violin Half-dot plot
 
@@ -354,7 +389,9 @@ distribution and the sample size at the same time.
 `  `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.md)`(``)`` ``+`\
 `  `[`scale_fill_material_d`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`
 
-![](reference/figures/unnamed-chunk-11-1.png)
+![Half-violin and half-dot plot of Sepal.Length for each iris species,
+with the violin showing the distribution and black dots showing the
+observations.](reference/figures/unnamed-chunk-11-1.png)
 
 ## Radar chart (Spider plot)
 
@@ -389,7 +426,9 @@ distribution and the sample size at the same time.
 `  `[`coord_radar`](https://easystats.github.io/see/reference/coord_radar.md)`(``)`` ``+`\
 `  `[`theme_radar`](https://easystats.github.io/see/reference/theme_radar.md)`(``)`
 
-![](reference/figures/unnamed-chunk-12-1.png)
+![Radar chart of the mean Sepal.Length, Sepal.Width, Petal.Length and
+Petal.Width of each iris species, drawn as one colored polygon per
+species.](reference/figures/unnamed-chunk-12-1.png)
 
 # Contributing and Support
 

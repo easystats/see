@@ -61,14 +61,18 @@ documentation](https://easystats.github.io/datawizard/reference/describe_distrib
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-3-1.png)
+![Histogram of Sepal.Length from the iris data showing how many flowers
+fall in each length
+bin.](datawizard_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Add Range of Dispersion (SD or MAD)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, dispersion ``=`` ``TRUE``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-4-1.png)
+![Histogram of Sepal.Length with a vertical line at the mean, dashed
+lines one standard deviation to each side, and a shaded band between
+them.](datawizard_files/figure-html/unnamed-chunk-4-1.png)
 
 ### Thin Bars for Integer Values
 
@@ -83,14 +87,18 @@ documentation](https://easystats.github.io/datawizard/reference/describe_distrib
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-5-1.png)
+![Bar plot of 1000 random integers between 1 and 100, drawn with thin
+bars because the values are
+integers.](datawizard_files/figure-html/unnamed-chunk-5-1.png)
 
 ### Use a Normal Curve instead of Ribbon
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, dispersion ``=`` ``TRUE``, dispersion_style ``=`` ``"curve"``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-6-1.png)
+![Bar plot of the 1000 random integers with a shaded normal curve over
+the bars showing the mean and spread, in place of the dashed lines and
+band.](datawizard_files/figure-html/unnamed-chunk-6-1.png)
 
 ### Highlighting Categories
 
@@ -101,14 +109,18 @@ documentation](https://easystats.github.io/datawizard/reference/describe_distrib
 `# highlight one category`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, highlight ``=`` ``"D"``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-7-1.png)
+![Bar plot of the counts of letters A to J with letter D filled in color
+and all other bars
+gray.](datawizard_files/figure-html/unnamed-chunk-7-1.png)
 
 \
 \
 `# highlight multiple categories`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, highlight ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"D"``, ``"H"``)``, size_bar ``=`` ``0.4``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-7-2.png)
+![Bar plot of the counts of letters A to J with letters D and H filled
+in different colors, others gray, using thicker
+bars.](datawizard_files/figure-html/unnamed-chunk-7-2.png)
 
 \
 \
@@ -117,4 +129,6 @@ documentation](https://easystats.github.io/datawizard/reference/describe_distrib
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, highlight ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"D"``, ``"H"``, ``"A"``)``, size_bar ``=`` ``0.4``)`` ``+`\
 `  `[`scale_fill_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(``values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``D ``=`` ``"red"``, H ``=`` ``"green"``, A ``=`` ``"gold"``, no_highlight ``=`` ``"steelblue"``)``)`
 
-![](datawizard_files/figure-html/unnamed-chunk-7-3.png)
+![Bar plot of the counts of letters A to J with D in red, H in green, A
+in gold and the remaining bars in steel
+blue.](datawizard_files/figure-html/unnamed-chunk-7-3.png)

@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::compare_performance()`](https://easystats.github.io/performance/reference/compare_performance.html)
+[`performance::compare_performance()`](https://rdrr.io/pkg/performance/man/compare_performance.html)
 function.
 
 ## Usage

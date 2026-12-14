@@ -98,7 +98,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-3-1.png)
+![Two panels showing the Social color scale with three groups. The left
+panel has three straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Social Colors - Four Groups
 
@@ -113,7 +117,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-4-1.png)
+![Two panels showing the Social color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-4-1.png)
 
 ### Social Colors - Five Groups
 
@@ -128,7 +136,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-5-1.png)
+![Two panels showing the Social color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-5-1.png)
 
 ## Material Colors
 
@@ -145,7 +157,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-6-1.png)
+![Two panels showing the Material color scale with three groups. The
+left panel has three straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-6-1.png)
 
 ### Material Colors - Four Groups
 
@@ -160,7 +176,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-7-1.png)
+![Two panels showing the Material color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-7-1.png)
 
 ### Material Colors - Five Groups
 
@@ -175,7 +195,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-8-1.png)
+![Two panels showing the Material color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-8-1.png)
 
 ## Flat Colors
 
@@ -192,7 +216,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-9-1.png)
+![Two panels showing the Flat color scale with three groups. The left
+panel has three straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-9-1.png)
 
 ### Flat Colors - Four Groups
 
@@ -207,7 +235,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-10-1.png)
+![Two panels showing the Flat color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-10-1.png)
 
 ### Flat Colors - Five Groups
 
@@ -222,7 +254,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-11-1.png)
+![Two panels showing the Flat color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-11-1.png)
 
 ## Metro Colors
 
@@ -239,7 +275,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-12-1.png)
+![Two panels showing the Metro color scale with three groups. The left
+panel has three straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-12-1.png)
 
 ### Metro Colors - Four Groups
 
@@ -254,7 +294,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-13-1.png)
+![Two panels showing the Metro color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-13-1.png)
 
 ### Metro Colors - Five Groups
 
@@ -269,7 +313,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-14-1.png)
+![Two panels showing the Metro color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-14-1.png)
 
 ## See Colors
 
@@ -286,7 +334,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-15-1.png)
+![Two panels showing the See color scale with three groups. The left
+panel has three straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-15-1.png)
 
 ### See Colors - Four Groups
 
@@ -301,7 +353,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-16-1.png)
+![Two panels showing the See color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-16-1.png)
 
 ### See Colors - Five Groups
 
@@ -316,7 +372,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-17-1.png)
+![Two panels showing the See color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-17-1.png)
 
 ## Pizza Colors
 
@@ -333,7 +393,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-18-1.png)
+![Two panels showing the Pizza color scale with three groups. The left
+panel has three straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-18-1.png)
 
 ### Pizza Colors - Four Groups
 
@@ -348,7 +412,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-19-1.png)
+![Two panels showing the Pizza color scale with four groups. The left
+panel has four straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with four
+levels.](seecolorscales_files/figure-html/unnamed-chunk-19-1.png)
 
 ### Pizza Colors - Five Groups
 
@@ -363,7 +431,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-20-1.png)
+![Two panels showing the Pizza color scale with five groups. The left
+panel has five straight lines over x from 1 to 20, one color per group.
+The right panel is a scatter plot of Sepal.Width against Sepal.Length
+from the iris data, colored by a random group variable with five
+levels.](seecolorscales_files/figure-html/unnamed-chunk-20-1.png)
 
 ## Bluebrown Colors
 
@@ -380,7 +452,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-21-1.png)
+![Two panels showing the Bluebrown color scale with three groups. The
+left panel has three straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-21-1.png)
 
 ### Bluebrown Colors - Four Groups
 
@@ -395,7 +471,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-22-1.png)
+![Two panels showing the Bluebrown color scale with four groups. The
+left panel has four straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by a random group variable with
+four levels.](seecolorscales_files/figure-html/unnamed-chunk-22-1.png)
 
 ### Bluebrown Colors - Five Groups
 
@@ -410,7 +490,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-23-1.png)
+![Two panels showing the Bluebrown color scale with five groups. The
+left panel has five straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by a random group variable with
+five levels.](seecolorscales_files/figure-html/unnamed-chunk-23-1.png)
 
 ## Okabe-Ito Colors
 
@@ -427,7 +511,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-24-1.png)
+![Two panels showing the Okabe-Ito color scale with three groups. The
+left panel has three straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by the three iris
+species.](seecolorscales_files/figure-html/unnamed-chunk-24-1.png)
 
 ### Okabe-Ito Colors - Four Groups
 
@@ -442,7 +530,11 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-25-1.png)
+![Two panels showing the Okabe-Ito color scale with four groups. The
+left panel has four straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by a random group variable with
+four levels.](seecolorscales_files/figure-html/unnamed-chunk-25-1.png)
 
 ### Okabe-Ito Colors - Five Groups
 
@@ -457,8 +549,15 @@ of data.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``p1``, ``p2``, n_rows ``=`` ``1``)`
 
-![](seecolorscales_files/figure-html/unnamed-chunk-26-1.png)
+![Two panels showing the Okabe-Ito color scale with five groups. The
+left panel has five straight lines over x from 1 to 20, one color per
+group. The right panel is a scatter plot of Sepal.Width against
+Sepal.Length from the iris data, colored by a random group variable with
+five levels.](seecolorscales_files/figure-html/unnamed-chunk-26-1.png)
 
 ## Overview of Palette Colors
 
-![](seecolorscales_files/figure-html/unnamed-chunk-27-1.png)
+![Stacked panels of bar charts, one per palette (Social, Flat, Material,
+Metro, See, Pizza, Bluebrown, Okabe-Ito). Each bar is one named color of
+that palette, filled with the
+color.](seecolorscales_files/figure-html/unnamed-chunk-27-1.png)

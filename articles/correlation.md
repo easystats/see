@@ -71,7 +71,9 @@ It is easy to visualize correlation tests with `correlation` and `see`.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](correlation_files/figure-html/unnamed-chunk-3-1.png)
+![Scatter plot of Petal.Width against Sepal.Length in the iris data with
+a fitted regression line and a subtitle reporting the correlation test
+result.](correlation_files/figure-html/unnamed-chunk-3-1.png)
 
 We can even customize that to make it more beautiful:
 
@@ -87,7 +89,10 @@ We can even customize that to make it more beautiful:
 `  ``see``::`[`scale_color_material_c`](https://easystats.github.io/see/reference/scale_color_material.md)`(``palette ``=`` ``"rainbow"``, guide ``=`` ``"none"``)`` ``+`\
 `  `[`scale_size_continuous`](https://ggplot2.tidyverse.org/reference/scale_size.html)`(``guide ``=`` ``"none"``)`
 
-![](correlation_files/figure-html/unnamed-chunk-4-1.png)
+![Scatter plot of Petal.Width against Sepal.Length with a black
+regression line without a confidence band. Points are colored by
+Petal.Width and sized by
+Sepal.Length.](correlation_files/figure-html/unnamed-chunk-4-1.png)
 
 ## Correlation Matrix
 
@@ -136,14 +141,19 @@ be used to create a plot.
 `s`` ``<-`` `[`summary`](https://rdrr.io/r/base/summary.html)`(``result``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``s``)`
 
-![](correlation_files/figure-html/unnamed-chunk-6-1.png)
+![Heatmap of the lower triangle of the correlation matrix of the four
+numeric iris variables, with tiles colored by correlation and the
+coefficient printed in each
+tile.](correlation_files/figure-html/unnamed-chunk-6-1.png)
 
 To change the style of geoms, use the `show_data`-argument.
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``s``, show_data ``=`` ``"points"``)`
 
-![](correlation_files/figure-html/unnamed-chunk-7-1.png)
+![Correlation matrix of the iris variables as circles in the lower
+triangle, with circle size and color showing the strength and sign of
+each correlation.](correlation_files/figure-html/unnamed-chunk-7-1.png)
 
 And a “redundant” summary can be plotted as well:
 
@@ -164,7 +174,9 @@ And a “redundant” summary can be plotted as well:
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``s``)`
 
-![](correlation_files/figure-html/unnamed-chunk-8-1.png)
+![Heatmap of the full, symmetric correlation matrix of the iris
+variables, including the redundant upper triangle, with tiles colored by
+correlation.](correlation_files/figure-html/unnamed-chunk-8-1.png)
 
 The `corrlation` function also provides a convenient way to change names
 for selected variables:
@@ -175,7 +187,9 @@ for selected variables:
 `  rename ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"weight"``, ``"miles per gallon"``, ``"rear axle ratio"``)`\
 `)``)``)`
 
-![](correlation_files/figure-html/unnamed-chunk-9-1.png)
+![Heatmap of the correlation matrix of weight, miles per gallon and rear
+axle ratio from mtcars, using the renamed labels, with tiles colored by
+correlation.](correlation_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Gaussian Graphical Models (GGMs)
 
@@ -252,4 +266,6 @@ to be loaded first.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](correlation_files/figure-html/unnamed-chunk-10-1.png)
+![Network graph of partial correlations between the 11 mtcars variables.
+Each node is a variable and the edges between nodes show the partial
+correlations.](correlation_files/figure-html/unnamed-chunk-10-1.png)

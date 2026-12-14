@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">see</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -219,18 +219,18 @@ components, parameters are separated into facets by model component.</p>
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model1</span>, effects <span class="op">=</span> <span class="st">"fixed"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="Forest plot of fixed-effect coefficients of a zero-inflated Poisson model, with points and confidence intervals in a conditional panel and a zero-inflated panel, with a dotted line at zero." width="672"></p>
 <p>When <code>show_labels</code> is <code>TRUE</code>, coefficients and
 confidence intervals are added to the plot. Adjust the text size with
 <code>size_text</code>.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, show_labels <span class="op">=</span> <span class="cn">TRUE</span>, size_text <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Forest plot of the model coefficients in conditional and zero-inflated panels, with the estimate and confidence interval printed as text beside each row." width="672"></p>
 <p>This also works for exponentiated coefficients.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model1</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span>, effects <span class="op">=</span> <span class="st">"fixed"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, show_labels <span class="op">=</span> <span class="cn">TRUE</span>, size_text <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Forest plot of exponentiated coefficients, incidence rate ratios in the conditional panel and odds ratios in the zero-inflated panel, with a dotted line at 1 and labels at the right." width="672"></p>
 <p>It is also possible to plot only the count-model component. This is
 done in <code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters()</a></code> via the <code>component</code>
 argument. In easystats-functions, the count-component has the more
@@ -238,7 +238,7 @@ generic name <code>"conditional"</code>.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model1</span>, exponentiate <span class="op">=</span> <span class="cn">TRUE</span>, component <span class="op">=</span> <span class="st">"conditional"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Forest plot of the exponentiated conditional-component coefficients as incidence rate ratios with confidence intervals and a dotted reference line at 1." width="672"></p>
 <p>As compared to the classical <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>-output,
 <code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters()</a></code>, and hence the
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>-method, tries to create human readable, prettier
@@ -247,14 +247,14 @@ parameters names.</p>
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model2</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Forest plot of the coefficients of a linear model with species and spline terms, listed with readable labels such as Petal Width 1st degree, with confidence intervals and a line at zero." width="672"></p>
 <div class="section level3">
 <h3 id="including-group-levels-of-random-effects">Including group levels of random effects<a class="anchor" aria-label="anchor" href="#including-group-levels-of-random-effects"></a>
 </h3>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model3</span>, group_level <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="Two forest panels showing random-effect estimates with confidence intervals for the five levels of grp and the Subject levels, with a dotted line at zero." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="changing-parameter-names-in-the-plot">Changing parameter names in the plot<a class="anchor" aria-label="anchor" href="#changing-parameter-names-in-the-plot"></a>
@@ -265,7 +265,7 @@ where the parameter names are found in the column
 plot:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model4</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="Forest plot of the coefficients for time, age and the two education levels of a linear model for quality of life, with confidence intervals and a dotted line at zero." width="672"></p>
 <p>However, there are several ways to change the the names of the
 parameters. Since <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> returns <em>ggplot</em> objects,
 these can be easily modified, e.g. by adding a
@@ -277,7 +277,7 @@ labels!</em></p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_y_discrete</a></span><span class="op">(</span></span>
 <span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Eucation (high-level)"</span>, <span class="st">"Education (mid-level)"</span>, <span class="st">"Age"</span>, <span class="st">"Time"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="The same forest plot with custom y-axis labels from scale_y_discrete(). The labels run from Time at the top to the high education level at the bottom." width="672"></p>
 <p>Another way would be changing the values of the
 <code>Parameter</code> column before calling <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -287,7 +287,7 @@ labels!</em></p>
 <span>  <span class="st">"Eucation (high-level)"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mp</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="Forest plot of the same coefficients after renaming the Parameter column, so the axis shows Time, Age and the two education levels with confidence intervals and a zero line." width="672"></p>
 </div>
 </div>
 <div class="section level2">
@@ -306,20 +306,20 @@ Bayesian models</a>.</p>
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/simulate_parameters.html" class="external-link">simulate_parameters</a></span><span class="op">(</span><span class="va">model1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="Overlaid density curves of simulated coefficient draws for each parameter of the count model, colored by parameter, on a shared horizontal axis." width="672"></p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, stack <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="Ridgeline plot with one density of simulated coefficient draws per parameter, stacked vertically, including the zero-inflation parameter." width="672"></p>
 <p>To avoid vertical overlapping, use <code>normalize_height</code>.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, stack <span class="op">=</span> <span class="cn">FALSE</span>, normalize_height <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="Ridgeline plot of simulated parameter draws in which each density is scaled to the same height so the ridges overlap less." width="672"></p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, n_columns <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="Two panels, conditional and zero-inflated, with overlaid density curves of the simulated parameter draws, colored by parameter." width="768"></p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, n_columns <span class="op">=</span> <span class="fl">2</span>, stack <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="Two ridgeline panels, conditional and zero-inflated, with one density of simulated draws per parameter." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="model-parameters-of-sem-models">Model Parameters of SEM models<a class="anchor" aria-label="anchor" href="#model-parameters-of-sem-models"></a>
@@ -332,7 +332,7 @@ Bayesian models</a>.</p>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">lavaan</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/lavaan/man/cfa.html" class="external-link">cfa</a></span><span class="op">(</span><span class="va">structure</span>, data <span class="op">=</span> <span class="va">HolzingerSwineford1939</span><span class="op">)</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">model_parameters</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="Path diagram of a confirmatory factor analysis with three latent factors, visual, textual and speed, each linked by arrows to three indicators, x1 to x9, with edges showing the loadings." width="864"></p>
 </div>
 <div class="section level2">
 <h2 id="model-parameters-of-bayesian-models">Model Parameters of Bayesian models<a class="anchor" aria-label="anchor" href="#model-parameters-of-bayesian-models"></a>
@@ -362,7 +362,7 @@ estimations</a>).</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="Forest plot of fixed-effect estimates from a Bayesian zero-inflated Poisson model, in a conditional panel for persons, child and camper and a zero-inflation panel for child and camper." width="672"></p>
 <div class="section level3">
 <h3 id="including-group-levels-of-random-effects-1">Including group levels of random effects<a class="anchor" aria-label="anchor" href="#including-group-levels-of-random-effects-1"></a>
 </h3>
@@ -374,14 +374,14 @@ estimations</a>).</p>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-20-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-20-1.png" class="r-plt" alt="Forest plot of the Bayesian model's fixed effects with credible intervals, in separate conditional and zero-inflation panels, arranged in one row." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="one-column-layout">One-column Layout<a class="anchor" aria-label="anchor" href="#one-column-layout"></a>
 </h3>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, n_column <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="The same forest plots arranged in a single column, with the conditional panel above the zero-inflation panel." width="576"></p>
 </div>
 <div class="section level3">
 <h3 id="including-intercepts-and-variance-estimates-for-random-intercepts">Including Intercepts and Variance Estimates for Random
@@ -389,7 +389,7 @@ Intercepts<a class="anchor" aria-label="anchor" href="#including-intercepts-and-
 </h3>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, show_intercept <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-22-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-22-1.png" class="r-plt" alt="Forest plots of the Bayesian model that include the intercepts and, in two further panels, the random-effect variance estimates for the conditional and zero-inflation components." width="576"></p>
 </div>
 </div>
 <div class="section level2">
@@ -415,20 +415,20 @@ Intercepts<a class="anchor" aria-label="anchor" href="#including-intercepts-and-
 <span><span class="co">#&gt; Study 4   |       -1.40 | 0.36 | [-2.10, -0.69] | -3.88 | &lt; .001 |   7.72</span></span>
 <span><span class="co">#&gt; Overall   |       -0.18 | 0.44 | [-1.05,  0.68] | -0.42 | 0.676  |</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-23-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-23-1.png" class="r-plt" alt="Forest plot of a random-effects meta-analysis, with the effect and confidence interval of four studies and the pooled overall estimate, with a dotted line at zero." width="672"></p>
 <p>If <code>show_labels</code> is <code>TRUE</code>, estimates and
 confidence intervals are included in the plot. Adjust the text size with
 <code>size_text</code>.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, show_labels <span class="op">=</span> <span class="cn">TRUE</span>, size_text <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-24-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-24-1.png" class="r-plt" alt="Forest plot of the four studies and the overall estimate, with the estimates and confidence intervals printed as text at the right." width="672"></p>
 <div class="section level3">
 <h3 id="funnel-plots">Funnel plots<a class="anchor" aria-label="anchor" href="#funnel-plots"></a>
 </h3>
 <p>If <code>type = "funnel"</code>, a funnel plot is created.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, type <span class="op">=</span> <span class="st">"funnel"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-25-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-25-1.png" class="r-plt" alt="Funnel plot of the four studies with the standard error on the inverted vertical axis, the effect on the horizontal axis, a shaded pseudo confidence region and a line at the pooled estimate." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="model-parameters-of-meta-analysis-models-with-subgroups">Model Parameters of Meta-Analysis Models with Subgroups<a class="anchor" aria-label="anchor" href="#model-parameters-of-meta-analysis-models-with-subgroups"></a>
@@ -482,7 +482,7 @@ confidence intervals are included in the plot. Adjust the text size with
 <span><span class="co">#&gt; Comstock et al.1  |       -0.02 | 0.27 | [-0.54,  0.51] | -0.06 | 0.948  |  14.00</span></span>
 <span><span class="co">#&gt; Overall           |       -0.69 | 0.49 | [-1.65,  0.26] | -1.42 | 0.155  |</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-26-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-26-1.png" class="r-plt" alt="Forest plot of a subgroup meta-analysis of trial log risk ratios in three panels, Depression, CVD and Cancer, with each study's estimate and an overall estimate per subgroup." width="672"></p>
 </div>
 </div>
 <div class="section level2">
@@ -541,7 +541,7 @@ to refit the exact model used below:</p>
 <span><span class="co">#&gt; ----------------------------------------</span></span>
 <span><span class="co">#&gt; tau       |   0.29 | [0.12, 0.51] | 100%</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="Forest plot of a Bayesian meta-analysis with the posterior density of the effect for each study and the pooled estimate, with estimates and intervals printed at the right." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="comparison-of-models">Comparison of Models<a class="anchor" aria-label="anchor" href="#comparison-of-models"></a>
@@ -558,12 +558,12 @@ function documentation</a>)</em></p>
 <span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/compare_parameters.html" class="external-link">compare_parameters</a></span><span class="op">(</span><span class="va">lm1</span>, <span class="va">lm2</span>, <span class="va">lm3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="Forest plot comparing the coefficients of three linear models, with points and confidence intervals colored by model for each parameter and a dotted line at zero." width="672"></p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, size_text <span class="op">=</span> <span class="fl">3.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="Forest plot comparing the coefficients of the three models with larger text labels and the legend at the bottom, with the y-axis title removed." width="768"></p>
 </div>
 <div class="section level2">
 <h2 id="equivalence-testing">Equivalence Testing<a class="anchor" aria-label="anchor" href="#equivalence-testing"></a>
@@ -590,7 +590,7 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; education [high] | [10.14, 18.57] | &lt; .001 |    Rejected | &gt; .999</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="Plot of coefficients for time, age and education with confidence intervals, colored as accepted, rejected or undecided by the equivalence test, with the ROPE shown as a shaded band around zero." width="672"></p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/bayestestR/reference/equivalence_test.html" class="external-link">equivalence_test</a></span><span class="op">(</span><span class="va">model4</span>, rule <span class="op">=</span> <span class="st">"cet"</span><span class="op">)</span></span>
 <span><span class="va">result</span></span>
@@ -607,7 +607,7 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; education [high] | [10.14, 18.57] | &lt; .001 |    Rejected | &gt; .999</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-32-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-32-1.png" class="r-plt" alt="Plot of the same coefficients colored by the equivalence decision under the conditional equivalence test rule, with the ROPE as a shaded band around zero." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="for-random-effects">For random effects<a class="anchor" aria-label="anchor" href="#for-random-effects"></a>
@@ -652,7 +652,7 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; 372       |    18.21 | Subject | [  2.57,  33.84] | 0.056  |    Rejected</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-33-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-33-1.png" class="r-plt" alt="Two panels of random-effect estimates for grp and Subject levels with confidence intervals, colored by equivalence decision, with a shaded ROPE band around zero." width="672"></p>
 </div>
 </div>
 <div class="section level2">
@@ -666,12 +666,12 @@ function documentation</a>)</em></p>
 <span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/p_function.html" class="external-link">p_function</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-34-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-34-1.png" class="r-plt" alt="P-value function plot showing, for two species coefficients, a curve of p-value against the range of estimates with labeled compatibility intervals." width="672"></p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/p_function.html" class="external-link">p_function</a></span><span class="op">(</span><span class="va">model</span>, ci_levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.7</span>, emph <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, size_line <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">1.2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-34-2.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-34-2.png" class="r-plt" alt="P-value function plot for the two species coefficients with the compatibility interval levels 50%, 70% and 90% and a thicker line for the emphasized 90% level." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="probability-of-direction">Probability of Direction<a class="anchor" aria-label="anchor" href="#probability-of-direction"></a>
@@ -684,7 +684,7 @@ function documentation</a>)</em></p>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/bayestestR/reference/p_direction.html" class="external-link">p_direction</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="Ridgeline plot of the posterior distributions of time, age and two education coefficients, with a dotted line at zero and areas colored by effect direction." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="practical-significance">Practical Significance<a class="anchor" aria-label="anchor" href="#practical-significance"></a>
@@ -697,7 +697,7 @@ function documentation</a>)</em></p>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/bayestestR/reference/p_significance.html" class="external-link">p_significance</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="Ridgeline plot of the posterior distributions of the four coefficients with a dotted line at zero and areas colored by whether they lie within the practical significance region." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="principal-component-analysis">Principal Component Analysis<a class="anchor" aria-label="anchor" href="#principal-component-analysis"></a>
@@ -724,12 +724,12 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; The 6 principal components accounted for 99.30% of the total variance of the original data (PC1 = 72.66%, PC2 = 16.52%, PC3 = 4.93%, PC4 = 2.26%, PC5 = 1.85%, PC6 = 1.08%).</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="Bar plot of the loadings of seven mtcars variables on six principal components, one panel per component, with bars colored by the sign of the loading and values printed on each bar." width="672"></p>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Graph</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/principal_components.html" class="external-link">principal_components</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">7</span><span class="op">]</span>, n <span class="op">=</span> <span class="fl">3</span>, rotation <span class="op">=</span> <span class="st">"varimax"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, type <span class="op">=</span> <span class="st">"graph"</span>, arrow_end_gap <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="Network graph linking seven mtcars variables to three varimax-rotated principal components, with arrows whose colors show the loadings." width="672"></p>
 <div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># lines</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/principal_components.html" class="external-link">principal_components</a></span><span class="op">(</span></span>
@@ -757,7 +757,7 @@ function documentation</a>)</em></p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, type <span class="op">=</span> <span class="st">"line"</span>, color_text <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_abyss.html">theme_abyss</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-39-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-39-1.png" class="r-plt" alt="Plot on a dark background with line segments for the loading of each variable on three rotated components, one panel per component, with the loading values printed in white." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="cluster-analysis">Cluster Analysis<a class="anchor" aria-label="anchor" href="#cluster-analysis"></a>
@@ -789,12 +789,12 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; # You can access the predicted clusters via `predict()`.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-40-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-40-1.png" class="r-plt" alt="Scatter plot of the 150 iris observations on the first two principal axes, labeled by row number and colored by three clusters." width="672"></p>
 <div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/parameters/reference/cluster_analysis.html" class="external-link">cluster_analysis</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-40-2.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-40-2.png" class="r-plt" alt="Scatter plot of the 150 iris observations on the first two principal axes, labeled by row number and colored by four clusters." width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="cluster-centers">Cluster centers<a class="anchor" aria-label="anchor" href="#cluster-centers"></a>
@@ -809,7 +809,7 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; 4       4    0.3558492  -0.3930869   0.58460377  0.54663615</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-41-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-41-1.png" class="r-plt" alt="Bar plot of the standardized centers of the four iris measurements for each of four clusters, with one bar per variable and cluster." width="672"></p>
 </div>
 </div>
 <div class="section level2">
@@ -826,10 +826,10 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; The choice of 3 dimensions is supported by 5 (29.41%) methods out of 17 (Bartlett, CNG, Scree (SE), Scree (R2), Velicer's MAP).</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-42-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-42-1.png" class="r-plt" alt="Bar plot of the percentage of methods that recommend each number of factors to retain, with three factors highlighted and a dashed line for the cumulative variance explained." width="672"></p>
 <div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, type <span class="op">=</span> <span class="st">"line"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-42-2.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-42-2.png" class="r-plt" alt="Horizontal lollipop-style version of the same plot, with the number of factors on the vertical axis and the percentage of methods on the horizontal axis." width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="number-of-clusters-to-retain">Number of Clusters to Retain<a class="anchor" aria-label="anchor" href="#number-of-clusters-to-retain"></a>
@@ -845,10 +845,10 @@ function documentation</a>)</em></p>
 <span><span class="co">#&gt; The choice of 2 clusters is supported by 13 (44.83%) methods out of 29 (Elbow, Gap_Maechler2012, Ch, DB, Duda, Pseudot2, Beale, Ratkowsky, PtBiserial, Mcclain, Dunn, SDindex, Mixture (VVV)).</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-43-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-43-1.png" class="r-plt" alt="Bar plot of the percentage of methods that recommend each number of clusters, with the best-supported number highlighted." width="672"></p>
 <div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span>, type <span class="op">=</span> <span class="st">"line"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="parameters_files/figure-html/unnamed-chunk-43-2.png" class="r-plt" alt="" width="672"></p>
+<p><img src="parameters_files/figure-html/unnamed-chunk-43-2.png" class="r-plt" alt="Line version of the same plot, with the number of clusters on the vertical axis and the percentage of methods on the horizontal axis." width="672"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

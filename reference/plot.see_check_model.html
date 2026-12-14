@@ -9,7 +9,7 @@ Diagnostic plots for regression models."><meta property="og:image" content="http
 
     <a class="navbar-brand me-2" href="../index.html">see</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@ Diagnostic plots for regression models."><meta property="og:image" content="http
     </div>
 
     <div class="ref-description section level2">
-    <p>The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for the <code><a href="https://easystats.github.io/performance/reference/check_model.html" class="external-link">performance::check_model()</a></code> function.
+    <p>The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for the <code><a href="https://rdrr.io/pkg/performance/man/check_model.html" class="external-link">performance::check_model()</a></code> function.
 Diagnostic plots for regression models.</p>
     </div>
 
@@ -109,7 +109,7 @@ or ordinal etc. - outcomes).</p></dd>
 Linearity, Homogeneity of Variance and Influential Observations panels.
 This turns off the LOESS smoother and, for models whose fitted values take
 only a few distinct values, the cell means with their line and error bars.
-If <code>NULL</code> (default), the value stored in the <code><a href="https://easystats.github.io/performance/reference/check_model.html" class="external-link">check_model()</a></code> object is
+If <code>NULL</code> (default), the value stored in the <code><a href="https://rdrr.io/pkg/performance/man/check_model.html" class="external-link">check_model()</a></code> object is
 used, and <code>TRUE</code> if there is none. The binned residuals panel is not
 affected.</p></dd>
 
@@ -146,7 +146,7 @@ panels fit. Use a larger plot window or figure, or
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/" class="external-link">performance</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">qsec</span> <span class="op">~</span> <span class="va">drat</span> <span class="op">+</span> <span class="va">wt</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/performance/reference/check_model.html" class="external-link">check_model</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/check_model.html" class="external-link">check_model</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>

@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_distribution()`](https://easystats.github.io/performance/reference/check_distribution.html)
+[`performance::check_distribution()`](https://rdrr.io/pkg/performance/man/check_distribution.html)
 function.
 
 ## Usage

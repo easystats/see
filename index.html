@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="index.html">see</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -153,7 +153,7 @@
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">wt</span> <span class="op">~</span> <span class="va">am</span> <span class="op">*</span> <span class="va">cyl</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/parameters1-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/parameters1-1.png" alt="Dot-and-whisker plot of the coefficients for am, cyl and their interaction from a linear model of wt, with confidence intervals and a dotted vertical line at zero." width="100%"></p>
 <p>As <em>see</em> outputs objects of class <code>ggplot</code>, <em>ggplot2</em> functions can be added as layers to the plot the same as with all other <em>ggplot2</em> visualizations. For example, we might add a title using <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs()</a></code> from <em>ggplot2</em>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/parameters/" class="external-link">parameters</a></span><span class="op">)</span></span>
@@ -163,7 +163,7 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"A Dot-and-Whisker Plot"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/parameters2-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/parameters2-1.png" alt="The same dot-and-whisker plot of the coefficients for am, cyl and their interaction, with the added title A Dot-and-Whisker Plot." width="100%"></p>
 <p>Plotting functions for the <strong>parameters</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/parameters.html">in this vignette</a>.</p>
 </div>
 <div class="section level2">
@@ -181,23 +181,23 @@
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/bayestestR/reference/hdi.html" class="external-link">hdi</a></span><span class="op">(</span><span class="va">model</span>, ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.89</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/bayestestR-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/bayestestR-1.png" alt="Plot of the posterior distribution of the mpg coefficient from a Bayesian regression of wt on mpg, with shaded bands for the 50%, 75%, 89% and 95% highest density intervals." width="100%"></p>
 <p>Plotting functions for the <strong>bayestestR</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/bayestestR.html">in this vignette</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="performance">
 <a href="https://github.com/easystats/performance" class="external-link">performance</a><a class="anchor" aria-label="anchor" href="#performance"></a>
 </h2>
-<p>The <em>performance</em> package is primarily concerned with checking regression model assumptions (Lüdecke et al., 2021). The <em>see</em> package offers tools to visualize these assumption checks, such as the normality of residuals. Users simply pass the fit model object to the relevant <em>performance</em> function (<code><a href="https://easystats.github.io/performance/reference/check_normality.html" class="external-link">check_normality()</a></code> in the example below). Then, this result can be passed to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> to produce a <em>ggplot2</em> visualization of the check on normality of the residuals.</p>
+<p>The <em>performance</em> package is primarily concerned with checking regression model assumptions (Lüdecke et al., 2021). The <em>see</em> package offers tools to visualize these assumption checks, such as the normality of residuals. Users simply pass the fit model object to the relevant <em>performance</em> function (<code><a href="https://rdrr.io/pkg/performance/man/check_normality.html" class="external-link">check_normality()</a></code> in the example below). Then, this result can be passed to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> to produce a <em>ggplot2</em> visualization of the check on normality of the residuals.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/performance/" class="external-link">performance</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/see/">see</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">wt</span> <span class="op">~</span> <span class="va">mpg</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
-<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/performance/reference/check_normality.html" class="external-link">check_normality</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="va">check</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/performance/man/check_normality.html" class="external-link">check_normality</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">check</span>, type <span class="op">=</span> <span class="st">"qq"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/performance-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/performance-1.png" alt="Q-Q plot of the residuals of a linear model of wt on mpg against standard normal quantiles, with a reference line and a gray confidence band." width="100%"></p>
 <p>Plotting functions for the <strong>performance</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/performance.html">in this vignette</a>.</p>
 </div>
 <div class="section level2">
@@ -212,7 +212,7 @@
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aov.html" class="external-link">aov</a></span><span class="op">(</span><span class="va">wt</span> <span class="op">~</span> <span class="va">am</span> <span class="op">*</span> <span class="va">cyl</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/effectsize/reference/eta_squared.html" class="external-link">omega_squared</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/effectsize-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/effectsize-1.png" alt="Dot plot of omega squared with confidence intervals for the terms am, cyl and am by cyl of an ANOVA of wt, with a vertical reference line at zero." width="100%"></p>
 <p>Plotting functions for the <strong>effectsize</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/effectsize.html">in this vignette</a>.</p>
 </div>
 <div class="section level2">
@@ -230,13 +230,13 @@
 <span></span>
 <span><span class="va">predicted</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/modelbased/reference/estimate_expectation.html" class="external-link">estimate_expectation</a></span><span class="op">(</span><span class="va">model</span>, data <span class="op">=</span> <span class="st">"grid"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">predicted</span>, show_data <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/modelbased1-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/modelbased1-1.png" alt="Line plot of predicted mpg against weight with a confidence ribbon for each gear level (3, 4, 5) and the observed data points in the background." width="100%"></p>
 <p>One can also visualize <em>marginal means</em> (i.e., the mean at each factor level averaged over other predictors) using <code><a href="https://easystats.github.io/modelbased/reference/estimate_means.html" class="external-link">estimate_means()</a></code>, that is then passed to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">means</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://easystats.github.io/modelbased/reference/estimate_means.html" class="external-link">estimate_means</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">means</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/modelbased2-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/modelbased2-1.png" alt="Plot of the estimated mean mpg with confidence intervals for gear 3, 4 and 5, with the means connected by a line." width="100%"></p>
 <p>Plotting functions for the <strong>modelbased</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/modelbased.html">in this vignette</a>.</p>
 </div>
 <div class="section level2">
@@ -251,7 +251,7 @@
 <span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://easystats.github.io/correlation/reference/correlation.html" class="external-link">correlation</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">results</span>, show_data <span class="op">=</span> <span class="st">"points"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/correlation-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/correlation-1.png" alt="Correlation matrix of the iris variables as circles in the lower triangle, with circle size and color showing strength and sign, and the coefficients printed in the circles." width="100%"></p>
 <p>Plotting functions for the <strong>correlation</strong> package are demonstrated <a href="https://easystats.github.io/see/articles/correlation.html">in this vignette</a>.</p>
 </div>
 </div>
@@ -267,7 +267,7 @@
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Sepal.Width</span>, y <span class="op">=</span> <span class="va">Sepal.Length</span>, color <span class="op">=</span> <span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/geom_point2.html">geom_point2</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/theme_modern.html">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-3-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-3-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the modern theme." width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="lucid">Lucid<a class="anchor" aria-label="anchor" href="#lucid"></a>
@@ -279,21 +279,21 @@
 <span>  <span class="fu"><a href="reference/geom_point2.html">geom_point2</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="reference/theme_lucid.html">theme_lucid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-4-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-4-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the lucid theme." width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="blackboard">Blackboard<a class="anchor" aria-label="anchor" href="#blackboard"></a>
 </h3>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="reference/theme_blackboard.html">theme_blackboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-5-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-5-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the blackboard theme with a dark background." width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="abyss">Abyss<a class="anchor" aria-label="anchor" href="#abyss"></a>
 </h3>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="reference/theme_abyss.html">theme_abyss</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-6-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-6-1.png" alt="Scatter plot of Sepal.Length against Sepal.Width for the iris data, colored by species, in the abyss theme with a dark blue background." width="100%"></p>
 </div>
 </div>
 <div class="section level1">
@@ -325,14 +325,14 @@
 <p>The <code><a href="reference/plots.html">plots()</a></code> function allows us to plot the figures side by side.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plots.html">plots</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span>, <span class="va">p3</span>, n_columns <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-8-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-8-1.png" alt="Three plots in a two-column layout. A boxplot and a violin plot of Sepal.Length by species, and a scatter plot of Petal.Width against Petal.Length colored by Sepal.Length." width="100%"></p>
 <p>The <code><a href="reference/plots.html">plots()</a></code> function can also be used to add <strong>tags</strong> (<em>i.e.</em>, labels for subfigures).</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plots.html">plots</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span>, <span class="va">p3</span>,</span>
 <span>  n_columns <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  tags <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Fig. "</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-9-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-9-1.png" alt="The same three plots in a two-column layout, labeled Fig. 1 to Fig. 3: boxplot and violin plot of Sepal.Length by species, and a scatter plot of Petal.Width against Petal.Length." width="100%"></p>
 </div>
 </div>
 <div class="section level1">
@@ -352,7 +352,7 @@
 <span>  <span class="fu"><a href="reference/theme_modern.html">theme_modern</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/plots.html">plots</a></span><span class="op">(</span><span class="va">normal</span>, <span class="va">new</span>, n_columns <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-10-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-10-1.png" alt="Two scatter plots of Sepal.Length against Petal.Width with large semi-transparent points. The left uses points with borders and the right uses points without borders from geom_point2()." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="half-violin-half-dot-plot">Half-violin Half-dot plot<a class="anchor" aria-label="anchor" href="#half-violin-half-dot-plot"></a>
@@ -363,7 +363,7 @@
 <span>  <span class="fu"><a href="reference/geom_violindot.html">geom_violindot</a></span><span class="op">(</span>fill_dots <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/theme_modern.html">theme_modern</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/scale_color_material.html">scale_fill_material_d</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-11-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-11-1.png" alt="Half-violin and half-dot plot of Sepal.Length for each iris species, with the violin showing the distribution and black dots showing the observations." width="100%"></p>
 </div>
 <div class="section level2">
 <h2 id="radar-chart-spider-plot">Radar chart (Spider plot)<a class="anchor" aria-label="anchor" href="#radar-chart-spider-plot"></a>
@@ -398,7 +398,7 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">geom_polygon</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, alpha <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/coord_radar.html">coord_radar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/theme_radar.html">theme_radar</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/unnamed-chunk-12-1.png" alt="" width="100%"></p>
+<p><img src="reference/figures/unnamed-chunk-12-1.png" alt="Radar chart of the mean Sepal.Length, Sepal.Width, Petal.Length and Petal.Width of each iris species, drawn as one colored polygon per species." width="100%"></p>
 </div>
 </div>
 <div class="section level1">

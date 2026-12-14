@@ -9,7 +9,7 @@ performance::simulate_residuals() function."><meta property="og:image" content="
 
     <a class="navbar-brand me-2" href="../index.html">see</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,8 +57,8 @@ performance::simulate_residuals() function."><meta property="og:image" content="
     </div>
 
     <div class="ref-description section level2">
-    <p>The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for the <code><a href="https://easystats.github.io/performance/reference/check_residuals.html" class="external-link">performance::check_residuals()</a></code> resp.
-<code><a href="https://easystats.github.io/performance/reference/simulate_residuals.html" class="external-link">performance::simulate_residuals()</a></code> function.</p>
+    <p>The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for the <code><a href="https://rdrr.io/pkg/performance/man/check_residuals.html" class="external-link">performance::check_residuals()</a></code> resp.
+<code><a href="https://rdrr.io/pkg/performance/man/simulate_residuals.html" class="external-link">performance::simulate_residuals()</a></code> function.</p>
     </div>
 
     <div class="section level2">
@@ -153,13 +153,13 @@ See argument <code>quantileFuntion</code> in <code>?DHARMa:::residuals.DHARMa</c
 <span class="r-in"><span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  data <span class="op">=</span> <span class="va">Salamanders</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">simulated_residuals</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/simulate_residuals.html" class="external-link">simulate_residuals</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">simulated_residuals</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/simulate_residuals.html" class="external-link">simulate_residuals</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">simulated_residuals</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot.see_performance_simres-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># or</span></span></span>
-<span class="r-in"><span><span class="va">simulated_residuals</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/simulate_residuals.html" class="external-link">simulate_residuals</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/check_residuals.html" class="external-link">check_residuals</a></span><span class="op">(</span><span class="va">simulated_residuals</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">simulated_residuals</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/simulate_residuals.html" class="external-link">simulate_residuals</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/performance/man/check_residuals.html" class="external-link">check_residuals</a></span><span class="op">(</span><span class="va">simulated_residuals</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot.see_performance_simres-2.png" alt="" width="700" height="433"></span>
 </code></pre></div>

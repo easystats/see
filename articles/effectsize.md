@@ -49,7 +49,10 @@ documentation](https://easystats.github.io/effectsize/reference/eta_squared.html
 `  `[`eta_squared`](https://easystats.github.io/effectsize/reference/eta_squared.html)`(``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](effectsize_files/figure-html/unnamed-chunk-3-1.png)
+![Dot plot of partial eta squared with confidence intervals for the
+three terms of an ANOVA of mpg on am, cyl and their interaction, with a
+vertical reference line at
+zero.](effectsize_files/figure-html/unnamed-chunk-3-1.png)
 
 \
 \
@@ -57,7 +60,9 @@ documentation](https://easystats.github.io/effectsize/reference/eta_squared.html
 [`t_to_d`](https://easystats.github.io/effectsize/reference/t_to_r.html)`(``t ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1.3``, ``-``3``, ``2.3``)``, df_error ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``40``, ``35``, ``40``, ``85``)``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](effectsize_files/figure-html/unnamed-chunk-3-2.png)
+![Dot plot of Cohen's d with confidence intervals for four effect sizes
+converted from t values, labeled 1 to 4, with a vertical reference line
+at zero.](effectsize_files/figure-html/unnamed-chunk-3-2.png)
 
 ## Equivalence tests
 
@@ -70,7 +75,10 @@ documentation](https://easystats.github.io/effectsize/reference/equivalence_test
 `  `[`equivalence_test`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)`(``range ``=`` ``0.3``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](effectsize_files/figure-html/unnamed-chunk-4-1.png)
+![Dot plot of partial eta squared with confidence intervals for the
+three ANOVA terms, colored by equivalence test result, with dashed lines
+marking the ROPE limits and a solid line at
+zero.](effectsize_files/figure-html/unnamed-chunk-4-1.png)
 
 \
 \
@@ -79,4 +87,6 @@ documentation](https://easystats.github.io/effectsize/reference/equivalence_test
 `  `[`equivalence_test`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)`(``range ``=`` ``1``)`` ``|>`\
 `  `[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``)`
 
-![](effectsize_files/figure-html/unnamed-chunk-4-2.png)
+![Dot plot of Cohen's d with confidence intervals for four effect sizes,
+colored by equivalence test result, with dashed lines at the ROPE limits
+of -1 and 1.](effectsize_files/figure-html/unnamed-chunk-4-2.png)

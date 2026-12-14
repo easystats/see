@@ -133,7 +133,10 @@ components, parameters are separated into facets by model component.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-4-1.png)
+![Forest plot of fixed-effect coefficients of a zero-inflated Poisson
+model, with points and confidence intervals in a conditional panel and a
+zero-inflated panel, with a dotted line at
+zero.](parameters_files/figure-html/unnamed-chunk-4-1.png)
 
 When `show_labels` is `TRUE`, coefficients and confidence intervals are
 added to the plot. Adjust the text size with `size_text`.
@@ -141,7 +144,9 @@ added to the plot. Adjust the text size with `size_text`.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, show_labels ``=`` ``TRUE``, size_text ``=`` ``4``)`
 
-![](parameters_files/figure-html/unnamed-chunk-5-1.png)
+![Forest plot of the model coefficients in conditional and zero-inflated
+panels, with the estimate and confidence interval printed as text beside
+each row.](parameters_files/figure-html/unnamed-chunk-5-1.png)
 
 This also works for exponentiated coefficients.
 
@@ -149,7 +154,10 @@ This also works for exponentiated coefficients.
 `result`` ``<-`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model1``, exponentiate ``=`` ``TRUE``, effects ``=`` ``"fixed"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, show_labels ``=`` ``TRUE``, size_text ``=`` ``4``)`
 
-![](parameters_files/figure-html/unnamed-chunk-6-1.png)
+![Forest plot of exponentiated coefficients, incidence rate ratios in
+the conditional panel and odds ratios in the zero-inflated panel, with a
+dotted line at 1 and labels at the
+right.](parameters_files/figure-html/unnamed-chunk-6-1.png)
 
 It is also possible to plot only the count-model component. This is done
 in
@@ -161,7 +169,9 @@ count-component has the more generic name `"conditional"`.
 `result`` ``<-`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model1``, exponentiate ``=`` ``TRUE``, component ``=`` ``"conditional"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-7-1.png)
+![Forest plot of the exponentiated conditional-component coefficients as
+incidence rate ratios with confidence intervals and a dotted reference
+line at 1.](parameters_files/figure-html/unnamed-chunk-7-1.png)
 
 As compared to the classical
 [`summary()`](https://rdrr.io/r/base/summary.html)-output,
@@ -175,7 +185,10 @@ to create human readable, prettier parameters names.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-8-1.png)
+![Forest plot of the coefficients of a linear model with species and
+spline terms, listed with readable labels such as Petal Width 1st
+degree, with confidence intervals and a line at
+zero.](parameters_files/figure-html/unnamed-chunk-8-1.png)
 
 ### Including group levels of random effects
 
@@ -183,7 +196,10 @@ to create human readable, prettier parameters names.
 `result`` ``<-`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model3``, group_level ``=`` ``TRUE``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-9-1.png)
+![Two forest panels showing random-effect estimates with confidence
+intervals for the five levels of grp and the Subject levels, with a
+dotted line at
+zero.](parameters_files/figure-html/unnamed-chunk-9-1.png)
 
 ### Changing parameter names in the plot
 
@@ -195,7 +211,10 @@ returns a data frame, where the parameter names are found in the column
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model4``)``)`
 
-![](parameters_files/figure-html/unnamed-chunk-10-1.png)
+![Forest plot of the coefficients for time, age and the two education
+levels of a linear model for quality of life, with confidence intervals
+and a dotted line at
+zero.](parameters_files/figure-html/unnamed-chunk-10-1.png)
 
 However, there are several ways to change the the names of the
 parameters. Since
@@ -211,7 +230,10 @@ layer. *Note the correct order of the labels!*
 `    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Eucation (high-level)"``, ``"Education (mid-level)"``, ``"Age"``, ``"Time"``)`\
 `  ``)`
 
-![](parameters_files/figure-html/unnamed-chunk-11-1.png)
+![The same forest plot with custom y-axis labels from
+scale_y_discrete(). The labels run from Time at the top to the high
+education level at the
+bottom.](parameters_files/figure-html/unnamed-chunk-11-1.png)
 
 Another way would be changing the values of the `Parameter` column
 before calling [`plot()`](https://rdrr.io/r/graphics/plot.default.html):
@@ -224,7 +246,10 @@ before calling [`plot()`](https://rdrr.io/r/graphics/plot.default.html):
 `)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``mp``)`
 
-![](parameters_files/figure-html/unnamed-chunk-12-1.png)
+![Forest plot of the same coefficients after renaming the Parameter
+column, so the axis shows Time, Age and the two education levels with
+confidence intervals and a zero
+line.](parameters_files/figure-html/unnamed-chunk-12-1.png)
 
 ## Simulated Model Parameters
 
@@ -247,29 +272,39 @@ models](https://easystats.github.io/see/articles/bayestestR.html).
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-13-1.png)
+![Overlaid density curves of simulated coefficient draws for each
+parameter of the count model, colored by parameter, on a shared
+horizontal axis.](parameters_files/figure-html/unnamed-chunk-13-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, stack ``=`` ``FALSE``)`
 
-![](parameters_files/figure-html/unnamed-chunk-14-1.png)
+![Ridgeline plot with one density of simulated coefficient draws per
+parameter, stacked vertically, including the zero-inflation
+parameter.](parameters_files/figure-html/unnamed-chunk-14-1.png)
 
 To avoid vertical overlapping, use `normalize_height`.
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, stack ``=`` ``FALSE``, normalize_height ``=`` ``TRUE``)`
 
-![](parameters_files/figure-html/unnamed-chunk-15-1.png)
+![Ridgeline plot of simulated parameter draws in which each density is
+scaled to the same height so the ridges overlap
+less.](parameters_files/figure-html/unnamed-chunk-15-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``2``)`
 
-![](parameters_files/figure-html/unnamed-chunk-16-1.png)
+![Two panels, conditional and zero-inflated, with overlaid density
+curves of the simulated parameter draws, colored by
+parameter.](parameters_files/figure-html/unnamed-chunk-16-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``2``, stack ``=`` ``FALSE``)`
 
-![](parameters_files/figure-html/unnamed-chunk-17-1.png)
+![Two ridgeline panels, conditional and zero-inflated, with one density
+of simulated draws per
+parameter.](parameters_files/figure-html/unnamed-chunk-17-1.png)
 
 ## Model Parameters of SEM models
 
@@ -282,7 +317,10 @@ To avoid vertical overlapping, use `normalize_height`.
 `result`` ``<-`` `[`model_parameters`](https://easystats.github.io/parameters/reference/model_parameters.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-18-1.png)
+![Path diagram of a confirmatory factor analysis with three latent
+factors, visual, textual and speed, each linked by arrows to three
+indicators, x1 to x9, with edges showing the
+loadings.](parameters_files/figure-html/unnamed-chunk-18-1.png)
 
 ## Model Parameters of Bayesian models
 
@@ -313,7 +351,10 @@ estimations](https://easystats.github.io/see/articles/bayestestR.html)).
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-19-1.png)
+![Forest plot of fixed-effect estimates from a Bayesian zero-inflated
+Poisson model, in a conditional panel for persons, child and camper and
+a zero-inflation panel for child and
+camper.](parameters_files/figure-html/unnamed-chunk-19-1.png)
 
 ### Including group levels of random effects
 
@@ -326,21 +367,28 @@ estimations](https://easystats.github.io/see/articles/bayestestR.html)).
 `)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-20-1.png)
+![Forest plot of the Bayesian model's fixed effects with credible
+intervals, in separate conditional and zero-inflation panels, arranged
+in one row.](parameters_files/figure-html/unnamed-chunk-20-1.png)
 
 ### One-column Layout
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_column ``=`` ``1``)`
 
-![](parameters_files/figure-html/unnamed-chunk-21-1.png)
+![The same forest plots arranged in a single column, with the
+conditional panel above the zero-inflation
+panel.](parameters_files/figure-html/unnamed-chunk-21-1.png)
 
 ### Including Intercepts and Variance Estimates for Random Intercepts
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, show_intercept ``=`` ``TRUE``)`
 
-![](parameters_files/figure-html/unnamed-chunk-22-1.png)
+![Forest plots of the Bayesian model that include the intercepts and, in
+two further panels, the random-effect variance estimates for the
+conditional and zero-inflation
+components.](parameters_files/figure-html/unnamed-chunk-22-1.png)
 
 ## Model Parameters of Meta-Analysis models
 
@@ -365,7 +413,10 @@ estimations](https://easystats.github.io/see/articles/bayestestR.html)).
 `#> Overall   |       -0.18 | 0.44 | [-1.05,  0.68] | -0.42 | 0.676  |`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-23-1.png)
+![Forest plot of a random-effects meta-analysis, with the effect and
+confidence interval of four studies and the pooled overall estimate,
+with a dotted line at
+zero.](parameters_files/figure-html/unnamed-chunk-23-1.png)
 
 If `show_labels` is `TRUE`, estimates and confidence intervals are
 included in the plot. Adjust the text size with `size_text`.
@@ -373,7 +424,9 @@ included in the plot. Adjust the text size with `size_text`.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, show_labels ``=`` ``TRUE``, size_text ``=`` ``4``)`
 
-![](parameters_files/figure-html/unnamed-chunk-24-1.png)
+![Forest plot of the four studies and the overall estimate, with the
+estimates and confidence intervals printed as text at the
+right.](parameters_files/figure-html/unnamed-chunk-24-1.png)
 
 ### Funnel plots
 
@@ -382,7 +435,10 @@ If `type = "funnel"`, a funnel plot is created.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, type ``=`` ``"funnel"``)`
 
-![](parameters_files/figure-html/unnamed-chunk-25-1.png)
+![Funnel plot of the four studies with the standard error on the
+inverted vertical axis, the effect on the horizontal axis, a shaded
+pseudo confidence region and a line at the pooled
+estimate.](parameters_files/figure-html/unnamed-chunk-25-1.png)
 
 ### Model Parameters of Meta-Analysis Models with Subgroups
 
@@ -436,7 +492,10 @@ If `type = "funnel"`, a funnel plot is created.
 `#> Overall           |       -0.69 | 0.49 | [-1.65,  0.26] | -1.42 | 0.155  |`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-26-1.png)
+![Forest plot of a subgroup meta-analysis of trial log risk ratios in
+three panels, Depression, CVD and Cancer, with each study's estimate and
+an overall estimate per
+subgroup.](parameters_files/figure-html/unnamed-chunk-26-1.png)
 
 ## Bayesian Meta-Analysis using brms
 
@@ -496,7 +555,10 @@ refit the exact model used below:
 `#> tau       |   0.29 | [0.12, 0.51] | 100%`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-28-1.png)
+![Forest plot of a Bayesian meta-analysis with the posterior density of
+the effect for each study and the pooled estimate, with estimates and
+intervals printed at the
+right.](parameters_files/figure-html/unnamed-chunk-28-1.png)
 
 ## Comparison of Models
 
@@ -514,14 +576,19 @@ documentation](https://easystats.github.io/parameters/reference/compare_paramete
 `result`` ``<-`` `[`compare_parameters`](https://easystats.github.io/parameters/reference/compare_parameters.html)`(``lm1``, ``lm2``, ``lm3``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-29-1.png)
+![Forest plot comparing the coefficients of three linear models, with
+points and confidence intervals colored by model for each parameter and
+a dotted line at
+zero.](parameters_files/figure-html/unnamed-chunk-29-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, size_text ``=`` ``3.8``)`` ``+`\
 `  `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``y ``=`` ``NULL``)`` ``+`\
 `  `[`theme`](https://ggplot2.tidyverse.org/reference/theme.html)`(``legend.position ``=`` ``"bottom"``)`
 
-![](parameters_files/figure-html/unnamed-chunk-30-1.png)
+![Forest plot comparing the coefficients of the three models with larger
+text labels and the legend at the bottom, with the y-axis title
+removed.](parameters_files/figure-html/unnamed-chunk-30-1.png)
 
 ## Equivalence Testing
 
@@ -548,7 +615,10 @@ documentation](https://easystats.github.io/parameters/reference/equivalence_test
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-31-1.png)
+![Plot of coefficients for time, age and education with confidence
+intervals, colored as accepted, rejected or undecided by the equivalence
+test, with the ROPE shown as a shaded band around
+zero.](parameters_files/figure-html/unnamed-chunk-31-1.png)
 
 \
 `result`` ``<-`` `[`equivalence_test`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)`(``model4``, rule ``=`` ``"cet"``)`\
@@ -567,7 +637,9 @@ documentation](https://easystats.github.io/parameters/reference/equivalence_test
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-32-1.png)
+![Plot of the same coefficients colored by the equivalence decision
+under the conditional equivalence test rule, with the ROPE as a shaded
+band around zero.](parameters_files/figure-html/unnamed-chunk-32-1.png)
 
 ### For random effects
 
@@ -612,7 +684,10 @@ documentation](https://easystats.github.io/parameters/reference/equivalence_test
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-33-1.png)
+![Two panels of random-effect estimates for grp and Subject levels with
+confidence intervals, colored by equivalence decision, with a shaded
+ROPE band around
+zero.](parameters_files/figure-html/unnamed-chunk-33-1.png)
 
 ## p-value function and consonance/compatibility plot
 
@@ -626,14 +701,19 @@ documentation](https://easystats.github.io/parameters/reference/p_function.html)
 `result`` ``<-`` `[`p_function`](https://easystats.github.io/parameters/reference/p_function.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-34-1.png)
+![P-value function plot showing, for two species coefficients, a curve
+of p-value against the range of estimates with labeled compatibility
+intervals.](parameters_files/figure-html/unnamed-chunk-34-1.png)
 
 \
 \
 `result`` ``<-`` `[`p_function`](https://easystats.github.io/parameters/reference/p_function.html)`(``model``, ci_levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.5``, ``0.7``, emph ``=`` ``0.9``)``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, size_line ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.6``, ``1.2``)``)`
 
-![](parameters_files/figure-html/unnamed-chunk-34-2.png)
+![P-value function plot for the two species coefficients with the
+compatibility interval levels 50%, 70% and 90% and a thicker line for
+the emphasized 90%
+level.](parameters_files/figure-html/unnamed-chunk-34-2.png)
 
 ## Probability of Direction
 
@@ -647,7 +727,9 @@ documentation](https://easystats.github.io/parameters/reference/p_direction.lm.h
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-35-1.png)
+![Ridgeline plot of the posterior distributions of time, age and two
+education coefficients, with a dotted line at zero and areas colored by
+effect direction.](parameters_files/figure-html/unnamed-chunk-35-1.png)
 
 ## Practical Significance
 
@@ -661,7 +743,10 @@ documentation](https://easystats.github.io/parameters/reference/p_significance.l
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-36-1.png)
+![Ridgeline plot of the posterior distributions of the four coefficients
+with a dotted line at zero and areas colored by whether they lie within
+the practical significance
+region.](parameters_files/figure-html/unnamed-chunk-36-1.png)
 
 ## Principal Component Analysis
 
@@ -689,14 +774,19 @@ documentation](https://easystats.github.io/parameters/reference/principal_compon
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-37-1.png)
+![Bar plot of the loadings of seven mtcars variables on six principal
+components, one panel per component, with bars colored by the sign of
+the loading and values printed on each
+bar.](parameters_files/figure-html/unnamed-chunk-37-1.png)
 
 \
 `# Graph`\
 `result`` ``<-`` `[`principal_components`](https://easystats.github.io/parameters/reference/principal_components.html)`(``mtcars``[``, ``1``:``7``]``, n ``=`` ``3``, rotation ``=`` ``"varimax"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, type ``=`` ``"graph"``, arrow_end_gap ``=`` ``0.15``)`
 
-![](parameters_files/figure-html/unnamed-chunk-38-1.png)
+![Network graph linking seven mtcars variables to three varimax-rotated
+principal components, with arrows whose colors show the
+loadings.](parameters_files/figure-html/unnamed-chunk-38-1.png)
 
 \
 `# lines`\
@@ -726,7 +816,10 @@ documentation](https://easystats.github.io/parameters/reference/principal_compon
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, type ``=`` ``"line"``, color_text ``=`` ``"white"``)`` ``+`\
 `  `[`theme_abyss`](https://easystats.github.io/see/reference/theme_abyss.md)`(``)`
 
-![](parameters_files/figure-html/unnamed-chunk-39-1.png)
+![Plot on a dark background with line segments for the loading of each
+variable on three rotated components, one panel per component, with the
+loading values printed in
+white.](parameters_files/figure-html/unnamed-chunk-39-1.png)
 
 ## Cluster Analysis
 
@@ -758,14 +851,18 @@ documentation](https://easystats.github.io/parameters/reference/cluster_analysis
 `` #> # You can access the predicted clusters via `predict()`. ``\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-40-1.png)
+![Scatter plot of the 150 iris observations on the first two principal
+axes, labeled by row number and colored by three
+clusters.](parameters_files/figure-html/unnamed-chunk-40-1.png)
 
 \
 \
 `result`` ``<-`` `[`cluster_analysis`](https://easystats.github.io/parameters/reference/cluster_analysis.html)`(``iris``[``, ``1``:``4``]``, n ``=`` ``4``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-40-2.png)
+![Scatter plot of the 150 iris observations on the first two principal
+axes, labeled by row number and colored by four
+clusters.](parameters_files/figure-html/unnamed-chunk-40-2.png)
 
 ### Cluster centers
 
@@ -780,7 +877,9 @@ documentation](https://easystats.github.io/parameters/reference/cluster_analysis
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``s``)`
 
-![](parameters_files/figure-html/unnamed-chunk-41-1.png)
+![Bar plot of the standardized centers of the four iris measurements for
+each of four clusters, with one bar per variable and
+cluster.](parameters_files/figure-html/unnamed-chunk-41-1.png)
 
 ## Number of Components/Factors to Retain
 
@@ -797,12 +896,17 @@ documentation](https://easystats.github.io/parameters/reference/n_factors.html))
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-42-1.png)
+![Bar plot of the percentage of methods that recommend each number of
+factors to retain, with three factors highlighted and a dashed line for
+the cumulative variance
+explained.](parameters_files/figure-html/unnamed-chunk-42-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, type ``=`` ``"line"``)`
 
-![](parameters_files/figure-html/unnamed-chunk-42-2.png)
+![Horizontal lollipop-style version of the same plot, with the number of
+factors on the vertical axis and the percentage of methods on the
+horizontal axis.](parameters_files/figure-html/unnamed-chunk-42-2.png)
 
 ## Number of Clusters to Retain
 
@@ -819,9 +923,13 @@ documentation](https://easystats.github.io/parameters/reference/n_clusters.html)
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](parameters_files/figure-html/unnamed-chunk-43-1.png)
+![Bar plot of the percentage of methods that recommend each number of
+clusters, with the best-supported number
+highlighted.](parameters_files/figure-html/unnamed-chunk-43-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, type ``=`` ``"line"``)`
 
-![](parameters_files/figure-html/unnamed-chunk-43-2.png)
+![Line version of the same plot, with the number of clusters on the
+vertical axis and the percentage of methods on the horizontal
+axis.](parameters_files/figure-html/unnamed-chunk-43-2.png)

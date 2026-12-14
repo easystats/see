@@ -74,14 +74,19 @@ By default, all distributions are “stacked”, i.e. overlaying each other.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-4-1.png)
+![Overlaid density curves of the posterior distributions of the six
+parameters of a Bayesian regression of Sepal.Length on Petal.Width and
+Species, drawn on a shared horizontal
+axis.](bayestestR_files/figure-html/unnamed-chunk-4-1.png)
 
 To get ridge lines separated by parameters, use `stack = FALSE`.
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, stack ``=`` ``FALSE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-5-1.png)
+![Ridgeline plot with one posterior density per model parameter, stacked
+vertically instead of overlaid, with the parameter values on the
+horizontal axis.](bayestestR_files/figure-html/unnamed-chunk-5-1.png)
 
 ### Adding Prior Samples
 
@@ -91,7 +96,10 @@ from the prior distribution for the parameters with `priors = TRUE`.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, stack ``=`` ``FALSE``, priors ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-6-1.png)
+![Ridgeline plot of the posterior density for each model parameter with
+the prior density added as a gray layer, showing how far the posteriors
+moved from the
+priors.](bayestestR_files/figure-html/unnamed-chunk-6-1.png)
 
 ## Density Estimation of Posterior Samples from `describe_posterior()`
 
@@ -108,7 +116,9 @@ and [`plot()`](https://rdrr.io/r/graphics/plot.default.html):
 `result`` ``<-`` `[`describe_posterior`](https://easystats.github.io/bayestestR/reference/describe_posterior.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-7-1.png)
+![Density plot of the posterior distributions of the model parameters,
+drawn from the output of describe_posterior() and overlaid on a shared
+horizontal axis.](bayestestR_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Probability of Direction (pd)
 
@@ -143,7 +153,10 @@ to the frequentist p-value
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-8-1.png)
+![Ridgeline plot of the posterior of each parameter with a dotted line
+at zero. The area on the side of the median's sign is colored to show
+the probability of
+direction.](bayestestR_files/figure-html/unnamed-chunk-8-1.png)
 
 For more complex models with different components, each component is
 displayed in a separate facet. Use `n_columns` to define the layout,
@@ -183,12 +196,17 @@ i.e. how many columns are used to display the facets.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-9-1.png)
+![Faceted ridgeline plots of posterior distributions with the
+probability of direction shaded, one panel per model effect and
+component, arranged in columns, with a dotted zero
+line.](bayestestR_files/figure-html/unnamed-chunk-9-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``NULL``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-9-2.png)
+![The same faceted ridgeline plots of the probability of direction,
+arranged in a single
+column.](bayestestR_files/figure-html/unnamed-chunk-9-2.png)
 
 ### Adding Prior Samples
 
@@ -196,7 +214,10 @@ i.e. how many columns are used to display the facets.
 `result`` ``<-`` `[`p_direction`](https://easystats.github.io/bayestestR/reference/p_direction.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, priors ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-10-1.png)
+![Ridgeline plot of the posterior of each parameter with the probability
+of direction shaded and the prior density added as a gray layer, with a
+dotted line at
+zero.](bayestestR_files/figure-html/unnamed-chunk-10-1.png)
 
 ## Practical Significance
 
@@ -228,7 +249,10 @@ distribution of the median sign above the threshold.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-11-1.png)
+![Ridgeline plot of each parameter's posterior with a dotted line at
+zero. Shading separates the area beyond the practical significance
+threshold from the area within
+it.](bayestestR_files/figure-html/unnamed-chunk-11-1.png)
 
 \
 `result`` ``<-`` `[`p_significance`](https://easystats.github.io/bayestestR/reference/p_significance.html)`(``model2``, effects ``=`` ``"all"``, component ``=`` ``"all"``, verbose ``=`` ``FALSE``)`\
@@ -264,12 +288,16 @@ distribution of the median sign above the threshold.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-12-1.png)
+![Faceted ridgeline plots of posterior distributions with the area
+beyond the significance threshold shaded, one panel per effect and
+component, arranged in
+columns.](bayestestR_files/figure-html/unnamed-chunk-12-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``NULL``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-12-2.png)
+![The same faceted plots of practical significance, arranged in a single
+column.](bayestestR_files/figure-html/unnamed-chunk-12-2.png)
 
 ### Adding Prior Samples
 
@@ -277,7 +305,9 @@ distribution of the median sign above the threshold.
 `result`` ``<-`` `[`p_significance`](https://easystats.github.io/bayestestR/reference/p_significance.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, priors ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-13-1.png)
+![Ridgeline plot of each parameter's posterior with the practical
+significance threshold shaded and the prior density added as a gray
+layer.](bayestestR_files/figure-html/unnamed-chunk-13-1.png)
 
 ## Point Estimates
 
@@ -308,7 +338,10 @@ point estimate within the plot.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-14-1.png)
+![Panels of posterior density plots, one per parameter, each with the
+point estimate marked on the density curve, such as the median, mean or
+MAP, and a dotted line at
+zero.](bayestestR_files/figure-html/unnamed-chunk-14-1.png)
 
 \
 `result`` ``<-`` `[`point_estimate`](https://easystats.github.io/bayestestR/reference/point_estimate.html)`(``model``, centrality ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"map"``, ``"mean"``)``)`\
@@ -327,7 +360,9 @@ point estimate within the plot.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, panel ``=`` ``FALSE``)``[[``2``]``]`
 
-![](bayestestR_files/figure-html/unnamed-chunk-15-1.png)
+![Posterior density of one parameter with two point estimates, the MAP
+and the mean, marked on the curve and
+labeled.](bayestestR_files/figure-html/unnamed-chunk-15-1.png)
 
 ### Adding Prior Samples
 
@@ -335,7 +370,9 @@ point estimate within the plot.
 `result`` ``<-`` `[`point_estimate`](https://easystats.github.io/bayestestR/reference/point_estimate.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, priors ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-16-1.png)
+![Panels of posterior density plots, one per parameter, with the point
+estimate marked and the prior density added in
+gray.](bayestestR_files/figure-html/unnamed-chunk-16-1.png)
 
 ## Highest Density Interval (HDI)
 
@@ -367,19 +404,26 @@ posterior distributions as Credible Interval (CI).
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`` ``+`` `[`scale_fill_flat`](https://easystats.github.io/see/reference/scale_color_flat.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-17-1.png)
+![Ridgeline plot of the posterior of each parameter with shaded bands
+for the 50%, 75%, 89% and 95% highest density intervals, colored with
+the flat palette.](bayestestR_files/figure-html/unnamed-chunk-17-1.png)
 
 \
 `result`` ``<-`` `[`hdi`](https://easystats.github.io/bayestestR/reference/hdi.html)`(``model2``, ci ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.5``, ``0.75``, ``0.89``)``, effects ``=`` ``"all"``, component ``=`` ``"all"``)`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``2``)`` ``+`` `[`scale_fill_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-18-1.png)
+![Faceted ridgeline plots of posterior distributions with shaded 50%,
+75% and 89% highest density intervals, one panel per effect and
+component, in two columns, in metro
+colors.](bayestestR_files/figure-html/unnamed-chunk-18-1.png)
 
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``NULL``)`` ``+`` `[`scale_fill_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-18-2.png)
+![The same faceted plots of highest density intervals in a single
+column, in material
+colors.](bayestestR_files/figure-html/unnamed-chunk-18-2.png)
 
 ## Support Interval
 
@@ -412,7 +456,9 @@ support interval will be denoted by a shaded border.
 `  `[`scale_color_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``palette ``=`` ``"ice"``)`` ``+`\
 `  `[`scale_fill_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``palette ``=`` ``"ice"``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-19-1.png)
+![Panels of prior and posterior density curves for each parameter, with
+the support interval shown as a shaded rectangle with dashed border, in
+ice-blue colors.](bayestestR_files/figure-html/unnamed-chunk-19-1.png)
 
 \
 \
@@ -420,7 +466,10 @@ support interval will be denoted by a shaded border.
 `  `[`scale_color_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``palette ``=`` ``"ice"``)`` ``+`\
 `  `[`scale_fill_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``palette ``=`` ``"ice"``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-19-2.png)
+![Panels showing the updating factor (posterior over prior density) for
+each parameter, with a dotted horizontal line at the BF level and the
+shaded support interval, in ice-blue
+colors.](bayestestR_files/figure-html/unnamed-chunk-19-2.png)
 
 ## Region of Practical Equivalence (ROPE)
 
@@ -470,7 +519,10 @@ distributions lies inside (and outside) the ROPE.
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, rope_color ``=`` ``"red"``)`` ``+`\
 `  `[`scale_fill_brewer`](https://ggplot2.tidyverse.org/reference/scale_brewer.html)`(``palette ``=`` ``"Greens"``, direction ``=`` ``-``1``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-20-1.png)
+![Ridgeline plot of each posterior with 90% and 95% highest density
+intervals in green shades and the ROPE drawn as a red band that marks
+the share of the posterior inside
+it.](bayestestR_files/figure-html/unnamed-chunk-20-1.png)
 
 \
 `result`` ``<-`` `[`rope`](https://easystats.github.io/bayestestR/reference/rope.html)`(``model2``, ci ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.9``, ``0.95``)``, effects ``=`` ``"all"``, component ``=`` ``"all"``, verbose ``=`` ``FALSE``)`\
@@ -542,7 +594,9 @@ distributions lies inside (and outside) the ROPE.
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, rope_color ``=`` ``"grey70"``)`` ``+`\
 `  `[`scale_fill_social`](https://easystats.github.io/see/reference/scale_color_social.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-21-1.png)
+![Faceted ridgeline plots of the posteriors with 90% and 95% HDI bands
+in social media colors and a gray ROPE region, one panel per effect and
+component.](bayestestR_files/figure-html/unnamed-chunk-21-1.png)
 
 ## Test for Practical Equivalence
 
@@ -578,7 +632,10 @@ null hypothesis is accepted.
 `  `[`theme_blackboard`](https://easystats.github.io/see/reference/theme_blackboard.md)`(``)`` ``+`\
 `  `[`scale_fill_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-22-1.png)
+![Ridgeline plot of each parameter's posterior on a dark background,
+with the HDI filled by the equivalence decision (accepted, rejected or
+undecided) and the ROPE marked by vertical
+lines.](bayestestR_files/figure-html/unnamed-chunk-22-1.png)
 
 \
 `result`` ``<-`` `[`equivalence_test`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)`(``model``, ci ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.89``, ``0.95``)``)`\
@@ -611,7 +668,10 @@ null hypothesis is accepted.
 `  `[`theme_abyss`](https://easystats.github.io/see/reference/theme_abyss.md)`(``)`` ``+`\
 `  `[`scale_fill_flat`](https://easystats.github.io/see/reference/scale_color_flat.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-23-1.png)
+![Ridgeline plots on a dark background with panels for the 89% and 95%
+HDI, each parameter's posterior filled by the equivalence test decision,
+with vertical lines at the ROPE
+limits.](bayestestR_files/figure-html/unnamed-chunk-23-1.png)
 
 \
 `result`` ``<-`` `[`equivalence_test`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)`(`\
@@ -686,7 +746,10 @@ null hypothesis is accepted.
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_columns ``=`` ``3``)`` ``+`` `[`theme_modern`](https://easystats.github.io/see/reference/theme_modern.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-24-1.png)
+![Faceted ridgeline plots of equivalence test results in three columns,
+with HDI panels for each effect and component and fills showing the
+decision on the null
+hypothesis.](bayestestR_files/figure-html/unnamed-chunk-24-1.png)
 
 ## Bayes Factors (BFs)
 
@@ -724,7 +787,10 @@ Bayes factor:
 `  `[`scale_color_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`` ``+`\
 `  `[`scale_fill_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-25-1.png)
+![Panels of prior and posterior density curves for each parameter with
+two dots marking both densities at the null value, whose height ratio
+gives the Savage-Dickey Bayes
+factor.](bayestestR_files/figure-html/unnamed-chunk-25-1.png)
 
 When an interval null was tested, two dashed lines mark the edges of the
 null interval at the value - the Bayes factor represents the degree by
@@ -752,7 +818,9 @@ inside the null interval relative to the prior distribution:
 `  `[`scale_color_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`` ``+`\
 `  `[`scale_fill_material`](https://easystats.github.io/see/reference/scale_color_material.md)`(``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-26-1.png)
+![Panels of prior and posterior density curves for each parameter with
+two dashed vertical lines marking the interval null, used to compute the
+Bayes factor.](bayestestR_files/figure-html/unnamed-chunk-26-1.png)
 
 ### Bayes Factors for Model Comparison
 
@@ -787,7 +855,9 @@ all compared models on one (pizza) pie:
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_pies ``=`` ``"one"``, value ``=`` ``"probability"``)`` ``+`\
 `  `[`scale_fill_pizza`](https://easystats.github.io/see/reference/scale_color_pizza.md)`(``reverse ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-28-1.png)
+![Pizza plot with a single pie whose slices are the compared models,
+with slice area showing each model's posterior probability, in a pizza
+color palette.](bayestestR_files/figure-html/unnamed-chunk-28-1.png)
 
 But it is also possible to plot one pizza for each model and the
 denominator model (and who doesn’t like ***more*** pizza?):
@@ -796,7 +866,9 @@ denominator model (and who doesn’t like ***more*** pizza?):
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, n_pies ``=`` ``"many"``, value ``=`` ``"BF"``)`` ``+`\
 `  `[`scale_fill_flat`](https://easystats.github.io/see/reference/scale_color_flat.md)`(``palette ``=`` ``"rainbow"``, reverse ``=`` ``TRUE``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-29-1.png)
+![Pizza plots with one pie for each model and the denominator model,
+with pie area showing the Bayes factor against the intercept-only
+model.](bayestestR_files/figure-html/unnamed-chunk-29-1.png)
 
 ## Posterior Predictive Checks
 
@@ -808,9 +880,11 @@ discrepancies between real and simulated data, in order to check how
 well the data fits to the distributional assumption of the model.
 
 \
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`check_predictions`](https://easystats.github.io/performance/reference/check_predictions.html)`(``model``)``)`
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`check_predictions`](https://rdrr.io/pkg/performance/man/check_predictions.html)`(``model``)``)`
 
-![](bayestestR_files/figure-html/unnamed-chunk-30-1.png)
+![Posterior predictive check plot with density curves of the observed
+Sepal.Length and of data simulated from the model, for judging how well
+they agree.](bayestestR_files/figure-html/unnamed-chunk-30-1.png)
 
 [^1]: When all models are given equal prior probabilities, then all
     prior odds are 1, and the posterior odds are equal to the Bayes
