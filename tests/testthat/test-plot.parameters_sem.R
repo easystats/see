@@ -94,3 +94,17 @@ test_that("SEM plots show the means as paths from a triangle labelled 1", {
     layers[[1]]$label == sprintf("%.2f", params$Coefficient[[1]])
   ))
 })
+
+test_that("`plot.see_parameters_sem()` snapshot", {
+  skip_on_cran()
+  skip_if_not_installed("vdiffr")
+  skip_if_not_installed("ggraph")
+  skip_if_not_installed("tidygraph")
+
+  set.seed(123)
+  vdiffr::expect_doppelganger(
+    title = "plot.parameters_sem",
+    fig = plot(cfa_params()),
+    variant = snapshot_variant()
+  )
+})
