@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
+[`performance::check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html)
 function.
 
 ## Usage

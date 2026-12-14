@@ -31,7 +31,7 @@ plot(
 plot(
   x,
   data = NULL,
-  component = c("regression", "correlation", "loading"),
+  component = c("regression", "correlation", "loading", "mean"),
   type = component,
   threshold_coefficient = NULL,
   threshold_p = NULL,
@@ -149,6 +149,11 @@ plot(
 ## Value
 
 A ggplot2-object.
+
+## Details
+
+In SEM plots, `component = "mean"` draws the means and intercepts
+supplied in `x` as paths from a triangle labelled `1`.
 
 ## Note
 

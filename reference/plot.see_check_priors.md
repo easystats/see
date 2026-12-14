@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_priors()`](https://easystats.github.io/performance/reference/check_priors.html)
+[`performance::check_priors()`](https://rdrr.io/pkg/performance/man/check_priors.html)
 function. For details, see *Lüdecke et al. 2026*.
 
 ## Usage

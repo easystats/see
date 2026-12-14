@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_collinearity()`](https://easystats.github.io/performance/reference/check_collinearity.html)
+[`performance::check_collinearity()`](https://rdrr.io/pkg/performance/man/check_collinearity.html)
 function.
 
 ## Usage

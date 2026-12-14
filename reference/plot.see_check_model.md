@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+[`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
 function. Diagnostic plots for regression models.
 
 ## Usage
@@ -54,7 +54,7 @@ plot(
   turns off the LOESS smoother and, for models whose fitted values take
   only a few distinct values, the cell means with their line and error
   bars. If `NULL` (default), the value stored in the
-  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
   object is used, and `TRUE` if there is none. The binned residuals
   panel is not affected.
 

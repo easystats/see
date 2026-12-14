@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::performance_roc()`](https://easystats.github.io/performance/reference/performance_roc.html)
+[`performance::performance_roc()`](https://rdrr.io/pkg/performance/man/performance_roc.html)
 function.
 
 ## Usage

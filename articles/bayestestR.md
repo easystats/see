@@ -880,7 +880,7 @@ discrepancies between real and simulated data, in order to check how
 well the data fits to the distributional assumption of the model.
 
 \
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`check_predictions`](https://easystats.github.io/performance/reference/check_predictions.html)`(``model``)``)`
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`check_predictions`](https://rdrr.io/pkg/performance/man/check_predictions.html)`(``model``)``)`
 
 ![Posterior predictive check plot with density curves of the observed
 Sepal.Length and of data simulated from the model, for judging how well

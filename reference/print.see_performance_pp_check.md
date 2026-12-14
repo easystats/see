@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
+[`performance::check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
 function.
 
 ## Usage

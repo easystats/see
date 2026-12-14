@@ -83,7 +83,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"regression"</span>, <span class="st">"correlation"</span>, <span class="st">"loading"</span><span class="op">)</span>,</span>
+<span>  component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"regression"</span>, <span class="st">"correlation"</span>, <span class="st">"loading"</span>, <span class="st">"mean"</span><span class="op">)</span>,</span>
 <span>  type <span class="op">=</span> <span class="va">component</span>,</span>
 <span>  threshold_coefficient <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  threshold_p <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -204,6 +204,11 @@ plotted.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A ggplot2-object.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>In SEM plots, <code>component = "mean"</code> draws the means and intercepts
+supplied in <code>x</code> as paths from a triangle labelled <code>1</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>

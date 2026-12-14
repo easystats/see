@@ -5,9 +5,9 @@ The palette based proposed by Okabe and Ito (2008).
 ## Usage
 
 ``` r
-palette_okabeito(palette = "full_amber", reverse = FALSE, order = 1:9, ...)
+palette_okabeito(palette = "full", reverse = FALSE, order = 1:9, ...)
 
-palette_oi(palette = "full_amber", reverse = FALSE, order = 1:9, ...)
+palette_oi(palette = "full", reverse = FALSE, order = 1:9, ...)
 ```
 
 ## Arguments
