@@ -2,6 +2,11 @@
 
 ## Changes
 
+- `plot()` for `check_model()` draws Pareto k values in the outlier panel when
+  the `check_model()` result holds `check_outliers(method = "pareto")` output
+  and no Cook's distance data, as for *brms* models that cannot be converted to
+  frequentist models (performance#461).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
