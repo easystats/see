@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_dag()`](https://rdrr.io/pkg/performance/man/check_dag.html)
+[`performance::check_dag()`](https://easystats.github.io/performance/reference/check_dag.html)
 function.
 
 ## Usage

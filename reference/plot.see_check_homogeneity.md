@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_homogeneity()`](https://rdrr.io/pkg/performance/man/check_homogeneity.html)
+[`performance::check_homogeneity()`](https://easystats.github.io/performance/reference/check_homogeneity.html)
 function.
 
 ## Usage
