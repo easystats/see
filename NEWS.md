@@ -28,6 +28,11 @@
 
 ## Bug fixes
 
+- `plot()` for `bayestestR::point_estimate()` separates the estimation labels
+  vertically so nearby estimates remain readable (#41). The new argument
+  `spacing_text` sets the vertical distance between the labels as a fraction of
+  the density maximum.
+
 - `palette_okabeito()` and `palette_oi()` no longer warn about an unknown
   palette when called with the default `palette`. The default is now `"full"`.
   The documented palette `"black_first_original"` now exists as well; before,
