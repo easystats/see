@@ -33,7 +33,6 @@ version is available on R-universe (from *rOpenSci*).
 |----|----|----|
 | Release | CRAN | `install.packages("see")` |
 | Development | r-universe | `install.packages("see", repos = "https://easystats.r-universe.dev")` |
-| Development | GitHub | `remotes::install_github("easystats/see")` |
 
 Once you have downloaded the package, you can then load it using:
 
