@@ -25,3 +25,17 @@ test_that("data_plot() errors clearly when a component has no paths", {
     regexp = "No paths to plot"
   )
 })
+
+test_that("`plot.see_parameters_sem()` snapshot", {
+  skip_on_cran()
+  skip_if_not_installed("vdiffr")
+  skip_if_not_installed("ggraph")
+  skip_if_not_installed("tidygraph")
+
+  set.seed(123)
+  vdiffr::expect_doppelganger(
+    title = "plot.parameters_sem",
+    fig = plot(cfa_params()),
+    variant = snapshot_variant()
+  )
+})
