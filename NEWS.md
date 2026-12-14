@@ -35,6 +35,10 @@
 
 ## Bug fixes
 
+- `plot()` finds the model or data of a result by the name stored in it. A
+  model that exists only inside the calling function now wins over a global
+  object of the same name. A model named `x` is also found (#311).
+
 - `plot()` for `bayestestR::point_estimate()` separates the estimation labels
   vertically so nearby estimates remain readable (#41). The new argument
   `spacing_text` sets the vertical distance between the labels as a fraction of
