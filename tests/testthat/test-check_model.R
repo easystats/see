@@ -145,7 +145,7 @@ test_that("plot() of check_model() returns an object that can be extended", {
   on.exit(grDevices::dev.off(), add = TRUE)
 
   # plot() draws nothing
-  expect_no_message(p <- plot(x), message = "panels are too small")
+  p <- expect_no_message(plot(x), message = "panels are too small")
   expect_s3_class(p, c("see_check_model_panel", "patchwork", "ggplot"))
   expect_length(grid::grid.ls(print = FALSE)$name, 0)
 
