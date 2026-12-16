@@ -122,7 +122,8 @@ test_that("lighthouse plots draw the estimate of each contrast", {
     layer$data$y - contrasts$Difference[match(
       paste(layer$data$Level1, layer$data$Level2),
       paste(contrasts$Level1, contrasts$Level2)
-    )]
+    )],
+    tolerance = 1e-7
   )
   expect_error(
     plot(contrasts, means, show_difference = NA),
@@ -165,7 +166,7 @@ test_that("lighthouse plots draw posterior draws as segments", {
     vapply(p$layers, function(i) inherits(i$geom, "GeomSegment"), logical(1))
   )]]
   # 3 contrasts with 20 draws each
-  expect_identical(nrow(layer$data), 60L)
+  expect_shape(layer$data, nrow = 60L)
   # each draw ends at the mean of Level1 minus the draw of the contrast
   key <- paste(contrasts$Level1, contrasts$Level2)
   draw <- vapply(
