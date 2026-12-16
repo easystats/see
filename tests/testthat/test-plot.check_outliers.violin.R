@@ -29,7 +29,7 @@ test_that("type = 'violin' shows univariate outliers with labels", {
   expect_s3_class(p, "ggplot")
   expect_identical(levels(p$data$Variable), c("mpg", "cyl", "disp", "hp"))
   # one row per variable and observation
-  expect_identical(nrow(p$data), nrow(d) * 4L)
+  expect_length(p$data$Row, nrow(d) * 4L)
   out <- p$data[p$data$Outlier, ]
   expect_identical(
     sort(unique(out$Label)),
@@ -165,7 +165,7 @@ test_that("type = 'violin' draws bounds of each group for grouped data", {
   p <- plot(x, type = "violin")
   b <- threshold_bounds(p)
   # 2 methods, 4 variables, 2 groups and 2 sides
-  expect_identical(nrow(b), 32L)
+  expect_length(b$Bound, 32L)
   # the bounds differ between groups
   zs <- b[b$Method == "zscore (3.291)" & b$Variable == "mpg" & b$Side == "Upper", ]
   expect_identical(as.character(zs$Group), c("a", "b"))

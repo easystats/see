@@ -40,3 +40,19 @@ test_that("normal-transformed quantile residuals use a fitted reference line", {
 
   expect_gt(sum(abs(line$y - line$x)), 0.1)
 })
+
+test_that("`plot.see_performance_simres()` snapshot", {
+  skip_on_cran()
+  skip_if_not_installed("vdiffr")
+  skip_if_not_installed("qqplotr")
+
+  model <- stats::lm(mpg ~ wt, data = mtcars)
+  set.seed(123)
+  sim <- performance::simulate_residuals(model, iterations = 50)
+
+  vdiffr::expect_doppelganger(
+    title = "plot.performance_simres",
+    fig = plot(sim),
+    variant = snapshot_variant()
+  )
+})

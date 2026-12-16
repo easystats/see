@@ -73,7 +73,7 @@
 #' @examplesIf require("ggrepel")
 #' plot(check_outliers(mt2[-3], method = "mahalanobis", ID = "ID"))
 #' @examplesIf require("ggrepel")
-#' plot(check_outliers(mt2[-4], method = "zscore_robust", ID = "ID"), type = "violin")
+#' plot(check_outliers(mt2[c("mpg", "disp", "ID")], method = "zscore_robust", ID = "ID"), type = "violin")
 #' @export
 plot.see_check_outliers <- function(
   x,
