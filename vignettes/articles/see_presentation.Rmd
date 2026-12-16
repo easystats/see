@@ -14,7 +14,7 @@ This post was first published on the easystats blog on 2019-05-27. Code and outp
 
 ***Without further ado, please let us introduce the latest addition to the easyverse; the see package!***
 
-Essentially, [`see`](https://github.com/easystats/see) is the visualisation companion to other functions and packages in **easystats**. See the **list of functions** [here](https://easystats.github.io/see/reference/index.html). However, it also includes some nice themes and geoms:
+Essentially, [`see`](https://github.com/easystats/see) is the visualization companion to other functions and packages in **easystats**. See the **list of functions** [here](https://easystats.github.io/see/reference/index.html). However, it also includes some nice themes and geoms:
 
 ## Examples
 
