@@ -90,6 +90,12 @@ especially for *dark themes*.
 ## Social Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Social color scale with three groups. The left panel has three
+#|   straight lines over x from 1 to 20, one color per group. The right
+#|   panel is a scatter plot of Sepal.Width against Sepal.Length from the
+#|   iris data, colored by the three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_social(palette = "light")
@@ -104,6 +110,12 @@ plots(p1, p2, n_rows = 1)
 ## Social Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Social color scale with four groups. The left panel has four straight
+#|   lines over x from 1 to 20, one color per group. The right panel is a
+#|   scatter plot of Sepal.Width against Sepal.Length from the iris data,
+#|   colored by a random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_social(palette = "light")
@@ -118,6 +130,12 @@ plots(p1, p2, n_rows = 1)
 ## Social Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Social color scale with five groups. The left panel has five straight
+#|   lines over x from 1 to 20, one color per group. The right panel is a
+#|   scatter plot of Sepal.Width against Sepal.Length from the iris data,
+#|   colored by a random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_social(palette = "light")
@@ -134,6 +152,12 @@ plots(p1, p2, n_rows = 1)
 ## Material Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Material color scale with three groups. The left panel has three
+#|   straight lines over x from 1 to 20, one color per group. The right
+#|   panel is a scatter plot of Sepal.Width against Sepal.Length from the
+#|   iris data, colored by the three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_material(palette = "light")
@@ -148,6 +172,12 @@ plots(p1, p2, n_rows = 1)
 ## Material Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Material color scale with four groups. The left panel has four
+#|   straight lines over x from 1 to 20, one color per group. The right
+#|   panel is a scatter plot of Sepal.Width against Sepal.Length from the
+#|   iris data, colored by a random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_material(palette = "light")
@@ -162,6 +192,12 @@ plots(p1, p2, n_rows = 1)
 ## Material Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the
+#|   Material color scale with five groups. The left panel has five
+#|   straight lines over x from 1 to 20, one color per group. The right
+#|   panel is a scatter plot of Sepal.Width against Sepal.Length from the
+#|   iris data, colored by a random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_material(palette = "light")
@@ -178,6 +214,12 @@ plots(p1, p2, n_rows = 1)
 ## Flat Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Flat
+#|   color scale with three groups. The left panel has three straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by the three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_flat(palette = "light")
@@ -192,6 +234,12 @@ plots(p1, p2, n_rows = 1)
 ## Flat Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Flat
+#|   color scale with four groups. The left panel has four straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_flat(palette = "light")
@@ -206,6 +254,12 @@ plots(p1, p2, n_rows = 1)
 ## Flat Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Flat
+#|   color scale with five groups. The left panel has five straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_flat(palette = "light")
@@ -222,6 +276,12 @@ plots(p1, p2, n_rows = 1)
 ## Metro Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Metro
+#|   color scale with three groups. The left panel has three straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by the three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_metro(palette = "light")
@@ -236,6 +296,12 @@ plots(p1, p2, n_rows = 1)
 ## Metro Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Metro
+#|   color scale with four groups. The left panel has four straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_metro(palette = "light")
@@ -250,6 +316,12 @@ plots(p1, p2, n_rows = 1)
 ## Metro Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the Metro
+#|   color scale with five groups. The left panel has five straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_metro(palette = "light")
@@ -266,6 +338,12 @@ plots(p1, p2, n_rows = 1)
 ## See Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the See
+#|   color scale with three groups. The left panel has three straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by the three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_see(palette = "light")
@@ -280,6 +358,12 @@ plots(p1, p2, n_rows = 1)
 ## See Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the See
+#|   color scale with four groups. The left panel has four straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_see(palette = "light")
@@ -294,6 +378,12 @@ plots(p1, p2, n_rows = 1)
 ## See Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the light palette of the See
+#|   color scale with five groups. The left panel has five straight lines
+#|   over x from 1 to 20, one color per group. The right panel is a scatter
+#|   plot of Sepal.Width against Sepal.Length from the iris data, colored
+#|   by a random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_see(palette = "light")
@@ -310,6 +400,12 @@ plots(p1, p2, n_rows = 1)
 ## Pizza Colors - Three Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the Pizza color scale with
+#|   three groups. The left panel has three straight lines over x from 1 to
+#|   20, one color per group. The right panel is a scatter plot of
+#|   Sepal.Width against Sepal.Length from the iris data, colored by the
+#|   three iris species.
 p1 <- ggplot(d1, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_pizza()
@@ -324,6 +420,12 @@ plots(p1, p2, n_rows = 1)
 ## Pizza Colors - Four Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the Pizza color scale with
+#|   four groups. The left panel has four straight lines over x from 1 to
+#|   20, one color per group. The right panel is a scatter plot of
+#|   Sepal.Width against Sepal.Length from the iris data, colored by a
+#|   random group variable with four levels.
 p1 <- ggplot(d2, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_pizza()
@@ -338,6 +440,12 @@ plots(p1, p2, n_rows = 1)
 ## Pizza Colors - Five Groups
 
 ```{r}
+#| fig.alt: >-
+#|   Two panels on a dark background showing the Pizza color scale with
+#|   five groups. The left panel has five straight lines over x from 1 to
+#|   20, one color per group. The right panel is a scatter plot of
+#|   Sepal.Width against Sepal.Length from the iris data, colored by a
+#|   random group variable with five levels.
 p1 <- ggplot(d3, aes(x, y, colour = group)) +
   geom_line(linewidth = 1) +
   scale_color_pizza()
@@ -352,6 +460,10 @@ plots(p1, p2, n_rows = 1)
 # Overview of Palette Colors
 
 ```{r fig.height=12,echo=FALSE}
+#| fig.alt: >-
+#|   Stacked panels of bar charts, one per palette (Social, Flat, Material,
+#|   Metro, See, Pizza, Bluebrown). Each bar is one named color of that
+#|   palette, filled with the color.
 theme_set(theme_minimal())
 
 d <- data.frame(
