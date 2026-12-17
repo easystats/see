@@ -1,6 +1,8 @@
 skip_if_not_installed("modelbased")
 
 test_that("`plot.see_visualisation_recipes()` returns the panels without drawing", {
+  skip_if_not_installed("marginaleffects", minimum_version = "0.29.0")
+
   m <- lm(mpg ~ factor(cyl), data = mtcars)
   means <- modelbased::estimate_means(m, by = "cyl", verbose = FALSE)
   recipe <- datawizard::visualisation_recipe(means)
