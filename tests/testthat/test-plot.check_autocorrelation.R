@@ -7,17 +7,17 @@ test_that("`plot.see_check_autocorrelation()` works", {
 
   m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
   set.seed(123)
-  result <- performance::check_autocorrelation(m, lag.max = 8)
+  result <- performance::check_autocorrelation(m, maximum_lag = 8)
   p <- plot(result)
   expect_s3_class(p, "gg")
 
   dat <- ggplot2::ggplot_build(p)
   # layers: zero line, two bounds, one segment per lag
-  expect_equal(
+  expect_identical(
     unname(vapply(p$layers, function(l) class(l$geom)[1], character(1))),
     c("GeomHline", "GeomHline", "GeomSegment")
   )
-  expect_identical(nrow(dat$data[[3]]), 8L)
+  expect_shape(dat$data[[3]], nrow = 8L)
   expect_equal(dat$data[[3]]$y, attr(result, "acf")$ACF, ignore_attr = TRUE)
   expect_equal(
     sort(dat$data[[2]]$yintercept),

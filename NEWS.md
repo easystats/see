@@ -2,13 +2,19 @@
 
 ## Changes
 
-- New `plot()` method for `check_autocorrelation()`. It draws the residual
-  autocorrelogram with bounds at `+-1.96 / sqrt(n)`. It requires the
-  *performance* version that stores the `acf` attribute
-  (easystats/performance#274).
+- `plot()` for `check_autocorrelation()` draws the residual autocorrelogram
+  with dashed 95% reference bounds. It requires a *performance* version that
+  stores autocorrelation data (easystats/performance#274).
+
+- `plot()` for `check_model()` draws Pareto k values in the outlier panel when
+  the `check_model()` result holds `check_outliers(method = "pareto")` output
+  and no Cook's distance data, as for *brms* models that cannot be converted to
+  frequentist models (performance#461).
 
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
+
+- SEM plots draw means and intercepts as paths from a triangle labelled `1` (#113).
 
 - Collinearity plots include alternative text that summarizes how many terms
   fall in each VIF band (#127).
@@ -32,6 +38,16 @@
   data with a large number of iterations.
 
 ## Bug fixes
+
+- `plot()` for `bayestestR::point_estimate()` separates the estimation labels
+  vertically so nearby estimates remain readable (#41). The new argument
+  `spacing_text` sets the vertical distance between the labels as a fraction of
+  the density maximum.
+
+- `palette_okabeito()` and `palette_oi()` no longer warn about an unknown
+  palette when called with the default `palette`. The default is now `"full"`.
+  The documented palette `"black_first_original"` now exists as well; before,
+  only `"black_original"` worked.
 
 - Q-Q plots for untransformed simulated residuals now use the theoretical
   uniform reference line. Detrended points and confidence bands use the same
