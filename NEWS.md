@@ -2,7 +2,7 @@
 
 ## Changes
 
-- `plot()` for `check_model()` and for lists of visualisation recipes now returns
+- `plot()` for `check_model()` and for lists of visualization recipes now returns
   the plot without drawing it, so it can be extended, for example with
   `plot(check_model(model)) & theme_bw()`. Printing the returned object draws
   the panels. `print()` for `check_model()` still draws the plot (@M-Colley,
