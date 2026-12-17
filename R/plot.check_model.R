@@ -581,11 +581,11 @@ plot.see_check_model <- function(
 # the largest absolute value. Rounding relative to each value (`signif()`)
 # would keep the noise of cells whose fitted value is close to zero (#464)
 .cell_keys <- function(x) {
-  scale <- max(abs(x), na.rm = TRUE)
-  if (!is.finite(scale) || scale == 0) {
+  max_abs <- max(abs(x), na.rm = TRUE)
+  if (!is.finite(max_abs) || max_abs == 0) {
     return(x)
   }
-  round(x / scale, 8)
+  round(x / max_abs, 8)
 }
 
 
