@@ -325,7 +325,8 @@ plot.see_performance_pp_check <- function(
   suggest_dots <- (minfo$is_bernoulli ||
     minfo$is_count ||
     minfo$is_ordinal ||
-    minfo$is_categorical)
+    minfo$is_categorical ||
+    isTRUE(minfo$is_multinomial))
 
   # 2. Dispatch Based on Type --------------------------------------------------
   if (

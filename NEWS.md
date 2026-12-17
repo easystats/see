@@ -35,6 +35,10 @@
 
 ## Bug fixes
 
+- The posterior predictive check plot honors discrete styles for nominal
+  multinomial models, such as `nnet::multinom()`. Previously it drew density
+  curves even when a discrete style was requested (easystats/easystats#452).
+
 - `plot()` for `bayestestR::point_estimate()` separates the estimation labels
   vertically so nearby estimates remain readable (#41). The new argument
   `spacing_text` sets the vertical distance between the labels as a fraction of
