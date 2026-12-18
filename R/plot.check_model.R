@@ -225,6 +225,24 @@ plot.see_check_model <- function(
       )
     )
     p$OUTLIERS <- do.call(.plot_diag_outliers_dots, fun_args)
+  } else if (
+    .should_plot(x, check, "OUTLIERS", c("outliers", "influential")) &&
+      identical(attr(x$OUTLIERS, "method", exact = TRUE), "pareto")
+  ) {
+    # Bayesian models without a frequentist counterpart: Pareto k values
+    fun_args <- c(
+      list(x$OUTLIERS),
+      common_args,
+      list(
+        show_labels = show_labels,
+        size_text = size_text,
+        colors = colors,
+        alpha_dot = alpha_dot,
+        show_dots = show_dots,
+        maximum_dots = max_dots
+      )
+    )
+    p$OUTLIERS <- do.call(.plot_diag_outliers_pareto, fun_args)
   }
 
   # Variance Inflation Factor (Multicollinearity)

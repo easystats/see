@@ -141,6 +141,13 @@ test_that("`plot.see_parameters_model()` random parameters works", {
   )
 })
 
+test_that("`plot.see_parameters_model()` uses pretty parameter names", {
+  m <- lm(mpg ~ factor(cyl) + wt, data = mtcars)
+  p <- plot(parameters::model_parameters(m))
+  y_labels <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]$y$get_labels()
+  expect_setequal(y_labels, c("wt", "cyl [6]", "cyl [8]"))
+})
+
 test_that("`plot.see_parameters_model()` labels negative values with a minus sign", {
   skip_if_not_installed("parameters")
   m <- lm(mpg ~ wt + hp, data = mtcars)
