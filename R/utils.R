@@ -1,3 +1,18 @@
+# Alternative text for plots, see issue #127
+.add_alt_text <- function(p, alt) {
+  if (is.null(p) || !inherits(p, "ggplot")) {
+    return(p)
+  }
+  p + ggplot2::labs(alt = alt)
+}
+
+
+# Format a p-value for alternative text
+.alt_p <- function(p) {
+  insight::format_p(as.numeric(p), stars = FALSE, name = "p")
+}
+
+
 # Helper function to sample large datasets for performance
 # See issue #420: https://github.com/easystats/see/issues/420
 .sample_for_plot <- function(data, maximum_dots = 2000, ...) {
