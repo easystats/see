@@ -12,6 +12,9 @@
 
 - SEM plots draw means and intercepts as paths from a triangle labelled `1` (#113).
 
+- Effect size equivalence plots can distinguish decisions in grayscale with
+  `plot(..., show_shapes = TRUE)` (#253).
+
 - Collinearity plots include alternative text that summarizes how many terms
   fall in each VIF band (#127).
 
