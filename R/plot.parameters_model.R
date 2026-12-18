@@ -8,6 +8,14 @@
 #'   plotted.
 #' @param weight_points Logical. If `TRUE`, for meta-analysis objects, point
 #'   size will be adjusted according to the study-weights.
+#' @param show_diamond Logical. If `TRUE`, for meta-analysis objects, the
+#'   overall effect is drawn as a diamond whose width is its confidence
+#'   interval, instead of a point with an interval. (default: `FALSE`)
+#' @param show_prediction_interval Logical. If `TRUE`, for meta-analysis
+#'   objects, the prediction interval of the overall effect is drawn as a
+#'   dashed line. The parameters table must have the columns `PI_low` and
+#'   `PI_high`, for example from `metafor::predict()` (`pi.lb`, `pi.ub`).
+#'   (default: `FALSE`)
 #' @inheritParams data_plot
 #' @inheritParams plot.see_bayesfactor_parameters
 #' @inheritParams plot.see_bayesfactor_models
@@ -56,6 +64,8 @@ plot.see_parameters_model <- function(
   n_columns = NULL,
   type = c("forest", "funnel"),
   weight_points = TRUE,
+  show_diamond = FALSE,
+  show_prediction_interval = FALSE,
   show_labels = FALSE,
   show_estimate = TRUE,
   show_interval = TRUE,
@@ -449,10 +459,18 @@ plot.see_parameters_model <- function(
       )
     }
 
+    # the overall effect is drawn as a diamond, so that its layers skip it
+    is_overall <- x$group == "Overall"
+    x_layers <- if (isTRUE(show_diamond)) x[!is_overall, , drop = FALSE] else x
+
+    # keeps the level of the overall effect on the axis
+    p <- p + ggplot2::geom_blank()
+
     if (show_interval) {
       # TODO: Handle NA boundaries
       p <- p +
         ggplot2::geom_errorbar(
+          data = x_layers,
           ggplot2::aes(xmin = .data$CI_low, xmax = .data$CI_high),
           width = 0,
           linewidth = size_point
@@ -461,7 +479,31 @@ plot.see_parameters_model <- function(
 
     if (show_estimate) {
       p <- p +
-        ggplot2::geom_point(size = x$size_point * size_point, shape = x$shape)
+        ggplot2::geom_point(
+          data = x_layers,
+          size = x_layers$size_point * size_point,
+          shape = x_layers$shape
+        )
+    }
+
+    if (isTRUE(show_diamond) && any(is_overall)) {
+      p <- p + .meta_diamond(x, is_overall)
+    }
+
+    if (isTRUE(show_prediction_interval)) {
+      if (!all(c("PI_low", "PI_high") %in% colnames(x))) {
+        insight::format_error(
+          "`show_prediction_interval = TRUE` needs the columns `PI_low` and `PI_high` in the parameters table."
+        )
+      }
+      p <- p +
+        ggplot2::geom_errorbar(
+          data = x[is_overall, , drop = FALSE],
+          ggplot2::aes(xmin = .data$PI_low, xmax = .data$PI_high),
+          width = 0,
+          linetype = "dashed",
+          linewidth = size_point
+        )
     }
   } else if (isTRUE(multiple_ci)) {
     # plot setup for model parameters with multiple CIs
@@ -890,6 +932,34 @@ plot.see_parameters_model <- function(
   }
 
   p
+}
+
+
+# polygon of the overall effect of a meta-analysis: a diamond that spans
+# the confidence interval, with the estimate at its center
+.meta_diamond <- function(x, is_overall, height = 0.3) {
+  o <- x[is_overall, , drop = FALSE]
+  y_pos <- as.integer(factor(o$Parameter, levels = levels(factor(x$Parameter))))
+  poly <- do.call(
+    rbind,
+    lapply(seq_len(nrow(o)), function(i) {
+      data.frame(
+        id = i,
+        group = "Overall",
+        x = c(o$CI_high[i], o$Coefficient[i], o$CI_low[i], o$Coefficient[i]),
+        y = y_pos[i] + c(0, height, 0, -height)
+      )
+    })
+  )
+  list(
+    ggplot2::geom_polygon(
+      data = poly,
+      mapping = ggplot2::aes(x = .data$x, y = .data$y, group = .data$id, fill = .data$group),
+      inherit.aes = FALSE
+    ),
+    scale_fill_material(),
+    ggplot2::guides(fill = "none")
+  )
 }
 
 

@@ -15,6 +15,8 @@
   n_columns = NULL,
   type = c("forest", "funnel"),
   weight_points = TRUE,
+  show_diamond = FALSE,
+  show_prediction_interval = FALSE,
   show_labels = FALSE,
   show_estimate = TRUE,
   show_interval = TRUE,
@@ -69,6 +71,16 @@ parameters from meta-analysis objects (e.g. \pkg{metafor}).}
 
 \item{weight_points}{Logical. If \code{TRUE}, for meta-analysis objects, point
 size will be adjusted according to the study-weights.}
+
+\item{show_diamond}{Logical. If \code{TRUE}, for meta-analysis objects, the
+overall effect is drawn as a diamond whose width is its confidence
+interval, instead of a point with an interval. (default: \code{FALSE})}
+
+\item{show_prediction_interval}{Logical. If \code{TRUE}, for meta-analysis
+objects, the prediction interval of the overall effect is drawn as a
+dashed line. The parameters table must have the columns \code{PI_low} and
+\code{PI_high}, for example from \code{metafor::predict()} (\code{pi.lb}, \code{pi.ub}).
+(default: \code{FALSE})}
 
 \item{show_labels}{Logical. If \code{TRUE}, text labels are displayed.}
 
