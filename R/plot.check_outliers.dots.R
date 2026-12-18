@@ -15,7 +15,8 @@
   alpha_dot = 0.8,
   show_dots = TRUE,
   show_smooth = TRUE,
-  maximum_dots = 2000
+  maximum_dots = 2000,
+  label_index = NULL
 ) {
   theme <- .set_default_theme(
     x,
@@ -39,16 +40,10 @@
   # But preserve influential points for labeling
   if (nrow(plot_data) > maximum_dots) {
     # Keep all influential points
-    influential_points <- plot_data[
-      plot_data$Influential == "Influential",
-      ,
-      drop = FALSE
-    ]
-    non_influential_points <- plot_data[
-      plot_data$Influential != "Influential",
-      ,
-      drop = FALSE
-    ]
+    keep_point <- plot_data$Influential == "Influential" |
+      plot_data$Index %in% label_index
+    influential_points <- plot_data[keep_point, , drop = FALSE]
+    non_influential_points <- plot_data[!keep_point, , drop = FALSE]
 
     # Sample from non-influential points
     if (nrow(non_influential_points) > (maximum_dots * 0.8)) {
@@ -75,6 +70,12 @@
   min_cook_level <- min(cook.levels, na.rm = TRUE)
   n_above <- sum(plot_data$Cooks_Distance >= min_cook_level, na.rm = TRUE)
   label.n <- pmax(n_above, 5)
+  # observations selected by `label_obs`, else the largest Cook's distances
+  label_rows <- if (is.null(label_index)) {
+    order(plot_data$Cooks_Distance, decreasing = TRUE)[1:label.n]
+  } else {
+    which(plot_data$Index %in% label_index)
+  }
 
   p <- ggplot2::ggplot(
     plot_data,
@@ -124,17 +125,13 @@
     (if (isTRUE(show_labels)) {
       if (requireNamespace("ggrepel", quietly = TRUE)) {
         ggrepel::geom_text_repel(
-          data = plot_data[
-            order(plot_data$Cooks_Distance, decreasing = TRUE)[1:label.n],
-          ],
+          data = plot_data[label_rows, ],
           ggplot2::aes(label = .data$Index, colour = .data$Influential),
           size = size_text
         )
       } else {
         ggplot2::geom_text(
-          data = plot_data[
-            order(plot_data$Cooks_Distance, decreasing = TRUE)[1:label.n],
-          ],
+          data = plot_data[label_rows, ],
           ggplot2::aes(label = .data$Index, colour = .data$Influential),
           size = size_text,
           position = ggplot2::position_nudge(
