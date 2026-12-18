@@ -304,3 +304,110 @@
 
   p + ggplot2::guides(x = ggplot2::guide_axis(n.dodge = 2)) + theme
 }
+
+
+# Pareto k values of Bayesian models, used by `plot.see_check_model()` for
+# models that `check_model()` cannot convert to a frequentist model. `x` is
+# the result of `performance::check_outliers(method = "pareto")`.
+.plot_diag_outliers_pareto <- function(
+  x,
+  show_labels = TRUE,
+  size_line = NULL,
+  size_point = 2,
+  size_text = NULL,
+  size_axis_title = base_size,
+  size_title = 12,
+  base_size = 10,
+  theme = NULL,
+  colors = unname(social_colors(c("green", "blue grey", "red"))),
+  alpha_dot = 0.8,
+  show_dots = TRUE,
+  maximum_dots = 2000
+) {
+  theme <- .set_default_theme(
+    x,
+    theme,
+    base_size,
+    size_axis_title,
+    size_title,
+    default_theme = ggplot2::theme_grey()
+  )
+  size_line <- size_line %||% 0.7
+  size_text <- size_text %||% 3
+
+  d <- attr(x, "data", exact = TRUE)
+  plot_data <- data.frame(
+    Index = d$Row,
+    Pareto_k = d$Distance_Pareto,
+    Influential = ifelse(d$Outlier_Pareto == 1, "Influential", "OK"),
+    stringsAsFactors = FALSE
+  )
+  plot_data <- plot_data[!is.na(plot_data$Pareto_k), , drop = FALSE]
+  threshold <- attr(x, "threshold", exact = TRUE)$pareto
+
+  # sample large data, but keep all flagged observations
+  if (!is.null(maximum_dots) && nrow(plot_data) > maximum_dots) {
+    flagged <- plot_data[plot_data$Influential == "Influential", , drop = FALSE]
+    others <- plot_data[plot_data$Influential != "Influential", , drop = FALSE]
+    n_keep <- max(maximum_dots - nrow(flagged), 0)
+    if (nrow(others) > n_keep) {
+      set.seed(123)
+      others <- others[sample.int(nrow(others), n_keep), , drop = FALSE]
+    }
+    plot_data <- rbind(flagged, others)
+  }
+
+  p <- ggplot2::ggplot(
+    plot_data,
+    ggplot2::aes(x = .data$Index, y = .data$Pareto_k)
+  )
+  if (isTRUE(show_dots)) {
+    p <- p +
+      geom_point2(
+        ggplot2::aes(colour = .data$Influential),
+        alpha = alpha_dot,
+        size = size_point
+      )
+  }
+  p <- p +
+    ggplot2::geom_hline(
+      yintercept = threshold,
+      color = colors[1],
+      linetype = "dashed",
+      linewidth = size_line
+    ) +
+    ggplot2::scale_colour_manual(
+      values = c(OK = colors[2], Influential = colors[3])
+    ) +
+    ggplot2::labs(
+      x = "Observation",
+      y = "Pareto k",
+      title = "Influential Observations",
+      subtitle = "Points should be below the dashed line",
+      colour = NULL
+    )
+
+  label_data <- plot_data[plot_data$Influential == "Influential", , drop = FALSE]
+  if (isTRUE(show_labels) && nrow(label_data) > 0) {
+    if (requireNamespace("ggrepel", quietly = TRUE)) {
+      p <- p +
+        ggrepel::geom_text_repel(
+          data = label_data,
+          ggplot2::aes(label = .data$Index, colour = .data$Influential),
+          size = size_text
+        )
+    } else {
+      p <- p +
+        ggplot2::geom_text(
+          data = label_data,
+          ggplot2::aes(label = .data$Index, colour = .data$Influential),
+          size = size_text,
+          nudge_y = diff(range(plot_data$Pareto_k)) / 40
+        )
+    }
+  }
+
+  p +
+    theme +
+    ggplot2::guides(colour = "none", text = "none")
+}
