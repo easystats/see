@@ -29,7 +29,7 @@
 \method{plot}{see_parameters_sem}(
   x,
   data = NULL,
-  component = c("regression", "correlation", "loading"),
+  component = c("regression", "correlation", "loading", "mean"),
   type = component,
   threshold_coefficient = NULL,
   threshold_p = NULL,
@@ -120,6 +120,10 @@ A ggplot2-object.
 }
 \description{
 The \code{plot()} method for the \code{parameters::model_parameters()} function.
+}
+\details{
+In SEM plots, \code{component = "mean"} draws the means and intercepts
+supplied in \code{x} as paths from a triangle labelled \code{1}.
 }
 \note{
 By default, coefficients and their confidence intervals are colored
