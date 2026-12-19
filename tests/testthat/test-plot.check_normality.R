@@ -6,7 +6,7 @@ test_that("`plot.see_check_normality()` works", {
 
   set.seed(123)
   # plot() looks up the model by name, also in the global environment
-  m_lm <<- lm_mtcars()
+  assign("m_lm", lm_mtcars(), envir = globalenv())
   result1 <- performance::check_normality(m_lm)
   result2 <- performance::check_normality(m_lm)
   result3 <- performance::check_normality(m_lm)
