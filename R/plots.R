@@ -95,7 +95,26 @@ plots <- function(
 }
 
 
+# `plot()` methods that draw several panels return a `see_panel` object, so
+# users can add layers to it. Printing it draws the panels.
+.as_see_panel <- function(pw, class = NULL) {
+  class(pw) <- c(class, "see_panel", class(pw))
+  pw
+}
+
+#' @export
+print.see_panel <- function(x, ...) {
+  .safe_print_plots(x)
+  if (inherits(x, "see_check_model_panel")) {
+    .check_panel_size()
+  }
+  invisible(x)
+}
+
+
 .safe_print_plots <- function(pw, ...) {
+  # drop the subclasses, so print() dispatches to the patchwork method
+  class(pw) <- setdiff(class(pw), c("see_check_model_panel", "see_panel"))
   pw_drawn <- tryCatch(print(pw), error = function(e) e)
   # for debugging, return original error
   if (isTRUE(getOption("easystats_errors", FALSE))) {

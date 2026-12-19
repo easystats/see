@@ -43,6 +43,5 @@ plot.see_visualisation_recipes <- function(x, ...) {
     the_plots[[i]] <- suppressWarnings(graphics::plot(x[[i]]))
   }
   pw <- plots(the_plots, ...)
-  .safe_print_plots(pw)
-  invisible(pw)
+  .as_see_panel(pw)
 }

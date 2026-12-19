@@ -2,6 +2,12 @@
 
 ## Changes
 
+- `plot()` for `check_model()` and for lists of visualization recipes now returns
+  the plot without drawing it, so it can be extended, for example with
+  `plot(check_model(model)) & theme_bw()`. Printing the returned object draws
+  the panels. `print()` for `check_model()` still draws the plot (@M-Colley,
+  #119).
+
 - `plot()` for `check_model()` draws Pareto k values in the outlier panel when
   the `check_model()` result holds `check_outliers(method = "pareto")` output
   and no Cook's distance data, as for *brms* models that cannot be converted to
