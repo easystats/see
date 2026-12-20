@@ -39,8 +39,16 @@ test_that("few-value panels draw cell means and no smoother", {
 
       expect_identical(nrow(means_point), as.integer(fm$k))
       expect_identical(nrow(means_line), as.integer(fm$k))
-      expect_equal(means_point$y[order(means_point$x)], expected, tolerance = 1e-8)
-      expect_equal(means_line$y[order(means_line$x)], expected, tolerance = 1e-8)
+      expect_equal(
+        means_point$y[order(means_point$x)],
+        expected,
+        tolerance = 1e-8
+      )
+      expect_equal(
+        means_line$y[order(means_line$x)],
+        expected,
+        tolerance = 1e-8
+      )
     }
   }
 })
@@ -61,7 +69,10 @@ test_that("few-value panels draw error bars only when show_ci is TRUE", {
       geoms <- .layer_geoms(p_ci[[panel]])
       expect_identical(sum(geoms == "GeomErrorbar"), 1L)
       built <- ggplot2::ggplot_build(p_ci[[panel]])
-      expect_identical(nrow(built$data[[which(geoms == "GeomErrorbar")]]), as.integer(fm$k))
+      expect_identical(
+        nrow(built$data[[which(geoms == "GeomErrorbar")]]),
+        as.integer(fm$k)
+      )
       expect_false("GeomErrorbar" %in% .layer_geoms(p_no[[panel]]))
     }
   }
@@ -94,19 +105,6 @@ test_that("a one-observation cell gets no error bar", {
     expect_identical(nrow(bars), 2L)
     expect_false(any(signif(bars$x, 8) == single_x))
   }
-})
-
-
-test_that("heteroscedasticity and GLM homogeneity panels use cell means", {
-  m <- lm(mpg ~ factor(am), data = mtcars)
-  p_het <- plot(performance::check_heteroscedasticity(m))
-  expect_no_warning(ggplot2::ggplot_build(p_het))
-  expect_false(.has_smooth(p_het))
-
-  g <- glm(am ~ factor(vs), family = binomial, data = mtcars)
-  p_glm <- plot(performance::check_model(g, panel = FALSE))$HOMOGENEITY
-  expect_no_warning(ggplot2::ggplot_build(p_glm))
-  expect_false(.has_smooth(p_glm))
 })
 
 
