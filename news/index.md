@@ -7,9 +7,9 @@ CRAN release: 2026-10-16
 ### Changes
 
 - The Linearity and Homogeneity of Variance panels of
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   (and the plot of
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html))
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html))
   now draw the mean of each cell, joined by a line, in place of the
   LOESS smoother when the fitted values take only a few distinct values,
   for example in models with only categorical predictors. A LOESS fit
@@ -20,9 +20,9 @@ CRAN release: 2026-10-16
   ([\#464](https://github.com/easystats/see/issues/464)).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   and
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   gains a `show_smooth` argument. With `show_smooth = FALSE`, the
   Linearity and Homogeneity of Variance panels draw neither the LOESS
   smoother nor the cell means, the Influential Observations panel draws
@@ -144,9 +144,9 @@ CRAN release: 2026-10-16
   *performance*) fails near VIF = 1, and that this is not high
   collinearity. This applies to
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_collinearity()`](https://rdrr.io/pkg/performance/man/check_collinearity.html)
+  [`check_collinearity()`](https://easystats.github.io/performance/reference/check_collinearity.html)
   and to the collinearity panel of
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html).
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html).
   The y axis now extends below VIF = 1, so the axis no longer cuts off
   points at 1 ([\#399](https://github.com/easystats/see/issues/399)).
 
@@ -171,7 +171,7 @@ CRAN release: 2026-10-16
   ([\#192](https://github.com/easystats/see/issues/192)).
 
 - When
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   failed to create plots, the informative message about troubleshooting
   and workarounds was no longer printed. This should now work again.
 
@@ -186,7 +186,7 @@ CRAN release: 2026-10-16
 
 - When some observations had a missing Cook’s distance,
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html)
+  [`check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
   failed with “arguments imply differing number of rows”. An example is
   rows with missing values in a model fitted with
   `na.action = na.exclude`. The scree and count plots now leave these
@@ -203,15 +203,15 @@ CRAN release: 2026-09-01
   alias, since this is the name of the corresponding ggplot2-argument.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   now works for GLMs and models from package *glmmTMB*. Previously,
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   worked for linear models only.
 
 ### Bug fixes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   now uses Pearson residuals for `glmmTMB` and `MixMod` models.
   Previously these residuals were divided by a single scalar, which is
   only correct when the variance function does not depend on the mean;
@@ -226,12 +226,12 @@ CRAN release: 2026-06-29
 ### Changes
 
 - Added plot method for prior predictive checks, from the
-  [`performance::check_priors()`](https://rdrr.io/pkg/performance/man/check_priors.html)
+  [`performance::check_priors()`](https://easystats.github.io/performance/reference/check_priors.html)
   function.
 
 - The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method
   for
-  [`performance::check_dag()`](https://rdrr.io/pkg/performance/man/check_dag.html)
+  [`performance::check_dag()`](https://easystats.github.io/performance/reference/check_dag.html)
   gains a `size_arrow` argument, to control the size of arrows in the
   DAG.
 
@@ -240,7 +240,7 @@ CRAN release: 2026-06-29
 ### Bug fixes
 
 - The `type` argument in
-  [`performance::check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
+  [`performance::check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
   was not recognized in the
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
 
@@ -263,7 +263,7 @@ CRAN release: 2026-05-24
   nodes/edges indicating factor loadings.
 
 - Updated plot-method for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   for Bayesian ordinal models.
 
 - New
@@ -307,20 +307,20 @@ CRAN release: 2026-01-30
   methods gain a `theme` argument, to control the visual themes for
   plots. This is in particular useful for plots that consist of several
   single plots, like the one returned by
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html).
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html).
 
 ### Changes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   now limits the number of data points for models with many
   observations, to reduce the time for rendering the plot. Use argument
   `maximum_dots` to define the maximum number of data points to show.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   extracts the `show_ci` attribute from objects returned by
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html),
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html),
   to show or hide confidence intervals.
 
 ### Bug fixes
@@ -343,7 +343,7 @@ CRAN release: 2025-09-14
 ### Changes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   now also supports objects from
   [`psych::fa()`](https://rdrr.io/pkg/psych/man/fa.html),
   [`psych::principal()`](https://rdrr.io/pkg/psych/man/principal.html)
@@ -351,13 +351,13 @@ CRAN release: 2025-09-14
   [`parameters::factor_analysis()`](https://easystats.github.io/parameters/reference/principal_components.html).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html)
+  [`performance::check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
   gets a new `"scree"` type option, to create a scree plot of outlier
   statistics.
 
 - Minor re-labelling of axis titles and subtitles in
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_residuals()`](https://rdrr.io/pkg/performance/man/check_residuals.html).
+  [`performance::check_residuals()`](https://easystats.github.io/performance/reference/check_residuals.html).
 
 - Updates the package to adapt to the changes in the latest
   [ggplot2](https://ggplot2.tidyverse.org) release.
@@ -456,7 +456,7 @@ CRAN release: 2024-09-06
 
 - New [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method
   for
-  [`performance::check_dag()`](https://rdrr.io/pkg/performance/man/check_dag.html).
+  [`performance::check_dag()`](https://easystats.github.io/performance/reference/check_dag.html).
 
 - Minor improvements to
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for methods
@@ -469,7 +469,7 @@ CRAN release: 2024-09-06
 
 - Fixed issue in
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   when package *qqplotr* is not installed.
 
 ## see 0.8.5
@@ -503,18 +503,18 @@ CRAN release: 2024-04-29
   [ggplot2](https://ggplot2.tidyverse.org) 3.5.0 release.
 
 - Small adjustment to size of point geoms for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   plots.
 
 - More arguments to change base font sizes and geom sizes are now passed
   to downstream plot-functions (i.e.,
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   passes arguments to change geom sizes to the underlying
   plot-functions).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
+  [`check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
   now supports Bayesian regression models from *brms* and *rstanarm*.
 
 ### Bug fixes
@@ -531,7 +531,7 @@ CRAN release: 2024-03-24
   for simulated residuals (implemented in the *performance* package).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   was revised and now includes more accurate Q-Q plots for non-Gaussian
   models.
 
@@ -574,7 +574,7 @@ CRAN release: 2023-11-03
 ### Minor Changes
 
 - The [`print()`](https://rdrr.io/r/base/print.html) method for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   now also evaluates the default plot type for posterior predictive
   checks.
 
@@ -583,16 +583,16 @@ CRAN release: 2023-11-03
   by setting `method = "pointwise"`.
 
 - Plot method for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   now default to a detrended QQ-plot. Previous behavior can be restored
   by setting `type = "density"`.
 
 - Plot method for
-  [`binned_residuals()`](https://rdrr.io/pkg/performance/man/binned_residuals.html)
+  [`binned_residuals()`](https://easystats.github.io/performance/reference/binned_residuals.html)
   gains a `show_smooth` argument, to show or hide the smooth line.
 
 - Plot method for
-  [`check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
+  [`check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
   gains a `x_limits` argument, to limit the x-axis-range. This can be
   useful to “zoom in” certain parts of the plot.
 
@@ -603,25 +603,25 @@ CRAN release: 2023-06-05
 ### Major Changes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   no longer produces a normal QQ plot for GLMs. Instead, it now shows a
   half-normal QQ plot of the absolute value of the standardized deviance
   residuals.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   and
-  [`performance::check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
+  [`performance::check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
   gains a `type` argument, to either create density plots, or discrete
   dots resp. interval plots for posterior predictive checks.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   gains an `n_column` argument, to define the number of columns for the
   diagnostic plots (by default, two columns).
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   sometimes failed to create the plot under certain conditions,
   e.g. when the screen or app windows was zoomed-in. If an error occurs,
   a much more informative error message is shown, providing several
@@ -644,7 +644,7 @@ CRAN release: 2023-06-05
 
 - Fixed issue with duplicated legend in the
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
-  [`performance::check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html).
+  [`performance::check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html).
 
 - Fixes issue in `plot.binned_residuals()` for models whose residuals
   were completely inside error bounds.
@@ -687,7 +687,7 @@ CRAN release: 2022-11-25
   `plot.check_predictions()` has changed from `"nrd0"` to `"nrd"`, which
   seems to produce better fitting plots for non-Gaussian models.
   Furthermore,
-  [`performance::check_predictions()`](https://rdrr.io/pkg/performance/man/check_predictions.html)
+  [`performance::check_predictions()`](https://easystats.github.io/performance/reference/check_predictions.html)
   accepts a `bw` argument (smoothing bandwidth), which is passed down to
   the [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method’s
   density-estimation.
@@ -696,7 +696,7 @@ CRAN release: 2022-11-25
 
 - Fixed issues with
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html)
+  [`check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
   for models with convergence issues.
 
 ## see 0.7.3
@@ -763,7 +763,7 @@ CRAN release: 2022-06-20
 CRAN release: 2022-03-31
 
 - Improved plotting for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html):
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html):
 
   - using more appropriate plots for binomial models
 
@@ -811,7 +811,7 @@ CRAN release: 2021-10-03
 
 ### General
 
-- [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+- [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   function now uses *patchwork* instead of *gridExtra* to arrange plots
   in a grid.
 
@@ -852,28 +852,28 @@ CRAN release: 2021-04-09
 
 - The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method
   for
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   was revised and should now be more consistent regarding titles and
   subtitles, as well as color schemes and plot order. Furthermore, the
   plot for influential observation was changed in order to better catch
   the potential influential observations.
 
 - The
-  [`check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)
+  [`check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)
   plot contains a dashed horizontal line, which makes it to assess the
   homoscedasticity assumption.
 
 - The y-axis label for
-  [`check_collinearity()`](https://rdrr.io/pkg/performance/man/check_collinearity.html)
+  [`check_collinearity()`](https://easystats.github.io/performance/reference/check_collinearity.html)
   plot clarifies that the measure being plotted is VIF. This was unclear
   when this plot was embedded in a grid of plots from
-  [`check_model()`](https://rdrr.io/pkg/performance/man/check_model.html)
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   containing multiple checks.
 
 - Plotting methods for
-  [`performance_roc()`](https://rdrr.io/pkg/performance/man/performance_roc.html)
+  [`performance_roc()`](https://easystats.github.io/performance/reference/performance_roc.html)
   and
-  [`performance_accuracy()`](https://rdrr.io/pkg/performance/man/performance_accuracy.html)
+  [`performance_accuracy()`](https://easystats.github.io/performance/reference/performance_accuracy.html)
   show correct labels now.
 
 ### Bug fixes
@@ -891,7 +891,7 @@ CRAN release: 2021-02-04
 ### Changes to functions
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   gains a `alpha`-argument, to change the alpha-level of confidence
   bands.
 
@@ -909,11 +909,11 @@ CRAN release: 2021-02-04
 ### Bug fixes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   shows more accurate QQ-plots.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   show correct confidence bands for QQ- and PP-plots (with `qqplotr`).
   Previous bands were extremely narrow!
 
@@ -989,7 +989,7 @@ CRAN release: 2020-09-13
   `"basic"`, `"smart"` or `"posthoc"`.
 
 - Fixed wrong axis labelling for ROC-curves (from
-  [`performance::performance_roc()`](https://rdrr.io/pkg/performance/man/performance_roc.html)).
+  [`performance::performance_roc()`](https://easystats.github.io/performance/reference/performance_roc.html)).
 
 ## see 0.5.2
 
@@ -1026,11 +1026,11 @@ CRAN release: 2020-06-13
   precise histogram).
 
 - Plot-function for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   gains `size` and `point_size` arguments.
 
 - Plot-function for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
   now also plots normality of random effects, when
   `check_normality(effects = "random")` was called.
 
@@ -1124,7 +1124,7 @@ CRAN release: 2020-01-15
 ### New plot-functions
 
 - Added plot-function for
-  [`performance::compare_performance()`](https://rdrr.io/pkg/performance/man/compare_performance.html).
+  [`performance::compare_performance()`](https://easystats.github.io/performance/reference/compare_performance.html).
 
 - Added plot-function for
   [`bayestestR::si()`](https://easystats.github.io/bayestestR/reference/si.html).
@@ -1201,7 +1201,7 @@ CRAN release: 2019-11-19
   only plots facets when necessary.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-  [`performance::check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html)
+  [`performance::check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
   now also plot multiple methods in one plot.
 
 - Following [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
@@ -1250,10 +1250,10 @@ CRAN release: 2019-08-01
 
 - The [`plot()`](https://rdrr.io/r/graphics/plot.default.html)-method
   for
-  [`performance::binned_residuals()`](https://rdrr.io/pkg/performance/man/binned_residuals.html)
+  [`performance::binned_residuals()`](https://easystats.github.io/performance/reference/binned_residuals.html)
   now also allows to modify size and colors of geoms (related arguments
   are in
-  [`performance::binned_residuals()`](https://rdrr.io/pkg/performance/man/binned_residuals.html)).
+  [`performance::binned_residuals()`](https://easystats.github.io/performance/reference/binned_residuals.html)).
 
 ### Bug fixes
 
@@ -1283,25 +1283,25 @@ CRAN release: 2019-06-19
 ### New plot-functions
 
 - Added plot-function for
-  [`performance::check_model()`](https://rdrr.io/pkg/performance/man/check_model.html).
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html).
 
 - Added plot-function for
-  [`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html).
+  [`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html).
 
 - Added plot-function for
-  [`performance::check_heteroscedasticity()`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html).
+  [`performance::check_heteroscedasticity()`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html).
 
 - Added plot-function for
-  [`performance::check_outliers()`](https://rdrr.io/pkg/performance/man/check_outliers.html).
+  [`performance::check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html).
 
 - Added plot-function for
-  [`performance::check_distribution()`](https://rdrr.io/pkg/performance/man/check_distribution.html).
+  [`performance::check_distribution()`](https://easystats.github.io/performance/reference/check_distribution.html).
 
 - Added plot-function for
-  [`performance::check_collinearity()`](https://rdrr.io/pkg/performance/man/check_collinearity.html).
+  [`performance::check_collinearity()`](https://easystats.github.io/performance/reference/check_collinearity.html).
 
 - Added plot-function for
-  [`performance::check_homogeneity()`](https://rdrr.io/pkg/performance/man/check_homogeneity.html).
+  [`performance::check_homogeneity()`](https://easystats.github.io/performance/reference/check_homogeneity.html).
 
 ### New geoms
 

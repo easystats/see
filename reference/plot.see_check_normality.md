@@ -2,7 +2,7 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+[`performance::check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
 function.
 
 ## Usage

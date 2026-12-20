@@ -2,9 +2,9 @@
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 the
-[`performance::check_residuals()`](https://rdrr.io/pkg/performance/man/check_residuals.html)
+[`performance::check_residuals()`](https://easystats.github.io/performance/reference/check_residuals.html)
 resp.
-[`performance::simulate_residuals()`](https://rdrr.io/pkg/performance/man/simulate_residuals.html)
+[`performance::simulate_residuals()`](https://easystats.github.io/performance/reference/simulate_residuals.html)
 function.
 
 ## Usage

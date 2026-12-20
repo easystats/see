@@ -137,7 +137,7 @@ regression model assumptions (Lüdecke et al., 2021). The *see* package
 offers tools to visualize these assumption checks, such as the normality
 of residuals. Users simply pass the fit model object to the relevant
 *performance* function
-([`check_normality()`](https://rdrr.io/pkg/performance/man/check_normality.html)
+([`check_normality()`](https://easystats.github.io/performance/reference/check_normality.html)
 in the example below). Then, this result can be passed to
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) to produce a
 *ggplot2* visualization of the check on normality of the residuals.
@@ -147,7 +147,7 @@ in the example below). Then, this result can be passed to
 [`library`](https://rdrr.io/r/base/library.html)`(`[`see`](https://easystats.github.io/see/)`)`\
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``wt`` ``~`` ``mpg``, data ``=`` ``mtcars``)`\
-`check`` ``<-`` `[`check_normality`](https://rdrr.io/pkg/performance/man/check_normality.html)`(``model``)`\
+`check`` ``<-`` `[`check_normality`](https://easystats.github.io/performance/reference/check_normality.html)`(``model``)`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``check``, type ``=`` ``"qq"``)`
 

@@ -59,7 +59,7 @@ Example where model is **not** a good fit.
 
 \
 `model`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``vs`` ``~`` ``wt`` ``+`` ``mpg``, data ``=`` ``mtcars``, family ``=`` ``"binomial"``)`\
-`result`` ``<-`` `[`binned_residuals`](https://rdrr.io/pkg/performance/man/binned_residuals.html)`(``model``)`\
+`result`` ``<-`` `[`binned_residuals`](https://easystats.github.io/performance/reference/binned_residuals.html)`(``model``)`\
 `result`\
 `#> Warning: Probably bad model fit. Only about 50% of the residuals are inside the error bounds.`\
 \
@@ -74,7 +74,7 @@ Example where model **is** a good fit.
 
 \
 `model`` ``<-`` `[`suppressWarnings`](https://rdrr.io/r/base/warning.html)`(`[`glm`](https://rdrr.io/r/stats/glm.html)`(``am`` ``~`` ``mpg`` ``+`` ``vs`` ``+`` ``cyl``, data ``=`` ``mtcars``, family ``=`` ``"binomial"``)``)`\
-`result`` ``<-`` `[`binned_residuals`](https://rdrr.io/pkg/performance/man/binned_residuals.html)`(``model``)`\
+`result`` ``<-`` `[`binned_residuals`](https://easystats.github.io/performance/reference/binned_residuals.html)`(``model``)`\
 `result`\
 `#> Ok: About 100% of the residuals are inside the error bounds.`\
 \
@@ -92,7 +92,7 @@ documentation](https://easystats.github.io/performance/reference/check_collinear
 
 \
 `m`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``wt`` ``+`` ``cyl`` ``+`` ``gear`` ``+`` ``disp``, data ``=`` ``mtcars``)`\
-`result`` ``<-`` `[`check_collinearity`](https://rdrr.io/pkg/performance/man/check_collinearity.html)`(``m``)`\
+`result`` ``<-`` `[`check_collinearity`](https://easystats.github.io/performance/reference/check_collinearity.html)`(``m``)`\
 \
 `result`\
 `#> # Check for Multicollinearity`\
@@ -132,7 +132,7 @@ collinearity.](performance_files/figure-html/unnamed-chunk-5-1.png)
 `  data ``=`` ``Salamanders`\
 `)`\
 \
-`result`` ``<-`` `[`check_collinearity`](https://rdrr.io/pkg/performance/man/check_collinearity.html)`(``model``)`\
+`result`` ``<-`` `[`check_collinearity`](https://easystats.github.io/performance/reference/check_collinearity.html)`(``model``)`\
 \
 `result`\
 `#> # Check for Multicollinearity`\
@@ -177,7 +177,7 @@ documentation](https://easystats.github.io/performance/reference/check_outliers.
 `mt2`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(``mt1``, `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``mpg ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``37``, ``40``)``, disp ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``300``, ``400``)``, hp ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``110``, ``120``)``)``)`\
 `# fit model with outliers`\
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``disp`` ``~`` ``mpg`` ``+`` ``hp``, data ``=`` ``mt2``)`\
-`result`` ``<-`` `[`check_outliers`](https://rdrr.io/pkg/performance/man/check_outliers.html)`(``model``)`\
+`result`` ``<-`` `[`check_outliers`](https://easystats.github.io/performance/reference/check_outliers.html)`(``model``)`\
 \
 `result`\
 `#> 2 outliers detected: cases 31, 34.`\
@@ -212,7 +212,7 @@ documentation](https://easystats.github.io/performance/reference/check_normality
 
 \
 `model2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``wt`` ``+`` ``cyl`` ``+`` ``gear`` ``+`` ``disp``, data ``=`` ``mtcars``)`\
-`result2`` ``<-`` `[`check_normality`](https://rdrr.io/pkg/performance/man/check_normality.html)`(``model2``)`
+`result2`` ``<-`` `[`check_normality`](https://easystats.github.io/performance/reference/check_normality.html)`(``model2``)`
 
 #### Density Plot
 
@@ -248,7 +248,7 @@ documentation](https://easystats.github.io/performance/reference/check_normality
 
 \
 `model`` ``<-`` `[`lmer`](https://rdrr.io/pkg/lme4/man/lmer.html)`(``Reaction`` ``~`` ``Days`` ``+`` ``(``Days`` ``|`` ``Subject``)``, ``sleepstudy``)`\
-`result`` ``<-`` `[`check_normality`](https://rdrr.io/pkg/performance/man/check_normality.html)`(``model``, effects ``=`` ``"random"``)`\
+`result`` ``<-`` `[`check_normality`](https://easystats.github.io/performance/reference/check_normality.html)`(``model``, effects ``=`` ``"random"``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`\
 `#> [[1]]`
 
@@ -263,7 +263,7 @@ documentation](https://easystats.github.io/performance/reference/check_heterosce
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``wt`` ``+`` ``cyl`` ``+`` ``gear`` ``+`` ``disp``, data ``=`` ``mtcars``)`\
-`result`` ``<-`` `[`check_heteroscedasticity`](https://rdrr.io/pkg/performance/man/check_heteroscedasticity.html)`(``model``)`\
+`result`` ``<-`` `[`check_heteroscedasticity`](https://easystats.github.io/performance/reference/check_heteroscedasticity.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
 ![Scatter plot of the square root of the absolute standardized residuals
@@ -278,7 +278,7 @@ documentation](https://easystats.github.io/performance/reference/check_homogenei
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``len`` ``~`` ``supp`` ``+`` ``dose``, data ``=`` ``ToothGrowth``)`\
-`result`` ``<-`` `[`check_homogeneity`](https://rdrr.io/pkg/performance/man/check_homogeneity.html)`(``model``)`\
+`result`` ``<-`` `[`check_homogeneity`](https://easystats.github.io/performance/reference/check_homogeneity.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
 ![Violin plots of the group-mean-centered values of the response for
@@ -293,7 +293,7 @@ documentation](https://easystats.github.io/performance/reference/check_predictio
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``wt`` ``+`` ``cyl`` ``+`` ``gear`` ``+`` ``disp``, data ``=`` ``mtcars``)`\
-[`check_predictions`](https://rdrr.io/pkg/performance/man/check_predictions.html)`(``model``)`
+[`check_predictions`](https://easystats.github.io/performance/reference/check_predictions.html)`(``model``)`
 
 ![Posterior predictive check with the observed mpg density as a green
 line over many thin blue lines of model-simulated
@@ -304,7 +304,7 @@ To check if the model properly captures the variation in the data, use
 
 \
 `model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``mpg`` ``~`` ``wt`` ``+`` ``cyl`` ``+`` ``gear`` ``+`` ``disp``, data ``=`` ``mtcars``)`\
-[`check_predictions`](https://rdrr.io/pkg/performance/man/check_predictions.html)`(``model``, check_range ``=`` ``TRUE``)`
+[`check_predictions`](https://easystats.github.io/performance/reference/check_predictions.html)`(``model``, check_range ``=`` ``TRUE``)`
 
 ![Two panels. The top is a posterior predictive density check of mpg.
 The bottom shows histograms of the minimum and maximum of simulated data
@@ -330,7 +330,7 @@ overdispersion.
 
 \
 `model`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``vs`` ``~`` ``wt`` ``+`` ``mpg``, data ``=`` ``mtcars``, family ``=`` ``"binomial"``)`\
-[`check_model`](https://rdrr.io/pkg/performance/man/check_model.html)`(``model``)`
+[`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``)`
 
 ![Panel of five diagnostic plots for a logistic model: posterior
 predictive check, binned residuals, influential observations,
@@ -340,7 +340,7 @@ residuals.](performance_files/figure-html/unnamed-chunk-22-1.png)
 #### Using different discrete plot type for posterior predictive checks
 
 \
-`out`` ``<-`` `[`check_model`](https://rdrr.io/pkg/performance/man/check_model.html)`(``model``)`\
+`out`` ``<-`` `[`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``)`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``out``, type ``=`` ``"discrete_both"``)`
 
 ![Panel of five diagnostic plots for a logistic model using discrete
@@ -356,7 +356,7 @@ residuals.](performance_files/figure-html/unnamed-chunk-23-1.png)
 `  family ``=`` `[`poisson`](https://rdrr.io/r/stats/family.html)`(``)``,`\
 `  data ``=`` ``Salamanders`\
 `)`\
-[`check_model`](https://rdrr.io/pkg/performance/man/check_model.html)`(``model``)`
+[`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``)`
 
 ![Panel of six diagnostic plots for a Poisson model: posterior
 predictive check, misspecified dispersion and zero-inflation,
@@ -368,7 +368,7 @@ residuals.](performance_files/figure-html/unnamed-chunk-24-1.png)
 
 \
 `model`` ``<-`` `[`lmer`](https://rdrr.io/pkg/lme4/man/lmer.html)`(``Reaction`` ``~`` ``Days`` ``+`` ``(``Days`` ``|`` ``Subject``)``, ``sleepstudy``)`\
-[`check_model`](https://rdrr.io/pkg/performance/man/check_model.html)`(``model``)`
+[`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``)`
 
 ![Panel of eight diagnostic plots for a mixed model: predictive check,
 linearity, homogeneity of variance, influential observations,
@@ -376,7 +376,7 @@ collinearity, quantile residuals, and normality of residuals and random
 effects.](performance_files/figure-html/unnamed-chunk-25-1.png)
 
 \
-[`check_model`](https://rdrr.io/pkg/performance/man/check_model.html)`(``model``, panel ``=`` ``FALSE``)`
+[`check_model`](https://easystats.github.io/performance/reference/check_model.html)`(``model``, panel ``=`` ``FALSE``)`
 
 Note that not all checks supported in `performance` will be reported in
 this unified **visual** check. For example, for linear models, one needs
@@ -384,7 +384,7 @@ to check the assumption that errors are not autocorrelated, but this
 check will not be shown in the visual check.
 
 \
-[`check_autocorrelation`](https://rdrr.io/pkg/performance/man/check_autocorrelation.html)`(`[`lm`](https://rdrr.io/r/stats/lm.html)`(``formula ``=`` ``wt`` ``~`` ``mpg``, data ``=`` ``mtcars``)``)`\
+[`check_autocorrelation`](https://easystats.github.io/performance/reference/check_autocorrelation.html)`(`[`lm`](https://rdrr.io/r/stats/lm.html)`(``formula ``=`` ``wt`` ``~`` ``mpg``, data ``=`` ``mtcars``)``)`\
 `#> Warning: Autocorrelated residuals detected (p = 0.008).`
 
 ## Compare Model Performances
@@ -392,7 +392,7 @@ check will not be shown in the visual check.
 *([related function
 documentation](https://easystats.github.io/performance/reference/model_performance.html))*
 
-[`compare_performance()`](https://rdrr.io/pkg/performance/man/compare_performance.html)
+[`compare_performance()`](https://easystats.github.io/performance/reference/compare_performance.html)
 computes indices of model performance for different models at once and
 hence allows comparison of indices across models. The
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html)-method creates
@@ -406,7 +406,7 @@ the center indicate worse fit indices.
 `lm2`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Species`` ``+`` ``Petal.Length``, data ``=`` ``iris``)`\
 `lm3`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Species`` ``*`` ``Sepal.Width``, data ``=`` ``iris``)`\
 `lm4`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Species`` ``*`` ``Sepal.Width`` ``+`` ``Petal.Length`` ``+`` ``Petal.Width``, data ``=`` ``iris``)`\
-`result`` ``<-`` `[`compare_performance`](https://rdrr.io/pkg/performance/man/compare_performance.html)`(``lm1``, ``lm2``, ``lm3``, ``lm4``)`\
+`result`` ``<-`` `[`compare_performance`](https://easystats.github.io/performance/reference/compare_performance.html)`(``lm1``, ``lm2``, ``lm3``, ``lm4``)`\
 \
 `result`\
 `#> # Comparison of Model Performance Indices`\
@@ -439,7 +439,7 @@ documentation](https://easystats.github.io/performance/reference/check_distribut
 
 \
 `model`` ``<-`` `[`lmer`](https://rdrr.io/pkg/lme4/man/lmer.html)`(``Reaction`` ``~`` ``Days`` ``+`` ``(``Days`` ``|`` ``Subject``)``, ``sleepstudy``)`\
-`result`` ``<-`` `[`check_distribution`](https://rdrr.io/pkg/performance/man/check_distribution.html)`(``model``)`\
+`result`` ``<-`` `[`check_distribution`](https://easystats.github.io/performance/reference/check_distribution.html)`(``model``)`\
 \
 `result`\
 `#> # Distribution of Model Family`\
@@ -465,7 +465,7 @@ residuals.](performance_files/figure-html/unnamed-chunk-29-1.png)
 
 \
 `vec`` ``<-`` ``bayestestR``::`[`distribution_poisson`](https://easystats.github.io/bayestestR/reference/distribution.html)`(``n ``=`` ``500``, lambda ``=`` ``2.5``)`\
-`result`` ``<-`` `[`check_distribution`](https://rdrr.io/pkg/performance/man/check_distribution.html)`(``vec``)`\
+`result`` ``<-`` `[`check_distribution`](https://easystats.github.io/performance/reference/check_distribution.html)`(``vec``)`\
 \
 `result`\
 `#> # Predicted Distribution of Vector`\
@@ -487,7 +487,7 @@ values.](performance_files/figure-html/unnamed-chunk-30-1.png)
 documentation](https://easystats.github.io/performance/reference/check_dag.html))*
 
 \
-`dag`` ``<-`` `[`check_dag`](https://rdrr.io/pkg/performance/man/check_dag.html)`(`\
+`dag`` ``<-`` `[`check_dag`](https://easystats.github.io/performance/reference/check_dag.html)`(`\
 `  ``y`` ``~`` ``x`` ``+`` ``b`` ``+`` ``c``,`\
 `  ``x`` ``~`` ``b``,`\
 `  outcome ``=`` ``"y"``,`\
@@ -537,7 +537,7 @@ documentation](https://easystats.github.io/performance/reference/performance_roc
 `train_data`` ``<-`` ``iris``[``-``folds``, ``]`\
 \
 `model`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``y`` ``~`` ``Sepal.Length`` ``+`` ``Sepal.Width``, data ``=`` ``train_data``, family ``=`` ``"binomial"``)`\
-`result`` ``<-`` `[`performance_roc`](https://rdrr.io/pkg/performance/man/performance_roc.html)`(``model``, new_data ``=`` ``test_data``)`\
+`result`` ``<-`` `[`performance_roc`](https://easystats.github.io/performance/reference/performance_roc.html)`(``model``, new_data ``=`` ``test_data``)`\
 \
 `result`\
 `#> AUC: 37.66%`\
@@ -559,7 +559,7 @@ You can also compare ROC curves for different models.
 `m2`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``vs`` ``~`` ``wt`` ``+`` ``am`` ``+`` ``mpg``, data ``=`` ``mtcars``, family ``=`` ``"binomial"``)`\
 \
 `# comparing their performances using the AUC curve`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`performance_roc`](https://rdrr.io/pkg/performance/man/performance_roc.html)`(``m1``, ``m2``)``)`
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(`[`performance_roc`](https://easystats.github.io/performance/reference/performance_roc.html)`(``m1``, ``m2``)``)`
 
 ![ROC curves of two logistic models in different colors, with
 sensitivity on the vertical axis, 1 minus specificity on the horizontal
