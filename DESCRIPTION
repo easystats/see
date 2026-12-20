@@ -118,6 +118,7 @@ Suggests:
     rlang,
     rmarkdown,
     rstanarm,
+    rtdists,
     scales (>= 1.4.0),
     splines,
     testthat (>= 3.3.0),
