@@ -1,5 +1,206 @@
 # Changelog
 
+## see 0.16.0
+
+CRAN release: 2026-12-21
+
+### Changes
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  draws Pareto k values in the outlier panel when the
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  result holds `check_outliers(method = "pareto")` output and no Cook’s
+  distance data, as for *brms* models that cannot be converted to
+  frequentist models (performance#461).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`check_outliers()`](https://easystats.github.io/performance/reference/check_outliers.html)
+  adds alternative text that reports how many observations are flagged
+  and by which methods
+  ([\#127](https://github.com/easystats/see/issues/127)).
+
+- SEM plots draw means and intercepts as paths from a triangle labelled
+  `1` ([\#113](https://github.com/easystats/see/issues/113)).
+
+- Collinearity plots include alternative text that summarizes how many
+  terms fall in each VIF band
+  ([\#127](https://github.com/easystats/see/issues/127)).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  now prints a message when a row or column of panels gets less than one
+  inch of plot area on the graphics device. This happens, for example,
+  in the default 7 x 5 inch figures of Quarto and R Markdown HTML
+  documents. The message gives the figure size at which the panels fit
+  (easystats/performance#638).
+
+- New
+  [`geom_raincloud()`](https://easystats.github.io/see/reference/geom_raincloud.md)
+  draws a raincloud plot. For each group, it draws a half violin, the
+  median with 66% and 95% quantile intervals, and the raw observations
+  as jittered points on the other side. Its `shade` argument shades
+  quantile intervals behind the points, for example
+  `shade = c(0.5, 0.8, 0.95)`. It needs the *ggdist* package
+  ([\#135](https://github.com/easystats/see/issues/135)).
+
+- New
+  [`geom_lightbeam()`](https://easystats.github.io/see/reference/geom_lightbeam.md)
+  to draw the beams of lighthouse plots.
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`modelbased::estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.html)
+  now uses it ([\#135](https://github.com/easystats/see/issues/135)).
+
+- Improved computation speed of `plot.check_predictions()` for discrete
+  count data with a large number of iterations.
+
+### Bug fixes
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`bayestestR::point_estimate()`](https://easystats.github.io/bayestestR/reference/point_estimate.html)
+  separates the estimation labels vertically so nearby estimates remain
+  readable ([\#41](https://github.com/easystats/see/issues/41)). The new
+  argument `spacing_text` sets the vertical distance between the labels
+  as a fraction of the density maximum.
+
+- [`palette_okabeito()`](https://easystats.github.io/see/reference/palette_okabeito.md)
+  and
+  [`palette_oi()`](https://easystats.github.io/see/reference/palette_okabeito.md)
+  no longer warn about an unknown palette when called with the default
+  `palette`. The default is now `"full"`. The documented palette
+  `"black_first_original"` now exists as well; before, only
+  `"black_original"` worked.
+
+- Q-Q plots for untransformed simulated residuals now use the
+  theoretical uniform reference line. Detrended points and confidence
+  bands use the same reference (easystats/performance#807).
+
+- `plot.check_predictions()` no longer plots observed data points with
+  zero counts when `type` is set to a discrete option
+  (`"discrete_dots"`, `"discrete_intervals"`, or `"discrete_both"`),
+  preventing misleading visual overlaps with extreme predicted values.
+  Furthermore, rare predicted counts whose median and confidence
+  interval are zero are now visually distinguished using smaller,
+  semi-transparent points.
+
+- `plot.check_predictions()` no longer overrides the `type` option
+  (`"discrete_dots"`, `"discrete_intervals"`, or `"discrete_both"`).
+
+- [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  plots now use the `base_size`, `size_title` and `size_axis_title`
+  arguments of
+  [`performance::check_model()`](https://easystats.github.io/performance/reference/check_model.html).
+  Before, these arguments were ignored and the default plots used a base
+  font size of 11 instead of 10. A theme given in `theme` still takes
+  precedence.
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`modelbased::estimate_contrasts()`](https://easystats.github.io/modelbased/reference/estimate_contrasts.html)
+  with `backend = "emmeans"` now draws the lighthouses for levels that
+  look like numbers, such as those of `factor(cyl)`, and for joint
+  contrasts. Before, it drew none of them and warned that the estimated
+  means have no row for their levels.
+
+- Collinearity plots label dimension-adjusted GVIFs supplied by
+  *performance* as `GVIF^(1/df)` with a superscript exponent, including
+  in
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  panels. The 5/10 bands and plots containing only one-coefficient terms
+  are unchanged.
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) now finds a
+  model or data that exists only in the function that calls
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), for example
+  `m` in `plot(p_direction(m))`. This works for
+  [`p_direction()`](https://easystats.github.io/bayestestR/reference/p_direction.html),
+  [`p_significance()`](https://easystats.github.io/bayestestR/reference/p_significance.html),
+  [`rope()`](https://easystats.github.io/bayestestR/reference/rope.html),
+  [`hdi()`](https://easystats.github.io/bayestestR/reference/hdi.html),
+  [`point_estimate()`](https://easystats.github.io/bayestestR/reference/point_estimate.html)
+  and
+  [`describe_distribution()`](https://easystats.github.io/datawizard/reference/describe_distribution.html).
+  If its name is the name of a plot method argument, such as `x` or
+  `data`, [`plot()`](https://rdrr.io/r/graphics/plot.default.html) does
+  not find it. This is also true for a name that the lookup uses, such
+  as `obj_name` ([\#311](https://github.com/easystats/see/issues/311)).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`p_direction()`](https://easystats.github.io/bayestestR/reference/p_direction.html),
+  [`p_significance()`](https://easystats.github.io/bayestestR/reference/p_significance.html)
+  and
+  [`point_estimate()`](https://easystats.github.io/bayestestR/reference/point_estimate.html)
+  now uses the model given in `data`. If `data` is given and the model
+  cannot be found by its name, it no longer fails
+  ([\#311](https://github.com/easystats/see/issues/311)).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`estimate_density()`](https://easystats.github.io/bayestestR/reference/estimate_density.html)
+  and
+  [`describe_distribution()`](https://easystats.github.io/datawizard/reference/describe_distribution.html)
+  has a new `data` argument. Before,
+  `plot(estimate_density(m), data = m)` failed
+  ([\#311](https://github.com/easystats/see/issues/311)).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) now works for
+  [`describe_distribution()`](https://easystats.github.io/datawizard/reference/describe_distribution.html)
+  on a list of numeric vectors such as `list(mtcars$mpg, mtcars$cyl)`
+  ([\#213](https://github.com/easystats/see/issues/213)).
+
+- If `priors = TRUE` and a plot showed more than one parameter,
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`estimate_density()`](https://easystats.github.io/bayestestR/reference/estimate_density.html),
+  [`p_direction()`](https://easystats.github.io/bayestestR/reference/p_direction.html)
+  and
+  [`p_significance()`](https://easystats.github.io/bayestestR/reference/p_significance.html)
+  dropped rows from the prior distribution of each parameter. The prior
+  densities in these plots were wrong, and some plots warned that
+  “longer object length is not a multiple of shorter object length”. The
+  plots now use all prior rows
+  ([\#494](https://github.com/easystats/see/issues/494)).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`bayesfactor_models()`](https://easystats.github.io/bayestestR/reference/bayesfactor_models.html)
+  objects with `n_pies = "many"` and `value = "probability"` now labels
+  pie slices with their pairwise posterior probabilities
+  (`BF / (1 + BF)`) instead of overall posterior probabilities, matching
+  the actual slice proportions.
+
+- [`geom_violindot()`](https://easystats.github.io/see/reference/geom_violindot.md)
+  now works when only `y` (or only `x`) is mapped.
+
+- `position` in
+  [`geom_violindot()`](https://easystats.github.io/see/reference/geom_violindot.md)
+  now sets the position of the half violins, as in
+  [`geom_violinhalf()`](https://easystats.github.io/see/reference/geom_violinhalf.md),
+  and the dots follow its dodge. Before, it matched `position_dots` and
+  moved only the dots. `position_dots` now comes after `...`, so it must
+  be named in full.
+
+- The default gap between the dots and the half violins of
+  [`geom_violindot()`](https://easystats.github.io/see/reference/geom_violindot.md)
+  now scales with the resolution of the categorical axis. With
+  `interval = TRUE`, it is now at most a quarter of the room beside the
+  half violin in dodged cells. The limit was half. In horizontal plots,
+  the dots are no longer shifted along the value axis.
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`bayestestR::equivalence_test()`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)
+  of a data frame failed with “invalid format ‘%i’”. It now works.
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`bayestestR::equivalence_test()`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)
+  always labeled the interval as “HDI”. The facet labels and the x-axis
+  title now name the interval type that
+  [`equivalence_test()`](https://easystats.github.io/bayestestR/reference/equivalence_test.html)
+  used. For example, the default equal-tailed interval gives “95% ETI”.
+
+- If an upper confidence limit of a VIF is `NA` or `NaN`,
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`check_collinearity()`](https://easystats.github.io/performance/reference/check_collinearity.html)
+  and the collinearity panel of
+  [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
+  no longer warn about removed rows.
+
 ## see 0.15.0
 
 CRAN release: 2026-10-16
