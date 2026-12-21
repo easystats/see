@@ -142,6 +142,7 @@ test_that("check_predictions, brms-wiener", {
   skip_if_offline()
   skip_if_not_installed("httr2")
   skip_if_not_installed("rstan")
+  skip_if_not_installed("rtdists")
   skip_if_not_installed("RWiener")
 
   m <- insight::download_model("brms_wiener_1")
