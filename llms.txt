@@ -49,7 +49,6 @@ Once you have downloaded the package, you can then load it using:
 # Plotting functions for ‘easystats’ packages
 
 [![Documentation](https://img.shields.io/badge/documentation-see-orange.svg?colorB=E91E63)](https://easystats.github.io/see/)
-[![Blog](https://img.shields.io/badge/blog-easystats-orange.svg?colorB=FF9800)](https://easystats.github.io/blog/posts/)
 [![Features](https://img.shields.io/badge/features-see-orange.svg?colorB=2196F3)](https://easystats.github.io/see/reference/index.html)
 
 Below we present one or two plotting methods for each *easystats*
@@ -372,9 +371,9 @@ allow points without borders and contour.
 \
 [`plots`](https://easystats.github.io/see/reference/plots.md)`(``normal``, ``new``, n_columns ``=`` ``2``)`
 
-![Two scatter plots of Sepal.Length against Petal.Width with large
-semi-transparent points. The left uses points with borders and the right
-uses points without borders from
+![Two scatter plots of Sepal.Length against Petal.Width with large semi-
+transparent points. The left uses points with borders and the right uses
+points without borders from
 geom_point2().](reference/figures/unnamed-chunk-10-1.png)
 
 ## Half-violin Half-dot plot
