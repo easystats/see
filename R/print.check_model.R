@@ -25,7 +25,7 @@ print.see_check_model <- function(
     )
   }
 
-  suppressWarnings(suppressMessages(graphics::plot(
+  pw <- suppressWarnings(suppressMessages(graphics::plot(
     x,
     style = style,
     colors = colors,
@@ -33,6 +33,10 @@ print.see_check_model <- function(
     n_colums = n_columns,
     ...
   )))
+  # plot() returns the panels without drawing them
+  if (inherits(pw, "see_panel")) {
+    suppressWarnings(suppressMessages(print(pw)))
+  }
   # the size message is muted above, so check again
   if (isTRUE(.default_value(x, "panel", TRUE))) {
     .check_panel_size()
