@@ -2,6 +2,10 @@
 
 ## Changes
 
+- `plot()` for `check_autocorrelation()` draws the residual autocorrelogram
+  with dashed 95% reference bounds. It requires a *performance* version that
+  stores autocorrelation data (easystats/performance#274).
+
 - `plot()` for `check_model()` draws Pareto k values in the outlier panel when
   the `check_model()` result holds `check_outliers(method = "pareto")` output
   and no Cook's distance data, as for *brms* models that cannot be converted to
