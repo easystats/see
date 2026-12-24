@@ -6,7 +6,8 @@ meta_parameters <- function() {
     yi = c(-0.89, -1.59, -1.35, -1.44, -0.22, -0.79, -1.62, 0.01),
     vi = c(0.33, 0.19, 0.42, 0.02, 0.05, 0.01, 0.22, 0.004)
   )
-  m <- metafor::rma(yi, vi, data = d)
+  # embed the data in the call: model_parameters() cannot find a local `d`
+  m <- eval(bquote(metafor::rma(yi, vi, data = .(d))))
   list(params = parameters::model_parameters(m), prediction = predict(m))
 }
 
