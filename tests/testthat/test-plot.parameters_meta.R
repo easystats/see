@@ -17,8 +17,12 @@ test_that("`show_diamond` draws the overall effect as a polygon", {
   expect_true("GeomPolygon" %in% geoms)
   poly <- p$layers[[which(geoms == "GeomPolygon")]]$data
   overall <- res$params[res$params$Parameter == "Overall", ]
-  expect_identical(nrow(poly), 4L)
-  expect_equal(range(poly$x), c(overall$CI_low, overall$CI_high))
+  expect_shape(poly, nrow = 4L)
+  expect_equal(
+    range(poly$x),
+    c(overall$CI_low, overall$CI_high),
+    tolerance = 1e-8
+  )
 
   p_default <- plot(res$params)
   geoms_default <- vapply(p_default$layers, function(l) class(l$geom)[1], character(1))

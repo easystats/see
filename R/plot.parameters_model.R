@@ -940,20 +940,21 @@ plot.see_parameters_model <- function(
 .meta_diamond <- function(x, is_overall, height = 0.3) {
   o <- x[is_overall, , drop = FALSE]
   y_pos <- as.integer(factor(o$Parameter, levels = levels(factor(x$Parameter))))
-  poly <- do.call(
+  diamond <- do.call(
     rbind,
     lapply(seq_len(nrow(o)), function(i) {
       data.frame(
         id = i,
         group = "Overall",
         x = c(o$CI_high[i], o$Coefficient[i], o$CI_low[i], o$Coefficient[i]),
-        y = y_pos[i] + c(0, height, 0, -height)
+        y = y_pos[i] + c(0, height, 0, -height),
+        stringsAsFactors = FALSE
       )
     })
   )
   list(
     ggplot2::geom_polygon(
-      data = poly,
+      data = diamond,
       mapping = ggplot2::aes(x = .data$x, y = .data$y, group = .data$id, fill = .data$group),
       inherit.aes = FALSE
     ),
