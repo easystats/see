@@ -58,7 +58,7 @@ test_that("label_obs = TRUE labels the influential case 12 in all point panels",
     labels <- .labels_of(p[[panel]])
     expect_identical(as.integer(labels$label[1]), 12L, info = panel)
   }
-  expect_identical(nrow(.labels_of(p$NCV)), 1L)
+  expect_shape(.labels_of(p$NCV), nrow = 1L)
 
   # labels sit on the plotted points
   for (panel in c("NCV", "HOMOGENEITY")) {
@@ -136,7 +136,7 @@ test_that("label_obs skips the QQ panel of simulated residuals", {
   skip_if_not(inherits(x$QQ, "performance_simres"))
   p <- plot(x, label_obs = 2)
   expect_null(.labels_of(p$QQ))
-  expect_identical(nrow(.labels_of(p$OUTLIERS)), 2L)
+  expect_shape(.labels_of(p$OUTLIERS), nrow = 2L)
 })
 
 
