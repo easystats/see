@@ -12,7 +12,7 @@ test_that("`plot.see_check_distribution()` snapshot", {
   skip_if_not_installed("vdiffr")
   skip_if_not_installed("randomForest")
 
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   set.seed(123)
   result <- performance::check_distribution(m)
 
