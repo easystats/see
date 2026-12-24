@@ -56,6 +56,15 @@ sudden increases in distance; see details).
 data point.
 \item \code{"count"} for a "histogram"-style plot of outlier, where bins represent
 the outliers' distance values.
+\item \code{"violin"} for univariate methods (\code{"zscore"}, \code{"zscore_robust"},
+\code{"iqr"}, \code{"ci"}, \code{"eti"}, \code{"hdi"}, \code{"bci"}). Draws a half violin and the
+observations as dots for each variable, with outliers highlighted and
+labelled by their ID (if \code{ID} was used in \code{check_outliers()}) or row
+number. For data grouped with \code{datawizard::data_group()} or
+\code{dplyr::group_by()}, the plot shows one half violin per group. Dashed and
+dotted lines show the lower and upper bounds of each method on the scale of
+the data, computed per variable and group. The legend names each method
+and its threshold.
 }
 
 \code{type = "dots"} is only used for outlier plots of fitted models; for
@@ -109,6 +118,10 @@ plot(check_outliers(model))
 plot(check_outliers(mt2$mpg, method = "zscore"), type = "bars")
 \dontshow{if (require("ggrepel")) withAutoprint(\{ # examplesIf}
 plot(check_outliers(mt2[-3], method = "mahalanobis", ID = "ID"))
+\dontshow{\}) # examplesIf}
+\dontshow{if (require("ggrepel")) withAutoprint(\{ # examplesIf}
+violin_data <- mt2[c("mpg", "disp", "ID")]
+plot(check_outliers(violin_data, method = "zscore_robust", ID = "ID"), type = "violin")
 \dontshow{\}) # examplesIf}
 }
 \references{
