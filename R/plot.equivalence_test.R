@@ -67,56 +67,22 @@ plot.see_equivalence_test <- function(
 
   .rope <- c(x$ROPE_low[1], x$ROPE_high[1])
 
-  # split for multiple CIs
-  tests <- split(x, x$CI)
+  if (inherits(model, "emmGrid")) {
+    draws <- as.data.frame(as.matrix(emmeans::as.mcmc.emmGrid(
+      model,
+      names = FALSE
+    )))
+  } else if (inherits(x, "equivalence_test_simulate_model")) {
+    draws <- as.data.frame(
+      attr(x, "data"),
+      stringsAsFactors = FALSE,
+      optional = FALSE
+    )
+  } else {
+    draws <- as.data.frame(model, stringsAsFactors = FALSE, optional = FALSE)
+  }
 
-  result <- lapply(tests, function(i) {
-    if (inherits(model, "emmGrid")) {
-      tmp <- as.data.frame(as.matrix(emmeans::as.mcmc.emmGrid(
-        model,
-        names = FALSE
-      )))[, i$Parameter, drop = FALSE]
-    } else if (inherits(x, "equivalence_test_simulate_model")) {
-      tmp <- as.data.frame(
-        attr(x, "data"),
-        stringsAsFactors = FALSE,
-        optional = FALSE
-      )[, i$Parameter, drop = FALSE]
-    } else {
-      tmp <- as.data.frame(model, stringsAsFactors = FALSE, optional = FALSE)[,
-        i$Parameter,
-        drop = FALSE
-      ]
-    }
-
-    tmp2 <- lapply(seq_len(nrow(i)), function(j) {
-      p <- i$Parameter[j]
-      tmp[[p]][tmp[[p]] < i$CI_low[j]] <- NA
-      tmp[[p]][tmp[[p]] > i$CI_high[j]] <- NA
-      tmp[[p]]
-    })
-
-    cnames <- colnames(tmp)
-    tmp <- as.data.frame(tmp2)
-    colnames(tmp) <- cnames
-
-    tmp <- .reshape_to_long(tmp, names_to = "predictor", values_to = "estimate")
-    # tmp$predictor <- as.factor(tmp$predictor)
-
-    tmp$grp <- NA
-    for (j in seq_len(nrow(i))) {
-      tmp$grp[tmp$predictor == i$Parameter[j]] <- i$ROPE_Equivalence[j]
-    }
-
-    tmp$predictor <- factor(tmp$predictor)
-    tmp$predictor <- factor(tmp$predictor, levels = rev(levels(tmp$predictor)))
-
-    tmp$HDI <- sprintf("%g%% %s", 100 * i$CI[1], ci_method$short)
-
-    tmp
-  })
-
-  tmp <- do.call(rbind, result)
+  tmp <- .equivalence_density_data(x, draws, ci_method$short)
   colnames(cp)[1] <- "predictor"
   tmp <- merge(tmp, cp, by = "predictor")
   tmp$predictor <- factor(tmp$predictor, levels = rev(unique(tmp$predictor)))
@@ -202,6 +168,8 @@ plot.see_equivalence_test <- function(
       na.rm = TRUE
     ) +
     ggridges::geom_density_ridges2(
+      aes(height = .data$height),
+      stat = "identity",
       rel_min_height = 0.01,
       scale = 2,
       alpha = 0.5,
@@ -272,39 +240,7 @@ plot.see_equivalence_test_df <- function(
   .rope <- c(x$ROPE_low[1], x$ROPE_high[1])
   ci_method <- .equivalence_ci_method(x)
 
-  # split for multiple CIs
-  tests <- split(x, x$CI)
-
-  result <- lapply(tests, function(i) {
-    tmp <- data[, i$Parameter, drop = FALSE]
-
-    tmp2 <- lapply(seq_len(nrow(i)), function(j) {
-      p <- i$Parameter[j]
-      tmp[[p]][tmp[[p]] < i$CI_low[j]] <- NA
-      tmp[[p]][tmp[[p]] > i$CI_high[j]] <- NA
-      tmp[[p]]
-    })
-
-    cnames <- colnames(tmp)
-    tmp <- as.data.frame(tmp2)
-    colnames(tmp) <- cnames
-
-    tmp <- .reshape_to_long(tmp, names_to = "predictor", values_to = "estimate")
-
-    tmp$grp <- NA
-    for (j in seq_len(nrow(i))) {
-      tmp$grp[tmp$predictor == i$Parameter[j]] <- i$ROPE_Equivalence[j]
-    }
-
-    tmp$predictor <- factor(tmp$predictor)
-    tmp$predictor <- factor(tmp$predictor, levels = rev(levels(tmp$predictor)))
-
-    tmp$HDI <- sprintf("%g%% %s", 100 * i$CI[1], ci_method$short)
-
-    tmp
-  })
-
-  tmp <- do.call(rbind, result)
+  tmp <- .equivalence_density_data(x, data, ci_method$short)
   tmp$predictor <- factor(tmp$predictor, levels = rev(unique(tmp$predictor)))
 
   # get labels
@@ -382,6 +318,8 @@ plot.see_equivalence_test_df <- function(
       na.rm = TRUE
     ) +
     ggridges::geom_density_ridges2(
+      aes(height = .data$height),
+      stat = "identity",
       rel_min_height = 0.01,
       scale = 2,
       alpha = 0.5,
@@ -397,6 +335,47 @@ plot.see_equivalence_test_df <- function(
   }
 
   p
+}
+
+
+.equivalence_density_data <- function(x, draws, ci_label) {
+  parameters <- as.character(x$Parameter)
+
+  # Estimate each density once using all finite posterior draws.
+  densities <- lapply(draws[unique(parameters)], function(samples) {
+    samples <- samples[is.finite(samples)]
+    if (length(samples) < 3L) {
+      return(NULL)
+    }
+    stats::density(samples)
+  })
+
+  intervals <- unlist(split(seq_len(nrow(x)), x$CI), use.names = FALSE)
+  ridges <- lapply(intervals, function(i) {
+    fit <- densities[[parameters[i]]]
+    estimate <- height <- NA_real_
+
+    if (!is.null(fit)) {
+      lower <- max(x$CI_low[i], min(fit$x))
+      upper <- min(x$CI_high[i], max(fit$x))
+      if (!anyNA(c(lower, upper)) && lower <= upper) {
+        inside <- fit$x > lower & fit$x < upper
+        estimate <- unique(c(lower, fit$x[inside], upper))
+        height <- stats::approx(fit$x, fit$y, xout = estimate)$y
+      }
+    }
+
+    data.frame(
+      predictor = parameters[i],
+      estimate = estimate,
+      height = height,
+      grp = x$ROPE_Equivalence[i],
+      HDI = sprintf("%g%% %s", 100 * x$CI[i], ci_label),
+      stringsAsFactors = FALSE
+    )
+  })
+
+  do.call(rbind, ridges)
 }
 
 
