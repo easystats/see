@@ -49,8 +49,10 @@ plot.see_effectsize_table <- function(x, ...) {
 
 
 #' @rdname plot.see_equivalence_test
+#' @param show_shapes Logical, if `TRUE`, effect size equivalence plots use
+#'   different point shapes for each decision, which helps in grayscale.
 #' @export
-plot.see_equivalence_test_effectsize <- function(x, ...) {
+plot.see_equivalence_test_effectsize <- function(x, ..., show_shapes = FALSE) {
   if (!"Parameter" %in% colnames(x)) {
     x$Parameter <- seq_len(nrow(x))
   }
@@ -58,9 +60,9 @@ plot.see_equivalence_test_effectsize <- function(x, ...) {
   x$Parameter <- factor(x$Parameter, levels = rev(unique(x$Parameter)))
 
   if (attr(x, "rule", exact = TRUE) == "cet") {
-    title <- "Conditional Test for Practical Equivalence"
+    plot_title <- "Conditional Test for Practical Equivalence"
   } else {
-    title <- "Test for Practical Equivalence"
+    plot_title <- "Test for Practical Equivalence"
   }
 
   if (attr(x, "rule", exact = TRUE) == "bayes") {
@@ -75,13 +77,26 @@ plot.see_equivalence_test_effectsize <- function(x, ...) {
 
   x$.es <- x[, es_name]
 
+  if (show_shapes) {
+    point_layers <- list(
+      geom_point(aes(x = .data$.es, shape = .data$ROPE_Equivalence), size = 2),
+      scale_shape_manual(
+        name = "H0",
+        values = c(Accepted = 16, Rejected = 17, Undecided = 15),
+        na.value = 1
+      )
+    )
+  } else {
+    point_layers <- geom_point(aes(x = .data$.es), size = 2)
+  }
+
   ggplot(x, aes(y = .data$Parameter, color = .data$ROPE_Equivalence)) +
     geom_errorbar(
       aes(xmin = .data$CI_low, xmax = .data$CI_high),
       orientation = "y",
       width = 0
     ) +
-    geom_point(aes(x = .data$.es), size = 2) +
+    point_layers +
     geom_vline(xintercept = 0) +
     geom_vline(xintercept = unique(attr(x, "rope")), linetype = "dashed") +
     scale_color_manual(
@@ -94,7 +109,7 @@ plot.see_equivalence_test_effectsize <- function(x, ...) {
     labs(
       x = es_lab,
       color = "H0",
-      title = title,
+      title = plot_title,
       subtitle = subtitle
     ) +
     theme_modern()

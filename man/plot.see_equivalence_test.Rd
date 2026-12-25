@@ -7,7 +7,7 @@
 \alias{plot.see_equivalence_test_lm}
 \title{Plot method for (conditional) equivalence testing}
 \usage{
-\method{plot}{see_equivalence_test_effectsize}(x, ...)
+\method{plot}{see_equivalence_test_effectsize}(x, ..., show_shapes = FALSE)
 
 \method{plot}{see_equivalence_test}(
   x,
@@ -32,6 +32,9 @@
 \item{x}{An object.}
 
 \item{...}{Arguments passed to or from other methods.}
+
+\item{show_shapes}{Logical, if \code{TRUE}, effect size equivalence plots use
+different point shapes for each decision, which helps in grayscale.}
 
 \item{color_rope}{Character specifying color of ROPE ribbon.}
 
