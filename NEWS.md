@@ -11,6 +11,12 @@
   and no Cook's distance data, as for *brms* models that cannot be converted to
   frequentist models (performance#461).
 
+- `plot()` for meta-analysis `model_parameters()` has the new arguments
+  `show_diamond` and `show_prediction_interval`. `show_diamond = TRUE` draws the
+  overall effect as a diamond that spans its confidence interval. With
+  `show_prediction_interval = TRUE`, a dashed line shows the prediction interval
+  from the columns `PI_low` and `PI_high` (#272).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
