@@ -25,14 +25,12 @@ plot.see_effectsize_table <- function(x, ...) {
 
   x$.es <- x[, es_name]
 
-  if (all(c("CI_low", "CI_high") %in% colnames(x))) {
-    CIs <- geom_errorbar(
+  CIs <- if (all(c("CI_low", "CI_high") %in% colnames(x))) {
+    geom_errorbar(
       aes(xmin = .data$CI_low, xmax = .data$CI_high),
       orientation = "y",
       width = 0
     )
-  } else {
-    NULL
   }
 
   ggplot(x, aes(y = .data$Parameter, color = .data$.es > 0)) +
@@ -58,9 +56,9 @@ plot.see_equivalence_test_effectsize <- function(x, ...) {
   x$Parameter <- factor(x$Parameter, levels = rev(unique(x$Parameter)))
 
   if (attr(x, "rule", exact = TRUE) == "cet") {
-    title <- "Conditional Test for Practical Equivalence"
+    plot_title <- "Conditional Test for Practical Equivalence"
   } else {
-    title <- "Test for Practical Equivalence"
+    plot_title <- "Test for Practical Equivalence"
   }
 
   if (attr(x, "rule", exact = TRUE) == "bayes") {
@@ -94,7 +92,7 @@ plot.see_equivalence_test_effectsize <- function(x, ...) {
     labs(
       x = es_lab,
       color = "H0",
-      title = title,
+      title = plot_title,
       subtitle = subtitle
     ) +
     theme_modern()
