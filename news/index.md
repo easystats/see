@@ -7,6 +7,12 @@ CRAN release: 2026-12-21
 ### Changes
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  [`bayestestR::hdi()`](https://easystats.github.io/bayestestR/reference/hdi.html)
+  shows the gaps between the regions if there are several intervals for
+  the same level, as for multimodal distributions
+  (easystats/bayestestR#719).
+
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
   [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
   draws Pareto k values in the outlier panel when the
   [`check_model()`](https://easystats.github.io/performance/reference/check_model.html)
