@@ -11,6 +11,11 @@
   and no Cook's distance data, as for *brms* models that cannot be converted to
   frequentist models (performance#461).
 
+- New `scatmat()` draws a scatterplot matrix, similar to `GGally::ggscatmat()`.
+  The diagonal shows densities, the lower triangle shows scatterplots, and the
+  upper triangle shows correlation coefficients. The `group` argument colours
+  points, densities, and coefficients by group (#470).
+
 - `plot()` for `check_outliers()` adds alternative text that reports how many
   observations are flagged and by which methods (#127).
 
