@@ -47,8 +47,8 @@
 <text x='29.70' y='282.00' text-anchor='end' style='font-size: 12.10px; font-family: sans;' textLength='24.22px' lengthAdjust='spacingAndGlyphs'>gear</text>
 <text x='29.70' y='132.42' text-anchor='end' style='font-size: 12.10px; font-family: sans;' textLength='14.80px' lengthAdjust='spacingAndGlyphs'>cyl</text>
 <polyline points='40.66,517.17 714.52,517.17 ' style='stroke-width: 1.07; stroke-linecap: square;' />
-<text x='179.43' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='10.76px' lengthAdjust='spacingAndGlyphs'>-2</text>
-<text x='349.58' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='10.76px' lengthAdjust='spacingAndGlyphs'>-1</text>
+<text x='179.43' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='13.80px' lengthAdjust='spacingAndGlyphs'>−2</text>
+<text x='349.58' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='13.80px' lengthAdjust='spacingAndGlyphs'>−1</text>
 <text x='519.73' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='6.73px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='689.88' y='536.46' text-anchor='middle' style='font-size: 12.10px; font-family: sans;' textLength='6.73px' lengthAdjust='spacingAndGlyphs'>1</text>
 <text x='377.59' y='567.78' text-anchor='middle' style='font-size: 13.20px; font-family: sans;' textLength='62.37px' lengthAdjust='spacingAndGlyphs'>Coefficient</text>
