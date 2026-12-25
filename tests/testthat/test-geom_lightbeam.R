@@ -11,13 +11,7 @@ drawn_beams <- function(p, layer = 1) {
 
 beam_aes <- ggplot2::aes(x = x, y = y, xend = xend, ymin = ymin, ymax = ymax)
 
-beams <- data.frame(
-  x = factor(c("a", "a", "b"), levels = c("a", "b", "c")),
-  y = c(1, 1, 2),
-  xend = factor(c("b", "c", "c"), levels = c("a", "b", "c")),
-  ymin = c(0, 4, 1),
-  ymax = c(3, 2, 5)
-)
+beams <- data_beams()
 
 
 test_that("geom_lightbeam() draws one triangle per row", {

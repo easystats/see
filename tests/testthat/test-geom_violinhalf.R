@@ -1,11 +1,5 @@
 skip_if_not_installed("ggdist", "3.3.3")
 
-iris_long <- data.frame(
-  Species = rep(iris$Species, times = 4),
-  variable = rep(names(iris)[1:4], each = nrow(iris)),
-  values = unlist(iris[1:4], use.names = FALSE)
-)
-
 # group sizes 50, 10, 50
 iris_unbalanced <- iris[c(1:50, 51:60, 101:150), ]
 
@@ -306,7 +300,7 @@ test_that("geom_violinhalf() keeps show.legend and inherit.aes in place", {
 
 test_that("geom_violinhalf() scales the half-width by the axis resolution", {
   set.seed(1)
-  d <- data.frame(x = rep(c(10, 20, 30), each = 20), y = stats::rnorm(60))
+  d <- data_spaced_x()
   p <- ggplot2::ggplot(d, ggplot2::aes(x, y, group = x)) + geom_violinhalf()
   ld <- ggplot2::layer_data(p)
   expect_equal(

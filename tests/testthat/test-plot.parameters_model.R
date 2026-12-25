@@ -1,7 +1,7 @@
 skip_if_not_installed("vdiffr")
 
 test_that("`plot.see_parameters_model()` works", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   result <- parameters::model_parameters(m)
   expect_s3_class(plot(result), "gg")
 
@@ -17,7 +17,7 @@ test_that("`plot.see_parameters_model()` works", {
 
 
 test_that("`plot.see_parameters_model()` sort parameter works for fixed effects", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   result <- parameters::model_parameters(m)
   # Test sort = TRUE (should be same as ascending)
   p1 <- plot(result, sort = TRUE)

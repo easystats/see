@@ -34,8 +34,7 @@ test_that("`plot.see_p_significance works for two thresholds", {
 test_that("`plot.see_p_significance works {parameters}}", {
   skip_if_not_installed("ggridges")
 
-  data(qol_cancer, package = "parameters")
-  model <- lm(QoL ~ time + age + education, data = qol_cancer)
+  model <- lm_qol()
   set.seed(123)
   out <- parameters::p_significance(model)
   vdiffr::expect_doppelganger(
@@ -60,13 +59,7 @@ test_that("plot p_significance, glmmTMB", {
   skip_if_not_installed("glmmTMB")
   skip_if_not_installed("ggridges")
 
-  data(Salamanders, package = "glmmTMB")
-  m1 <- glmmTMB::glmmTMB(
-    count ~ mined + cover + (1 | site),
-    zi = ~mined,
-    family = poisson,
-    data = Salamanders
-  )
+  m1 <- glmm_salamanders()
   set.seed(123)
   out <- parameters::p_significance(m1)
   vdiffr::expect_doppelganger(

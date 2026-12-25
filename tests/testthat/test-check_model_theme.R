@@ -41,7 +41,7 @@ expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
 # hardcoded arguments (plot.title.space, axis.title.space, etc.) that don't
 # exist in standard ggplot2 themes.
 test_that("performance::check_model accepts standard ggplot2 themes as functions", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # Test with theme_dark passed as function (not string)
   # Explicit namespace call for clarity and to avoid conflicts
@@ -76,7 +76,7 @@ test_that("performance::check_model accepts standard ggplot2 themes as functions
 # PROBLEM: String parsing doesn't work reliably, and when it does parse,
 # it still hits the "unused arguments" error from hardcoded parameters.
 test_that("performance::check_model accepts theme as string (backward compatibility)", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # String reference should work
   p1 <- performance::check_model(m, theme = "ggplot2::theme_dark")
@@ -118,7 +118,7 @@ test_that("performance::check_model accepts custom theme functions from user env
       )
   }
 
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # Custom theme function should work when passed directly
   p1 <- performance::check_model(m, theme = my_custom_theme())
@@ -134,7 +134,7 @@ test_that("performance::check_model accepts custom theme functions from user env
 # PROBLEM: The theme attribute is stored by performance::check_model() but may not be
 # properly read by see package's plot method.
 test_that("theme attribute is stored and used correctly", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # Test with function
   p1 <- performance::check_model(m, theme = ggplot2::theme_dark())
@@ -169,7 +169,7 @@ test_that("theme attribute is stored and used correctly", {
 # Tests that performance::check_model works correctly when no theme argument is provided,
 # ensuring it falls back to the default theme.
 test_that("performance::check_model works without theme argument (default behavior)", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # Should work with default theme
   p <- performance::check_model(m)
@@ -189,7 +189,7 @@ test_that("performance::check_model works without theme argument (default behavi
 # This tests that the plot method's theme parameter can override the theme
 # set during performance::check_model() call.
 test_that("plot theme argument overrides performance::check_model theme", {
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
 
   # Create with one theme
   p <- performance::check_model(m, theme = ggplot2::theme_dark())
