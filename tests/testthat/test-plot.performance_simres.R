@@ -45,6 +45,7 @@ test_that("`plot.see_performance_simres()` snapshot", {
   skip_on_cran()
   skip_if_not_installed("vdiffr")
   skip_if_not_installed("qqplotr")
+  skip_if_not_installed("DHARMa", minimum_version = "0.6.0")
 
   model <- stats::lm(mpg ~ wt, data = mtcars)
   set.seed(123)
