@@ -17,7 +17,7 @@ expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
 
 test_that("plot.see_check_model() renders correctly", {
   skip_if_not_installed("performance")
-  skip_if_not_installed("DHARMa")
+  skip_if_not_installed("DHARMa", minimum_version = "0.6.0")
   skip_if_not_installed("glmmTMB")
 
   set.seed(123)
