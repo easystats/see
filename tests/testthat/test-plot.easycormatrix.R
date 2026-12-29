@@ -14,6 +14,7 @@ test_that("`plot.see_easycormatrix()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.easycormatrix",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })

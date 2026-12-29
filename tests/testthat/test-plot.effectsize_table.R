@@ -5,6 +5,7 @@ test_that("`plot.see_effectsize_table()` works", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "aov - eta_squared - dot plot",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

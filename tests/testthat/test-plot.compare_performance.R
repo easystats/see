@@ -18,6 +18,7 @@ test_that("`plot.see_compare_performance()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.compare_performance",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

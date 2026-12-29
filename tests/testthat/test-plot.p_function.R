@@ -6,6 +6,7 @@ test_that("`plot.see_p_function()` works", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     title = "plot.p_function",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

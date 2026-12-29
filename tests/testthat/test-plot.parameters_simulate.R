@@ -16,6 +16,7 @@ test_that("`plot.see_parameters_simulate()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.parameters_simulate",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })

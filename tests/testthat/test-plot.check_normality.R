@@ -19,28 +19,33 @@ test_that("`plot.see_check_normality()` works", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "check_normality works - lm - density",
-    fig = plot(result1)
+    fig = plot(result1),
+    variant = snapshot_variant()
   )
 
   vdiffr::expect_doppelganger(
     title = "check_normality works - lm - qq",
-    fig = plot(result2, type = "qq")
+    fig = plot(result2, type = "qq"),
+    variant = snapshot_variant()
   )
 
   vdiffr::expect_doppelganger(
     title = "check_normality works - lm - pp",
-    fig = plot(result3, type = "pp")
+    fig = plot(result3, type = "pp"),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "check_normality works - lmer - random",
-    fig = plot(result4)
+    fig = plot(result4),
+    variant = snapshot_variant()
   )
 
   vdiffr::expect_doppelganger(
     title = "check_normality works - lmer - fixed",
-    fig = plot(result5)
+    fig = plot(result5),
+    variant = snapshot_variant()
   )
 })
 
@@ -66,14 +71,17 @@ test_that("`plot.see_check_normality()` works with FA", {
   out <- performance::check_normality(raq_fa)
   vdiffr::expect_doppelganger(
     title = "check_normality works - FA - nodetrend",
-    fig = plot(out, detrend = FALSE)
+    fig = plot(out, detrend = FALSE),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "check_normality works - FA - detrend",
-    fig = plot(out, detrend = TRUE)
+    fig = plot(out, detrend = TRUE),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "check_normality works - FA - pp",
-    fig = plot(out, type = "pp")
+    fig = plot(out, type = "pp"),
+    variant = snapshot_variant()
   )
 })

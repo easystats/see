@@ -12,7 +12,8 @@ test_that("datawizard means_by_group rendered correctly", {
         iris$Sepal.Width,
         iris$Species
       )
-    )
+    ),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -26,7 +27,8 @@ test_that("datawizard means_by_group rendered correctly", {
       title = "group means",
       ci = FALSE,
       caption = FALSE
-    )
+    ),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -38,6 +40,7 @@ test_that("datawizard means_by_group rendered correctly", {
         c("Sepal.Width", "Petal.Width"),
         "Species"
       )
-    )
+    ),
+    variant = snapshot_variant()
   )
 })
