@@ -20,6 +20,8 @@ test_that("`plot.see_hdi()` snapshot", {
   model <- insight::download_model("stanreg_lm_1")
   skip_if(is.null(model))
 
+  insight::check_if_installed("rstanarm", quietly = TRUE)
+
   set.seed(123)
   result <- bayestestR::hdi(model, ci = c(0.5, 0.95))
   set.seed(123)
