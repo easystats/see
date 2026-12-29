@@ -69,7 +69,7 @@ set.seed(123)
 m <<- suppressWarnings(stan_glm(Sepal.Length ~ Petal.Width * Species, data = iris, refresh = 0))
 result <- rope(m)
 #> Possible multicollinearity between Petal.Width:Speciesversicolor and
-#>   Petal.Width (r = 0.87), Petal.Width:Speciesvirginica and
+#>   Petal.Width (r = 0.85), Petal.Width:Speciesvirginica and
 #>   Petal.Width:Speciesversicolor (r = 0.79). This might lead to
 #>   inappropriate results. See 'Details' in '?rope'.
 #> Probable multicollinearity between Petal.Width:Speciesvirginica and
@@ -81,11 +81,11 @@ result
 #> Parameter                     | Inside ROPE
 #> -------------------------------------------
 #> (Intercept)                   |      0.00 %
-#> Petal.Width                   |      3.89 %
-#> Speciesversicolor             |      4.63 %
-#> Speciesvirginica              |      8.50 %
-#> Petal.Width:Speciesversicolor |      6.79 %
-#> Petal.Width:Speciesvirginica  |     10.74 %
+#> Petal.Width                   |      3.79 %
+#> Speciesversicolor             |      4.47 %
+#> Speciesvirginica              |      8.58 %
+#> Petal.Width:Speciesversicolor |      7.34 %
+#> Petal.Width:Speciesvirginica  |      9.82 %
 #> 
 plot(result)
 ```

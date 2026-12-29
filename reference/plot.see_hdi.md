@@ -74,11 +74,11 @@ result
 #> 
 #> Parameter                     |       95% HDI
 #> ---------------------------------------------
-#> (Intercept)                   | [ 4.48, 5.11]
-#> Petal.Width                   | [-0.25, 2.10]
-#> Speciesversicolor             | [-1.66, 0.20]
-#> Speciesvirginica              | [-0.58, 1.47]
-#> Petal.Width:Speciesversicolor | [-0.78, 1.81]
-#> Petal.Width:Speciesvirginica  | [-1.41, 1.08]
+#> (Intercept)                   | [ 4.50, 5.11]
+#> Petal.Width                   | [-0.29, 1.96]
+#> Speciesversicolor             | [-1.63, 0.24]
+#> Speciesvirginica              | [-0.53, 1.47]
+#> Petal.Width:Speciesversicolor | [-0.69, 1.87]
+#> Petal.Width:Speciesvirginica  | [-1.43, 0.97]
 plot(result)
 ```

@@ -67,11 +67,11 @@ result
 #> 
 #> Parameter                     |     BF = 1 SI | Effects |   Component
 #> ---------------------------------------------------------------------
-#> (Intercept)                   | [ 4.39, 5.18] |   fixed | conditional
-#> Petal.Width                   | [-0.16, 2.00] |   fixed | conditional
-#> Speciesversicolor             | [-1.68, 0.21] |   fixed | conditional
-#> Speciesvirginica              | [-0.59, 1.54] |   fixed | conditional
-#> Petal.Width:Speciesversicolor | [-0.61, 1.73] |   fixed | conditional
-#> Petal.Width:Speciesvirginica  | [-1.27, 0.77] |   fixed | conditional
+#> (Intercept)                   | [ 4.39, 5.17] |   fixed | conditional
+#> Petal.Width                   | [-0.13, 1.92] |   fixed | conditional
+#> Speciesversicolor             | [-1.67, 0.22] |   fixed | conditional
+#> Speciesvirginica              | [-0.57, 1.52] |   fixed | conditional
+#> Petal.Width:Speciesversicolor | [-0.58, 1.72] |   fixed | conditional
+#> Petal.Width:Speciesvirginica  | [-1.31, 0.76] |   fixed | conditional
 plot(result)
 ```

@@ -136,5 +136,5 @@ model <<- suppressWarnings(stan_glm(
 ))
 x <- equivalence_test(model, verbose = FALSE)
 plot(x)
-#> Picking joint bandwidth of 0.189
+#> Picking joint bandwidth of 0.165
 ```

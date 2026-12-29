@@ -101,10 +101,10 @@ result
 #> Parameter                     | Median
 #> --------------------------------------
 #> (Intercept)                   |   4.79
-#> Petal.Width                   |   0.86
-#> Speciesversicolor             |  -0.74
-#> Speciesvirginica              |   0.46
-#> Petal.Width:Speciesversicolor |   0.55
-#> Petal.Width:Speciesvirginica  |  -0.20
+#> Petal.Width                   |   0.89
+#> Speciesversicolor             |  -0.73
+#> Speciesvirginica              |   0.48
+#> Petal.Width:Speciesversicolor |   0.53
+#> Petal.Width:Speciesvirginica  |  -0.24
 plot(result)
 ```

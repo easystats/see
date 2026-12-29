@@ -145,11 +145,11 @@ to the frequentist p-value
 `#> Parameter                     |     pd`\
 `#> --------------------------------------`\
 `#> (Intercept)                   |   100%`\
-`#> Petal.Width                   | 92.97%`\
-`#> Speciesversicolor             | 94.08%`\
-`#> Speciesvirginica              | 80.53%`\
-`#> Petal.Width:Speciesversicolor | 79.20%`\
-`#> Petal.Width:Speciesvirginica  | 62.60%`\
+`#> Petal.Width                   | 93.42%`\
+`#> Speciesversicolor             | 93.47%`\
+`#> Speciesvirginica              | 81.03%`\
+`#> Petal.Width:Speciesversicolor | 78.75%`\
+`#> Petal.Width:Speciesvirginica  | 63.78%`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
@@ -242,10 +242,10 @@ distribution of the median sign above the threshold.
 `#> ------------------------------------`\
 `#> (Intercept)                   | 1.00`\
 `#> Petal.Width                   | 0.91`\
-`#> Speciesversicolor             | 0.92`\
-`#> Speciesvirginica              | 0.76`\
-`#> Petal.Width:Speciesversicolor | 0.76`\
-`#> Petal.Width:Speciesvirginica  | 0.57`\
+`#> Speciesversicolor             | 0.91`\
+`#> Speciesvirginica              | 0.77`\
+`#> Petal.Width:Speciesversicolor | 0.75`\
+`#> Petal.Width:Speciesvirginica  | 0.59`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
@@ -329,12 +329,12 @@ point estimate within the plot.
 `#> `\
 `#> Parameter                     | Median |  Mean |   MAP`\
 `#> ------------------------------------------------------`\
-`#> (Intercept)                   |   4.79 |  4.79 |  4.79`\
-`#> Petal.Width                   |   0.86 |  0.87 |  0.82`\
-`#> Speciesversicolor             |  -0.74 | -0.73 | -0.76`\
-`#> Speciesvirginica              |   0.46 |  0.46 |  0.55`\
-`#> Petal.Width:Speciesversicolor |   0.55 |  0.54 |  0.56`\
-`#> Petal.Width:Speciesvirginica  |  -0.20 | -0.21 | -0.17`\
+`#> (Intercept)                   |   4.79 |  4.79 |  4.77`\
+`#> Petal.Width                   |   0.89 |  0.88 |  0.96`\
+`#> Speciesversicolor             |  -0.73 | -0.72 | -0.76`\
+`#> Speciesvirginica              |   0.48 |  0.47 |  0.55`\
+`#> Petal.Width:Speciesversicolor |   0.53 |  0.53 |  0.63`\
+`#> Petal.Width:Speciesvirginica  |  -0.24 | -0.23 | -0.30`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`
 
@@ -351,12 +351,12 @@ zero.](bayestestR_files/figure-html/unnamed-chunk-14-1.png)
 `#> `\
 `#> Parameter                     |  Mean |   MAP`\
 `#> ---------------------------------------------`\
-`#> (Intercept)                   |  4.79 |  4.79`\
-`#> Petal.Width                   |  0.87 |  0.82`\
-`#> Speciesversicolor             | -0.73 | -0.76`\
-`#> Speciesvirginica              |  0.46 |  0.55`\
-`#> Petal.Width:Speciesversicolor |  0.54 |  0.56`\
-`#> Petal.Width:Speciesvirginica  | -0.21 | -0.17`\
+`#> (Intercept)                   |  4.79 |  4.77`\
+`#> Petal.Width                   |  0.88 |  0.96`\
+`#> Speciesversicolor             | -0.72 | -0.76`\
+`#> Speciesvirginica              |  0.47 |  0.55`\
+`#> Petal.Width:Speciesversicolor |  0.53 |  0.63`\
+`#> Petal.Width:Speciesvirginica  | -0.23 | -0.30`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, panel ``=`` ``FALSE``)``[[``2``]``]`
 
@@ -395,12 +395,12 @@ posterior distributions as Credible Interval (CI).
 `#> `\
 `#> Parameter                     |        50% HDI |        75% HDI |       89% HDI |       95% HDI`\
 `#> -----------------------------------------------------------------------------------------------`\
-`#> (Intercept)                   | [ 4.69,  4.91] | [ 4.62,  4.98] | [ 4.53, 5.05] | [ 4.48, 5.11]`\
-`#> Petal.Width                   | [ 0.53,  1.33] | [ 0.22,  1.58] | [-0.09, 1.82] | [-0.25, 2.10]`\
-`#> Speciesversicolor             | [-1.03, -0.40] | [-1.32, -0.25] | [-1.44, 0.04] | [-1.66, 0.20]`\
-`#> Speciesvirginica              | [ 0.08,  0.80] | [-0.19,  1.04] | [-0.37, 1.31] | [-0.58, 1.47]`\
-`#> Petal.Width:Speciesversicolor | [ 0.04,  0.93] | [-0.25,  1.30] | [-0.53, 1.59] | [-0.78, 1.81]`\
-`#> Petal.Width:Speciesvirginica  | [-0.53,  0.31] | [-0.91,  0.54] | [-1.18, 0.85] | [-1.41, 1.08]`\
+`#> (Intercept)                   | [ 4.66,  4.89] | [ 4.61,  4.97] | [ 4.54, 5.05] | [ 4.50, 5.11]`\
+`#> Petal.Width                   | [ 0.50,  1.30] | [ 0.25,  1.60] | [ 0.00, 1.85] | [-0.29, 1.96]`\
+`#> Speciesversicolor             | [-1.07, -0.45] | [-1.27, -0.19] | [-1.48, 0.03] | [-1.63, 0.24]`\
+`#> Speciesvirginica              | [ 0.13,  0.83] | [-0.09,  1.12] | [-0.42, 1.25] | [-0.53, 1.47]`\
+`#> Petal.Width:Speciesversicolor | [ 0.10,  0.98] | [-0.29,  1.21] | [-0.56, 1.54] | [-0.69, 1.87]`\
+`#> Petal.Width:Speciesvirginica  | [-0.66,  0.20] | [-0.97,  0.48] | [-1.25, 0.73] | [-1.43, 0.97]`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`` ``+`` `[`scale_fill_flat`](https://easystats.github.io/see/reference/scale_color_flat.md)`(``)`
 
@@ -445,12 +445,12 @@ support interval will be denoted by a shaded border.
 `#> `\
 `#> Parameter                     |     BF = 1 SI | Effects |   Component`\
 `#> ---------------------------------------------------------------------`\
-`#> (Intercept)                   | [ 4.39, 5.18] |   fixed | conditional`\
-`#> Petal.Width                   | [-0.16, 2.00] |   fixed | conditional`\
-`#> Speciesversicolor             | [-1.68, 0.21] |   fixed | conditional`\
-`#> Speciesvirginica              | [-0.59, 1.54] |   fixed | conditional`\
-`#> Petal.Width:Speciesversicolor | [-0.61, 1.73] |   fixed | conditional`\
-`#> Petal.Width:Speciesvirginica  | [-1.27, 0.77] |   fixed | conditional`\
+`#> (Intercept)                   | [ 4.39, 5.17] |   fixed | conditional`\
+`#> Petal.Width                   | [-0.13, 1.92] |   fixed | conditional`\
+`#> Speciesversicolor             | [-1.67, 0.22] |   fixed | conditional`\
+`#> Speciesvirginica              | [-0.57, 1.52] |   fixed | conditional`\
+`#> Petal.Width:Speciesversicolor | [-0.58, 1.72] |   fixed | conditional`\
+`#> Petal.Width:Speciesvirginica  | [-1.31, 0.76] |   fixed | conditional`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`` ``+`\
 `  `[`scale_color_metro`](https://easystats.github.io/see/reference/scale_color_metro.md)`(``palette ``=`` ``"ice"``)`` ``+`\
@@ -498,11 +498,11 @@ distributions lies inside (and outside) the ROPE.
 `#> Parameter                     | Inside ROPE`\
 `#> -------------------------------------------`\
 `#> (Intercept)                   |      0.00 %`\
-`#> Petal.Width                   |      4.11 %`\
-`#> Speciesversicolor             |      3.86 %`\
-`#> Speciesvirginica              |      8.97 %`\
-`#> Petal.Width:Speciesversicolor |      7.17 %`\
-`#> Petal.Width:Speciesvirginica  |     11.33 %`\
+`#> Petal.Width                   |      4.00 %`\
+`#> Speciesversicolor             |      4.72 %`\
+`#> Speciesvirginica              |      9.06 %`\
+`#> Petal.Width:Speciesversicolor |      7.75 %`\
+`#> Petal.Width:Speciesvirginica  |     10.36 %`\
 `#> `\
 `#> `\
 `#> ROPE for the 95% HDI:`\
@@ -510,11 +510,11 @@ distributions lies inside (and outside) the ROPE.
 `#> Parameter                     | Inside ROPE`\
 `#> -------------------------------------------`\
 `#> (Intercept)                   |      0.00 %`\
-`#> Petal.Width                   |      3.89 %`\
-`#> Speciesversicolor             |      4.63 %`\
-`#> Speciesvirginica              |      8.50 %`\
-`#> Petal.Width:Speciesversicolor |      6.79 %`\
-`#> Petal.Width:Speciesvirginica  |     10.74 %`\
+`#> Petal.Width                   |      3.79 %`\
+`#> Speciesversicolor             |      4.47 %`\
+`#> Speciesvirginica              |      8.58 %`\
+`#> Petal.Width:Speciesversicolor |      7.34 %`\
+`#> Petal.Width:Speciesvirginica  |      9.82 %`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``, rope_color ``=`` ``"red"``)`` ``+`\
 `  `[`scale_fill_brewer`](https://ggplot2.tidyverse.org/reference/scale_brewer.html)`(``palette ``=`` ``"Greens"``, direction ``=`` ``-``1``)`
@@ -621,12 +621,12 @@ null hypothesis is accepted.
 `#> `\
 `#> Parameter                     |        H0 | inside ROPE |       95% ETI`\
 `#> -----------------------------------------------------------------------`\
-`#> (Intercept)                   |  Rejected |      0.00 % |  [4.48, 5.11]`\
-`#> Petal.Width                   | Undecided |      3.89 % | [-0.30, 2.06]`\
-`#> Speciesversicolor             | Undecided |      4.63 % | [-1.66, 0.20]`\
-`#> Speciesvirginica              | Undecided |      8.50 % | [-0.56, 1.52]`\
-`#> Petal.Width:Speciesversicolor | Undecided |      6.79 % | [-0.75, 1.86]`\
-`#> Petal.Width:Speciesvirginica  | Undecided |     10.74 % | [-1.49, 1.01]`\
+`#> (Intercept)                   |  Rejected |      0.00 % |  [4.48, 5.10]`\
+`#> Petal.Width                   | Undecided |      3.79 % | [-0.26, 2.01]`\
+`#> Speciesversicolor             | Undecided |      4.47 % | [-1.64, 0.23]`\
+`#> Speciesvirginica              | Undecided |      8.58 % | [-0.54, 1.46]`\
+`#> Petal.Width:Speciesversicolor | Undecided |      7.34 % | [-0.77, 1.81]`\
+`#> Petal.Width:Speciesvirginica  | Undecided |      9.82 % | [-1.42, 0.99]`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`` ``+`\
 `  `[`theme_blackboard`](https://easystats.github.io/see/reference/theme_blackboard.md)`(``)`` ``+`\
@@ -647,22 +647,22 @@ lines.](bayestestR_files/figure-html/unnamed-chunk-22-1.png)
 `#> `\
 `#> Parameter                     |        H0 | inside ROPE |       89% ETI`\
 `#> -----------------------------------------------------------------------`\
-`#> (Intercept)                   |  Rejected |      0.00 % |  [4.53, 5.06]`\
-`#> Petal.Width                   | Undecided |      4.16 % | [-0.09, 1.83]`\
-`#> Speciesversicolor             | Undecided |      3.34 % | [-1.48, 0.01]`\
-`#> Speciesvirginica              | Undecided |      9.07 % | [-0.37, 1.30]`\
-`#> Petal.Width:Speciesversicolor | Undecided |      7.25 % | [-0.52, 1.61]`\
-`#> Petal.Width:Speciesvirginica  | Undecided |     11.46 % | [-1.22, 0.81]`\
+`#> (Intercept)                   |  Rejected |      0.00 % |  [4.54, 5.05]`\
+`#> Petal.Width                   | Undecided |      3.51 % | [-0.06, 1.81]`\
+`#> Speciesversicolor             | Undecided |      4.21 % | [-1.46, 0.05]`\
+`#> Speciesvirginica              | Undecided |      9.16 % | [-0.38, 1.29]`\
+`#> Petal.Width:Speciesversicolor | Undecided |      7.84 % | [-0.52, 1.59]`\
+`#> Petal.Width:Speciesvirginica  | Undecided |     10.48 % | [-1.23, 0.76]`\
 `#> `\
 `#> `\
 `#> Parameter                     |        H0 | inside ROPE |       95% ETI`\
 `#> -----------------------------------------------------------------------`\
-`#> (Intercept)                   |  Rejected |      0.00 % |  [4.48, 5.11]`\
-`#> Petal.Width                   | Undecided |      3.89 % | [-0.30, 2.06]`\
-`#> Speciesversicolor             | Undecided |      4.63 % | [-1.66, 0.20]`\
-`#> Speciesvirginica              | Undecided |      8.50 % | [-0.56, 1.52]`\
-`#> Petal.Width:Speciesversicolor | Undecided |      6.79 % | [-0.75, 1.86]`\
-`#> Petal.Width:Speciesvirginica  | Undecided |     10.74 % | [-1.49, 1.01]`\
+`#> (Intercept)                   |  Rejected |      0.00 % |  [4.48, 5.10]`\
+`#> Petal.Width                   | Undecided |      3.79 % | [-0.26, 2.01]`\
+`#> Speciesversicolor             | Undecided |      4.47 % | [-1.64, 0.23]`\
+`#> Speciesvirginica              | Undecided |      8.58 % | [-0.54, 1.46]`\
+`#> Petal.Width:Speciesversicolor | Undecided |      7.34 % | [-0.77, 1.81]`\
+`#> Petal.Width:Speciesvirginica  | Undecided |      9.82 % | [-1.42, 0.99]`\
 \
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``result``)`` ``+`\
 `  `[`theme_abyss`](https://easystats.github.io/see/reference/theme_abyss.md)`(``)`` ``+`\
@@ -774,12 +774,12 @@ Bayes factor:
 `#> `\
 `#> Parameter                     |       BF`\
 `#> ----------------------------------------`\
-`#> (Intercept)                   | 1.05e+52`\
-`#> Petal.Width                   |    0.598`\
-`#> Speciesversicolor             |    0.353`\
-`#> Speciesvirginica              |    0.166`\
+`#> (Intercept)                   | 7.79e+29`\
+`#> Petal.Width                   |    0.618`\
+`#> Speciesversicolor             |    0.345`\
+`#> Speciesvirginica              |    0.192`\
 `#> Petal.Width:Speciesversicolor |    0.296`\
-`#> Petal.Width:Speciesvirginica  |    0.311`\
+`#> Petal.Width:Speciesvirginica  |    0.326`\
 `#> `\
 `#> * Evidence Against The Null: 0`\
 \
@@ -805,12 +805,12 @@ inside the null interval relative to the prior distribution:
 `#> `\
 `#> Parameter                     |       BF`\
 `#> ----------------------------------------`\
-`#> (Intercept)                   | 4.93e+51`\
-`#> Petal.Width                   |    0.605`\
-`#> Speciesversicolor             |    0.332`\
-`#> Speciesvirginica              |    0.159`\
-`#> Petal.Width:Speciesversicolor |    0.275`\
-`#> Petal.Width:Speciesvirginica  |    0.293`\
+`#> (Intercept)                   | 5.90e+29`\
+`#> Petal.Width                   |    0.624`\
+`#> Speciesversicolor             |    0.337`\
+`#> Speciesvirginica              |    0.167`\
+`#> Petal.Width:Speciesversicolor |    0.274`\
+`#> Petal.Width:Speciesvirginica  |    0.295`\
 `#> `\
 `#> * Evidence Against The Null: [-0.083, 0.083]`\
 \
