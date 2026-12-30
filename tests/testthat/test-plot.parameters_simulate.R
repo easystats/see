@@ -15,7 +15,7 @@ test_that("`plot.see_parameters_simulate()` snapshot", {
   expect_s3_class(p, c("gg", "ggplot"))
 
   vdiffr::expect_doppelganger(
-    title = "plot.parameters_simulate",
+    title = "parameters_simulate-1",
     fig = p,
     variant = snapshot_variant()
   )

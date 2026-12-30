@@ -15,7 +15,7 @@ test_that("`plot.see_check_homogeneity()` snapshot", {
   # the labels are placed with a random repel step
   set.seed(123)
   vdiffr::expect_doppelganger(
-    title = "plot.check_homogeneity",
+    title = "check_homogeneity-1",
     fig = plot(result),
     variant = snapshot_variant()
   )
