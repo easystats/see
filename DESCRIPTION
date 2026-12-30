@@ -132,4 +132,4 @@ Config/testthat/parallel: false
 Config/Needs/website: easystats/easystatstemplate
 Config/rcmdcheck/ignore-inconsequential-notes: true
 Config/roxygen2/version: 8.1.1
-Remotes: easystats/insight, easystats/parameters, easystats/bayestestR, easystats/performance
+Remotes: easystats/insight, easystats/parameters, easystats/bayestestR, easystats/performance, floarianhartig/DHARMa/DHARMa
