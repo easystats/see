@@ -18,7 +18,8 @@ test_that("`plot.see_rope()` snapshot", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     title = "plot.rope",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 
@@ -38,6 +39,7 @@ test_that("`plot.see_rope()` rstanarm snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.rope rstanarm",
-    fig = plot(result, data = model)
+    fig = plot(result, data = model),
+    variant = snapshot_variant()
   )
 })

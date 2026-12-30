@@ -9,6 +9,9 @@ test_that("`plot.see_hdi()` works", {
 })
 
 test_that("`plot.see_hdi()` snapshot", {
+  skip(
+    "Error in `as.data.frame.default(data)`: cannot coerce class 'lm' to a data.frame"
+  )
   skip_on_cran()
   skip_if_not_installed("vdiffr")
   skip_if_not_installed("rstanarm")

@@ -14,7 +14,8 @@ test_that("`plot.see_check_heteroscedasticity()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.check_heteroscedasticity",
-    fig = plot(result, data = m)
+    fig = plot(result, data = m),
+    variant = snapshot_variant()
   )
 })
 
@@ -37,7 +38,8 @@ test_that("`plot.see_check_heteroscedasticity()`, glmmTMB", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.check_heteroscedasticity-glm",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 
   skip_if_not_installed("glmmTMB")
@@ -52,6 +54,7 @@ test_that("`plot.see_check_heteroscedasticity()`, glmmTMB", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.check_heteroscedasticity-glmmTMB",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })
