@@ -85,3 +85,44 @@ test_that("`plot.see_check_normality()` works with FA", {
     variant = snapshot_variant()
   )
 })
+
+
+test_that("`.plot_diag_qq()` draws the Q-Q type that the data's `qq_type` names", {
+  set.seed(123)
+  res <- stats::rnorm(50)
+  half <- data.frame(
+    x = stats::qnorm((stats::ppoints(50) + 1) / 2),
+    y = sort(abs(res))
+  )
+  attr(half, "qq_type") <- "halfnormal"
+  normal <- data.frame(x = stats::qnorm(stats::ppoints(50)), y = sort(res))
+  attr(normal, "qq_type") <- "normal"
+
+  # TRUE if the plot has a Q-Q line against half-normal quantiles
+  is_halfnormal <- function(p) {
+    lines <- Filter(function(l) inherits(l$stat, "StatQqLine"), p$layers)
+    length(lines) == 1 &&
+      !is.null(lines[[1]]$stat_params$distribution) &&
+      lines[[1]]$stat_params$distribution(0.5) > 0.5
+  }
+  gamma_info <- list(is_binomial = FALSE, is_count = FALSE)
+  count_info <- list(is_binomial = FALSE, is_count = TRUE)
+
+  # half-normal data from a Gamma model, e.g. glm(family = Gamma)
+  p <- .plot_diag_qq(half, size_point = 1, size_line = 0.5, model_info = gamma_info)
+  expect_true(is_halfnormal(p))
+  expect_identical(p$labels$y, "|Deviance Residuals|")
+
+  # signed residuals from a count model, e.g. pscl::zeroinfl()
+  p <- .plot_diag_qq(normal, size_point = 1, size_line = 0.5, model_info = count_info)
+  expect_false(is_halfnormal(p))
+  expect_identical(p$labels$y, "Sample Quantiles")
+
+  # without `qq_type`, the model family decides
+  attr(half, "qq_type") <- NULL
+  attr(normal, "qq_type") <- NULL
+  p <- .plot_diag_qq(half, size_point = 1, size_line = 0.5, model_info = count_info)
+  expect_true(is_halfnormal(p))
+  p <- .plot_diag_qq(normal, size_point = 1, size_line = 0.5, model_info = gamma_info)
+  expect_false(is_halfnormal(p))
+})
