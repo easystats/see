@@ -1,5 +1,15 @@
 skip_if_not_installed("vdiffr")
 
+# Helper function for reproducible vdiffr tests
+expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
+  set.seed(seed)
+  vdiffr::expect_doppelganger(
+    title = title,
+    fig = fig,
+    variant = snapshot_variant()
+  )
+}
+
 test_that("theme functions work", {
   skip_if(getRversion() < "4.1.0")
 
@@ -18,8 +28,7 @@ test_that("theme functions work", {
       "Petal.Width"
     ))
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_radar works",
     fig = ggplot(
       data,
@@ -39,8 +48,7 @@ test_that("theme functions work", {
       theme_radar()
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_modern works",
     fig = ggplot(
       iris,
@@ -50,8 +58,7 @@ test_that("theme functions work", {
       theme_modern()
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_modern with ticks works",
     fig = ggplot(
       iris,
@@ -61,8 +68,7 @@ test_that("theme functions work", {
       theme_modern(show.ticks = TRUE)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_modern works with base_size",
     fig = ggplot(
       iris,
@@ -72,48 +78,42 @@ test_that("theme functions work", {
       theme_modern(base_size = 20)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_lucid works",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point(color = "white") +
       theme_lucid()
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_lucid works with base_size",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point(color = "white") +
       theme_lucid(base_size = 20)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_abyss works",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point(color = "white") +
       theme_abyss()
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_blackboard works",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point(color = "white") +
       theme_blackboard()
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_blackboard works with base_size",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point(color = "white") +
       theme_blackboard(base_size = 18)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "theme_azurelight works",
     fig = ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
       geom_point() +

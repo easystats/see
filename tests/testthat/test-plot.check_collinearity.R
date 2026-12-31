@@ -88,7 +88,8 @@ test_that("`plot.see_check_collinearity()` works", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     title = "plot.check_collinearity",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 
@@ -135,7 +136,8 @@ test_that("plot of VIF intervals running off the top has a caption", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     title = "plot.check_collinearity infinite intervals",
-    fig = plot(.vif_inf())
+    fig = plot(.vif_inf()),
+    variant = snapshot_variant()
   )
 })
 

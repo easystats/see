@@ -14,7 +14,8 @@ test_that("borderless geoms work correctly", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "geom_point_borderless_1",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 
   ggplot2::theme_set(theme_abyss())
@@ -28,7 +29,8 @@ test_that("borderless geoms work correctly", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "geom_point_borderless_2",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 
   ggplot2::theme_set(theme_abyss())
@@ -42,6 +44,7 @@ test_that("borderless geoms work correctly", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "geom_point_halo_1",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })

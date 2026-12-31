@@ -31,6 +31,7 @@ test_that("`plot.see_parameters_distribution()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.describe_distribution",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

@@ -311,6 +311,15 @@ plot.see_check_normality <- function(
     size_title
   )
 
+  # performance names the Q-Q type of its data in `qq_type`. Without it
+  # (older performance), use the half-normal plot for binomial and count models
+  qq_type <- attr(x, "qq_type")
+  if (is.null(qq_type)) {
+    halfnormal <- isTRUE(model_info$is_binomial) || isTRUE(model_info$is_count)
+  } else {
+    halfnormal <- identical(qq_type, "halfnormal")
+  }
+
   # Sample data if too large for performance (issue #420)
   x <- .sample_for_plot(x, maximum_dots = maximum_dots, ...)
 
@@ -328,7 +337,7 @@ plot.see_check_normality <- function(
   }
 
   # qq-halfnorm for GLM
-  if (isTRUE(model_info$is_binomial) || isTRUE(model_info$is_count)) {
+  if (halfnormal) {
     gg_init <- ggplot2::ggplot(x, ggplot2::aes(x = .data$x, y = .data$y))
     qq_stuff <- list(
       ggplot2::geom_point(
@@ -345,7 +354,7 @@ plot.see_check_normality <- function(
         na.rm = TRUE
       )
     )
-    y_lab <- "|Std. Deviance Residuals|"
+    y_lab <- "|Deviance Residuals|"
   } else if (requireNamespace("qqplotr", quietly = TRUE)) {
     gg_init <- ggplot2::ggplot(x, ggplot2::aes(sample = .data$y))
     qq_stuff <- list(

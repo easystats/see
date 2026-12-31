@@ -6,6 +6,21 @@
   with dashed 95% reference bounds. It requires a *performance* version that
   stores autocorrelation data (easystats/performance#274).
 
+## Bug fixes
+
+- `check_model()` drew the wrong Q-Q plot type for `zeroinfl()` and `hurdle()`
+  models, and for GLMs such as Gamma and inverse Gaussian models with
+  `residual_type = "normal"`. The type is now right with performance 0.20.0.56
+  or later, which tells see what to draw (easystats/performance#1145).
+
+# see 0.16.0
+
+## Changes
+
+- `plot()` for `bayestestR::hdi()` shows the gaps between the regions if there
+  are several intervals for the same level, as for multimodal distributions
+  (easystats/bayestestR#719).
+
 - `plot()` for `check_model()` draws Pareto k values in the outlier panel when
   the `check_model()` result holds `check_outliers(method = "pareto")` output
   and no Cook's distance data, as for *brms* models that cannot be converted to

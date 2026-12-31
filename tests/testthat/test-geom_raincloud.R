@@ -240,5 +240,9 @@ test_that("geom_raincloud() looks right", {
   ) +
     geom_raincloud(shade = c(0.5, 0.95)) +
     theme_modern()
-  vdiffr::expect_doppelganger("raincloud with shading", p)
+  vdiffr::expect_doppelganger(
+    "raincloud with shading",
+    p,
+    variant = snapshot_variant()
+  )
 })
