@@ -20,6 +20,7 @@ test_that("lightbeam geoms work correctly", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "geom_lightbeam_1",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })

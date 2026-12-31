@@ -1,3 +1,5 @@
+skip_if_not_installed("insight", minimum_version = "1.8.0")
+
 test_that("`plot.see_estimate_contrasts()` works", {
   skip_if_not_installed("rstanarm")
   skip_if_not_installed("emmeans")

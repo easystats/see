@@ -23,13 +23,15 @@ test_that("`plot.see_p_direction` works {parameters}", {
   out <- parameters::p_direction(model)
   vdiffr::expect_doppelganger(
     title = "plot.p_dir_frequ1",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
   set.seed(123)
   out <- parameters::p_direction(model, null = 2)
   vdiffr::expect_doppelganger(
     title = "plot.p_dir_frequ2",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })
 
@@ -48,6 +50,7 @@ test_that("plot p_direction, glmmTMB", {
   out <- parameters::p_direction(m1)
   vdiffr::expect_doppelganger(
     title = "plot.p_dir_glmmTMB",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })

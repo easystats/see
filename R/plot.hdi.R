@@ -169,14 +169,13 @@ data_plot.bayestestR_eti <- data_plot.hdi
 
   out <- .as.data.frame_density(stats::density(x))
 
-  out$HDI_low <- sapply(out$x, .classify_hdi, hdi$CI_low, c(100, 100 * hdi$CI))
-  out$HDI_high <- sapply(
-    out$x,
-    .classify_hdi,
-    rev(hdi$CI_high),
-    c(rev(100 * hdi$CI), 100)
-  )
-  out$fill <- as.factor(pmax(out$HDI_low, out$HDI_high))
+  # The smallest interval that contains a value defines its color. A multimodal
+  # distribution can have several intervals for the same level.
+  level <- rep(100, nrow(out))
+  for (i in seq_len(nrow(hdi))) {
+    level[out$x >= hdi$CI_low[i] & out$x < hdi$CI_high[i]] <- 100 * hdi$CI[i]
+  }
+  out$fill <- as.factor(level)
   out$height <- out$y
   out$y <- name
 
@@ -188,24 +187,6 @@ data_plot.bayestestR_eti <- data_plot.hdi
       diff(range(out$height, na.rm = TRUE), na.rm = TRUE)
   )
 
-  out
-}
-
-
-#' @keywords internal
-.classify_hdi <- function(x, breakpoints, labels, if_lower = TRUE) {
-  limits <- list(
-    breakpoints = breakpoints,
-    labels = labels
-  )
-
-  check <- x < limits$breakpoints
-  if (TRUE %in% check) {
-    index <- min(which(check))
-  } else {
-    index <- length(limits$labels)
-  }
-  out <- limits$labels[index]
   out
 }
 

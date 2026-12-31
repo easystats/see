@@ -23,7 +23,8 @@ test_that("geom and coord functions work correctly", {
       )
     ) +
       ggplot2::geom_polygon(fill = NA, linewidth = 2) +
-      coord_radar(start = -pi / 4)
+      coord_radar(start = -pi / 4),
+    variant = snapshot_variant()
   )
 
   # geom_point2() ----------------------
@@ -44,7 +45,8 @@ test_that("geom and coord functions work correctly", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "geom_point2()` works",
-    fig = plots(normal, new, n_columns = 2)
+    fig = plots(normal, new, n_columns = 2),
+    variant = snapshot_variant()
   )
 
   # geom_poolpoint() ----------------
@@ -58,7 +60,8 @@ test_that("geom and coord functions work correctly", {
     ) +
       geom_poolpoint(label = rownames(iris)) +
       scale_color_flat_d() +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -70,7 +73,8 @@ test_that("geom and coord functions work correctly", {
     ) +
       geom_pooljitter(label = rownames(iris)) +
       scale_color_flat_d() +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 })
 
@@ -87,7 +91,8 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length, fill = Species)
     ) +
       geom_violindot() +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # geom_violinhalf() ---------------------
@@ -101,7 +106,8 @@ test_that("half-violin geoms render correctly", {
     ) +
       geom_violinhalf() +
       theme_modern() +
-      scale_fill_material_d()
+      scale_fill_material_d(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -112,7 +118,8 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length, fill = Species)
     ) +
       geom_violinhalf(flip = c(1, 3)) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -123,7 +130,8 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length, fill = Species)
     ) +
       geom_violinhalf(interval = TRUE) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -136,7 +144,8 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length, fill = g)
     ) +
       geom_violinhalf(flip = c(1, 4)) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -147,7 +156,8 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length, fill = g)
     ) +
       geom_violindot() +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
@@ -158,6 +168,7 @@ test_that("half-violin geoms render correctly", {
       ggplot2::aes(x = Species, y = Sepal.Length * 1000, fill = Species)
     ) +
       geom_violindot() +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 })

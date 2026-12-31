@@ -33,6 +33,7 @@ test_that("`plot()` for compare_parameters", {
 
   vdiffr::expect_doppelganger(
     title = "plot.compare_parameters works",
-    fig = plot(cp, show_intercept = TRUE)
+    fig = plot(cp, show_intercept = TRUE),
+    variant = snapshot_variant()
   )
 })

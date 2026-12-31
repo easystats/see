@@ -8,6 +8,7 @@ test_that("`plot.see_binned_residuals()` works", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.binned_residuals",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })

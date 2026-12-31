@@ -12,7 +12,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_boxplot() +
       theme_modern() +
-      scale_fill_okabeito()
+      scale_fill_okabeito(),
+    variant = snapshot_variant()
   )
 
   # Discrete color scale
@@ -25,7 +26,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_point(size = 3) +
       theme_modern() +
-      scale_color_okabeito()
+      scale_color_okabeito(),
+    variant = snapshot_variant()
   )
 
   # Black first palette
@@ -38,7 +40,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_violin() +
       theme_modern() +
-      scale_fill_okabeito(palette = "black_first")
+      scale_fill_okabeito(palette = "black_first"),
+    variant = snapshot_variant()
   )
 
   # Full original palette
@@ -51,7 +54,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_point(size = 3) +
       theme_modern() +
-      scale_color_okabeito(palette = "full_original")
+      scale_color_okabeito(palette = "full_original"),
+    variant = snapshot_variant()
   )
 
   # Custom order
@@ -64,7 +68,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_boxplot() +
       theme_modern() +
-      scale_fill_okabeito(order = c(2, 4, 6))
+      scale_fill_okabeito(order = c(2, 4, 6)),
+    variant = snapshot_variant()
   )
 
   # Reversed palette
@@ -77,7 +82,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_point(size = 3) +
       theme_modern() +
-      scale_color_okabeito(reverse = TRUE)
+      scale_color_okabeito(reverse = TRUE),
+    variant = snapshot_variant()
   )
 
   # Using aliases
@@ -90,7 +96,8 @@ test_that("scale_color_okabeito() works correctly", {
     ) +
       ggplot2::geom_violin() +
       theme_modern() +
-      scale_fill_oi(palette = "black_first")
+      scale_fill_oi(palette = "black_first"),
+    variant = snapshot_variant()
   )
 })
 
