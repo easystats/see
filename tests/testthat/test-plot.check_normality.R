@@ -100,10 +100,10 @@ test_that("`.plot_diag_qq()` draws the Q-Q type that the data's `qq_type` names"
 
   # TRUE if the plot has a Q-Q line against half-normal quantiles
   is_halfnormal <- function(p) {
-    lines <- Filter(function(l) inherits(l$stat, "StatQqLine"), p$layers)
-    length(lines) == 1 &&
-      !is.null(lines[[1]]$stat_params$distribution) &&
-      lines[[1]]$stat_params$distribution(0.5) > 0.5
+    qq_lines <- Filter(function(l) inherits(l$stat, "StatQqLine"), p$layers)
+    length(qq_lines) == 1 &&
+      !is.null(qq_lines[[1]]$stat_params$distribution) &&
+      qq_lines[[1]]$stat_params$distribution(0.5) > 0.5
   }
   gamma_info <- list(is_binomial = FALSE, is_count = FALSE)
   count_info <- list(is_binomial = FALSE, is_count = TRUE)
@@ -112,9 +112,9 @@ test_that("`.plot_diag_qq()` draws the Q-Q type that the data's `qq_type` names"
   p <- .plot_diag_qq(half, size_point = 1, size_line = 0.5, model_info = gamma_info)
   expect_true(is_halfnormal(p))
   expect_identical(p$labels$y, "|Deviance Residuals|")
-  points <- ggplot2::layer_data(p, 1)
-  expect_equal(points$x, half$x)
-  expect_equal(points$y, half$y)
+  dots <- ggplot2::layer_data(p, 1)
+  expect_identical(dots$x, half$x)
+  expect_identical(dots$y, half$y)
 
   # signed residuals from a count model, e.g. pscl::zeroinfl()
   p <- .plot_diag_qq(normal, size_point = 1, size_line = 0.5, model_info = count_info)
