@@ -112,6 +112,9 @@ test_that("`.plot_diag_qq()` draws the Q-Q type that the data's `qq_type` names"
   p <- .plot_diag_qq(half, size_point = 1, size_line = 0.5, model_info = gamma_info)
   expect_true(is_halfnormal(p))
   expect_identical(p$labels$y, "|Deviance Residuals|")
+  points <- ggplot2::layer_data(p, 1)
+  expect_equal(points$x, half$x)
+  expect_equal(points$y, half$y)
 
   # signed residuals from a count model, e.g. pscl::zeroinfl()
   p <- .plot_diag_qq(normal, size_point = 1, size_line = 0.5, model_info = count_info)
