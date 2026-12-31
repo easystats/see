@@ -10,7 +10,7 @@ test_that("`plot.see_check_outliers()` works", {
       hp = c(110, 120)
     )
   )
-  model <<- stats::lm(disp ~ mpg + hp, data = mt2)
+  model <- stats::lm(disp ~ mpg + hp, data = mt2)
   expect_s3_class(
     plot(performance::check_outliers(model, verbose = FALSE)),
     "gg"

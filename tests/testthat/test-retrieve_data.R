@@ -324,24 +324,43 @@ test_that("plot() uses the model stored in a check_normality() result inside a f
   expect_draws(plot_obj_name(model))
 })
 
-test_that("plot() still fails for a function-local model named `x`, `data` or `obj_name`", {
+test_that("plot() finds a function-local model named `x`, `data` or `obj_name`", {
   plot_x <- as_user_fn(function(model_value) {
     x <- model_value
     plot(bayestestR::p_direction(x))
   })
   plot_data <- as_user_fn(function(model_value) {
-    data <- model_value
+    data <- model_value # nolint: object_overwrite_linter.
     plot(bayestestR::p_direction(data))
   })
   plot_obj_name <- as_user_fn(function(model_value) {
     obj_name <- model_value
     plot(bayestestR::p_direction(obj_name))
   })
-  # the lookup finds `x` in see's own functions, `data` as `utils::data()`,
-  # and `obj_name` in its own frame, not in the user's function
-  expect_error(suppressMessages(plot_x(m_wt)), "undefined columns selected")
-  expect_error(suppressMessages(plot_data(m_wt)), "argument is of length zero")
-  expect_error(suppressMessages(plot_obj_name(m_wt)), "must be numeric")
+  suppressMessages(expect_draws(plot_x(m_wt)))
+  suppressMessages(expect_draws(plot_data(m_wt)))
+  suppressMessages(expect_draws(plot_obj_name(m_wt)))
+})
+
+test_that("plot() prefers a function-local model over a global object of the same name", {
+  p <- with_global(
+    "inner_mod",
+    m_hp,
+    suppressMessages(plot_local(m_wt, bayestestR::p_direction, priors = TRUE))$plot
+  )
+  suppressMessages(expect_draws(p))
+  expect_identical(prior_parameters(p), model_parameters(m_wt))
+})
+
+test_that("plot() prefers a global model over a local of the same name in a package function", {
+  # stands in for a function of another package, such as purrr::map(), whose
+  # frame holds a local `n`
+  pkg_fun <- function(f, n) f()
+  environment(pkg_fun) <- asNamespace("stats")
+  plot_global <- as_user_fn(function() plot(bayestestR::p_direction(n), priors = TRUE))
+  p <- with_global("n", m_wt, suppressMessages(pkg_fun(plot_global, m_hp)))
+  suppressMessages(expect_draws(p))
+  expect_identical(prior_parameters(p), model_parameters(m_wt))
 })
 
 test_that("plot() of `estimate_density()` draws for a function-local model named like a local of tryCatch()", {
