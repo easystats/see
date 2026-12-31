@@ -1,3 +1,12 @@
+# see (devel)
+
+## Bug fixes
+
+- `check_model()` drew the wrong Q-Q plot type for Gamma, inverse Gaussian
+  and other GLMs that aren't linear, binomial or count with
+  `residual_type = "normal"`, and for `zeroinfl()` and `hurdle()` models. It
+  now draws the type performance names (easystats/performance#1145).
+
 # see 0.16.0
 
 ## Changes
