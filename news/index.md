@@ -62,6 +62,12 @@ CRAN release: 2026-12-21
 
 ### Bug fixes
 
+- The posterior predictive check plot honors discrete styles for nominal
+  multinomial models, such as
+  [`nnet::multinom()`](https://rdrr.io/pkg/nnet/man/multinom.html).
+  Previously it drew density curves even when a discrete style was
+  requested (easystats/easystats#452).
+
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
   [`bayestestR::point_estimate()`](https://easystats.github.io/bayestestR/reference/point_estimate.html)
   separates the estimation labels vertically so nearby estimates remain
