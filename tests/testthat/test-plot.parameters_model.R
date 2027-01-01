@@ -7,11 +7,13 @@ test_that("`plot.see_parameters_model()` works", {
 
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_1",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_no_dir",
-    fig = plot(result, show_direction = FALSE)
+    fig = plot(result, show_direction = FALSE),
+    variant = snapshot_variant()
   )
 })
 
@@ -35,11 +37,13 @@ test_that("`plot.see_parameters_model()` sort parameter works for fixed effects"
   expect_s3_class(p4, "gg")
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_sort_ascending",
-    fig = plot(result, sort = "ascending", show_labels = TRUE)
+    fig = plot(result, sort = "ascending", show_labels = TRUE),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_sort_descending",
-    fig = plot(result, sort = "descending", show_labels = TRUE)
+    fig = plot(result, sort = "descending", show_labels = TRUE),
+    variant = snapshot_variant()
   )
 })
 
@@ -63,37 +67,43 @@ test_that("`plot.see_parameters_model()` random parameters works", {
   out <- parameters::model_parameters(s_mod)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_0",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_1",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_2",
-    fig = plot(out, show_labels = TRUE)
+    fig = plot(out, show_labels = TRUE),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_3",
-    fig = plot(out, show_labels = TRUE, size_text = 5)
+    fig = plot(out, show_labels = TRUE, size_text = 5),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_4",
-    fig = plot(out, sort = "ascending", show_labels = TRUE)
+    fig = plot(out, sort = "ascending", show_labels = TRUE),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_random_5",
-    fig = plot(out, sort = "ascending", show_labels = TRUE, n_columns = 2)
+    fig = plot(out, sort = "ascending", show_labels = TRUE, n_columns = 2),
+    variant = snapshot_variant()
   )
 
   out <- parameters::model_parameters(s_mod, group_level = TRUE)
@@ -104,7 +114,8 @@ test_that("`plot.see_parameters_model()` random parameters works", {
       sort = "ascending",
       show_labels = TRUE,
       show_intercept = FALSE
-    )
+    ),
+    variant = snapshot_variant()
   )
 })
 
@@ -123,7 +134,8 @@ test_that("`plot.see_parameters_model()` random parameters works", {
   out <- parameters::model_parameters(model, group_level = TRUE)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_doublerandom",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })
 
@@ -137,7 +149,8 @@ test_that("`plot.see_parameters_model()` random parameters works", {
   result <- parameters::model_parameters(m)
   vdiffr::expect_doppelganger(
     title = "plot.model_parameters_gam",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 

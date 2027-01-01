@@ -22,12 +22,14 @@ test_that("`plot.see_p_significance works for two thresholds", {
   out <- bayestestR::p_significance(x)
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_simple_threshold",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
   out <- bayestestR::p_significance(x, threshold = c(-0.2, 0.5))
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_threshold_2",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })
 
@@ -40,19 +42,22 @@ test_that("`plot.see_p_significance works {parameters}}", {
   out <- parameters::p_significance(model)
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_frequ1",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
   set.seed(123)
   out <- parameters::p_significance(model, threshold = c(-0.5, 3.3))
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_frequ2",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
   set.seed(123)
   out <- parameters::p_significance(model, threshold = c(-0.5, 5))
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_frequ3",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })
 
@@ -71,6 +76,7 @@ test_that("plot p_significance, glmmTMB", {
   out <- parameters::p_significance(m1)
   vdiffr::expect_doppelganger(
     title = "plot.p_sig_glmmTMB",
-    fig = plot(out)
+    fig = plot(out),
+    variant = snapshot_variant()
   )
 })

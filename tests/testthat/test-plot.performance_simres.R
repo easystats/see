@@ -1,4 +1,4 @@
-skip_if_not_installed("DHARMa")
+skip_if_not_installed("DHARMa", minimum_version = "0.6.0")
 
 simulated_residuals <- function() {
   model <- stats::lm(mpg ~ wt, data = mtcars)

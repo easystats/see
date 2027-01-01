@@ -16,19 +16,23 @@ test_that("`plot()` for check_dag", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag all",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag current",
-    fig = plot(dag, which = "current")
+    fig = plot(dag, which = "current"),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag required",
-    fig = plot(dag, which = "required")
+    fig = plot(dag, which = "required"),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag arrow-size",
-    fig = plot(dag, size_arrow = 10)
+    fig = plot(dag, size_arrow = 10),
+    variant = snapshot_variant()
   )
 
   set.seed(1234)
@@ -45,15 +49,18 @@ test_that("`plot()` for check_dag", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag all-adjusted",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag current-adjusted",
-    fig = plot(dag, which = "current")
+    fig = plot(dag, which = "current"),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag required-adjusted",
-    fig = plot(dag, which = "required")
+    fig = plot(dag, which = "required"),
+    variant = snapshot_variant()
   )
 })
 
@@ -72,7 +79,8 @@ test_that("`plot()` for check_dag, multiple adjustment sets", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag multiple adjustments",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
 })
 
@@ -94,11 +102,13 @@ test_that("`plot()` for check_dag, different total and direct adjustments", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag total1",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag direct1",
-    fig = plot(plot(dag, effect = "direct"))
+    fig = plot(plot(dag, effect = "direct")),
+    variant = snapshot_variant()
   )
 
   dag <- performance::check_dag(
@@ -117,11 +127,13 @@ test_that("`plot()` for check_dag, different total and direct adjustments", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag total2",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag direct2",
-    fig = plot(plot(dag, effect = "direct"))
+    fig = plot(plot(dag, effect = "direct")),
+    variant = snapshot_variant()
   )
 
   dag <- performance::check_dag(
@@ -140,11 +152,13 @@ test_that("`plot()` for check_dag, different total and direct adjustments", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag total3",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag direct3",
-    fig = plot(plot(dag, effect = "direct"))
+    fig = plot(plot(dag, effect = "direct")),
+    variant = snapshot_variant()
   )
 
   dag <- performance::check_dag(
@@ -163,10 +177,12 @@ test_that("`plot()` for check_dag, different total and direct adjustments", {
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag total4",
-    fig = plot(dag)
+    fig = plot(dag),
+    variant = snapshot_variant()
   )
   vdiffr::expect_doppelganger(
     title = "plot.check_dag direct4",
-    fig = plot(plot(dag, effect = "direct"))
+    fig = plot(plot(dag, effect = "direct")),
+    variant = snapshot_variant()
   )
 })

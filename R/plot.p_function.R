@@ -177,7 +177,7 @@ plot.see_p_function <- function(
       limits = c(0, 1),
       breaks = seq(0, 1, 0.05),
       sec.axis = ggplot2::sec_axis(
-        trans = ~ 1 - .,
+        transform = ~ 1 - .,
         name = "Compatibility Interval",
         breaks = seq(0, 1, 0.05),
         labels = sprintf("%g%%", round(100 * seq(0, 1, 0.05)))

@@ -7,18 +7,21 @@ test_that("`plot.see_n_factors()` works", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "bar graph",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "line graph",
-    fig = plot(result, type = "line")
+    fig = plot(result, type = "line"),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "area graph",
-    fig = plot(result, type = "area")
+    fig = plot(result, type = "area"),
+    variant = snapshot_variant()
   )
 })
