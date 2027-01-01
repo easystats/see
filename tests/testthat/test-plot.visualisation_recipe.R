@@ -1,6 +1,7 @@
 skip_on_cran()
 skip_if_not_installed("vdiffr")
 skip_if_not_installed("modelbased")
+skip_if_not_installed("marginaleffects")
 
 test_that("`plot.see_visualisation_recipe()` snapshot", {
   skip_if_not_installed("marginaleffects", minimum_version = "0.29.0")

@@ -13,6 +13,7 @@ test_that("`plot.see_cluster_analysis()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.cluster_analysis",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })

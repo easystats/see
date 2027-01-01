@@ -18,7 +18,8 @@ test_that("`plot.see_point_estimate()` snapshot", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     title = "plot.point_estimate",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 
@@ -48,7 +49,10 @@ test_that("spacing_text changes label heights", {
   result <- bayestestR::point_estimate(draws, centrality = "all")
   label_y <- function(...) {
     built <- ggplot2::ggplot_build(plot(result, ...))
-    label_layers <- Filter(function(layer) "label" %in% names(layer), built$data)
+    label_layers <- Filter(
+      function(layer) "label" %in% names(layer),
+      built$data
+    )
     vapply(label_layers, function(layer) unique(layer$y), numeric(1))
   }
   default <- label_y()
@@ -73,6 +77,7 @@ test_that("`plot.see_point_estimate()` rstanarm snapshot", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.point_estimate rstanarm",
-    fig = plot(result, data = m_stan_dl)
+    fig = plot(result, data = m_stan_dl),
+    variant = snapshot_variant()
   )
 })

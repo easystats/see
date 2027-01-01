@@ -24,7 +24,8 @@ test_that("`plot.see_estimate_density()` works with group_by and vector input", 
   # Visual snapshot test
   vdiffr::expect_doppelganger(
     title = "plot.estimate_density with group_by and vector input",
-    fig = plot(df)
+    fig = plot(df),
+    variant = snapshot_variant()
   )
 })
 
@@ -44,7 +45,8 @@ test_that("`plot.see_estimate_density()`, adding prior layers works", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "plot.estimate_density with piors",
-    fig = plot(result, stack = FALSE, priors = TRUE)
+    fig = plot(result, stack = FALSE, priors = TRUE),
+    variant = snapshot_variant()
   )
 })
 

@@ -1,5 +1,12 @@
 # see (devel)
 
+## Bug fixes
+
+- `check_model()` drew the wrong Q-Q plot type for `zeroinfl()` and `hurdle()`
+  models, and for GLMs such as Gamma and inverse Gaussian models with
+  `residual_type = "normal"`. The type is now right with performance 0.20.0.56
+  or later, which tells see what to draw (easystats/performance#1145).
+
 ## Changes
 
 - `plot()` for `check_model()` and for lists of visualization recipes now returns
@@ -7,6 +14,14 @@
   `plot(check_model(model)) & theme_bw()`. Printing the returned object draws
   the panels. `print()` for `check_model()` still draws the plot (@M-Colley,
   #119).
+
+# see 0.16.0
+
+## Changes
+
+- `plot()` for `bayestestR::hdi()` shows the gaps between the regions if there
+  are several intervals for the same level, as for multimodal distributions
+  (easystats/bayestestR#719).
 
 - `plot()` for `check_model()` draws Pareto k values in the outlier panel when
   the `check_model()` result holds `check_outliers(method = "pareto")` output
@@ -40,6 +55,10 @@
   data with a large number of iterations.
 
 ## Bug fixes
+
+- The posterior predictive check plot honors discrete styles for nominal
+  multinomial models, such as `nnet::multinom()`. Previously it drew density
+  curves even when a discrete style was requested (easystats/easystats#452).
 
 - `plot()` for `bayestestR::point_estimate()` separates the estimation labels
   vertically so nearby estimates remain readable (#41). The new argument

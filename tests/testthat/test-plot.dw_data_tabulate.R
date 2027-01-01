@@ -17,6 +17,7 @@ test_that("`plot.datawizard_table()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.data_tabulate",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })
