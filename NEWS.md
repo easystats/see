@@ -1,5 +1,11 @@
 # see (devel)
 
+## Changes
+
+- `plot()` for `check_autocorrelation()` draws the residual autocorrelogram
+  with dashed 95% reference bounds. It requires a *performance* version that
+  stores autocorrelation data (easystats/performance#274).
+
 ## Bug fixes
 
 - `check_model()` drew the wrong Q-Q plot type for `zeroinfl()` and `hurdle()`
