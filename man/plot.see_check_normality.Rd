@@ -69,6 +69,10 @@ A ggplot2-object.
 The \code{plot()} method for the \code{performance::check_normality()}
 function.
 }
+\details{
+The plot includes alternative text that names the plot type and
+reports the p-value of the normality test.
+}
 \examples{
 library(performance)
 

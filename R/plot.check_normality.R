@@ -28,6 +28,9 @@
 #'
 #' @return A ggplot2-object.
 #'
+#' @details The plot includes alternative text that names the plot type and
+#' reports the p-value of the normality test.
+#'
 #' @seealso See also the vignette about [`check_model()`](https://easystats.github.io/performance/articles/check_model.html).
 #'
 #' @examples
@@ -79,7 +82,7 @@ plot.see_check_normality <- function(
 
   # check type
   if (!is.null(attributes(x)$effects) && attributes(x)$effects == "random") {
-    .plot_diag_reqq(
+    p <- .plot_diag_reqq(
       attributes(x)$re_qq,
       theme = theme,
       size_point = size_point,
@@ -110,7 +113,7 @@ plot.see_check_normality <- function(
 
     model_info <- attributes(x)$model_info
     dat <- .residuals_qq(model)
-    .plot_diag_qq(
+    p <- .plot_diag_qq(
       dat,
       size_point = size_point,
       size_line = size_line,
@@ -128,7 +131,7 @@ plot.see_check_normality <- function(
     )
   } else if (type == "density") {
     dat <- .residuals_density(model)
-    .plot_diag_norm(
+    p <- .plot_diag_norm(
       dat,
       size_line = size_line,
       alpha_level = alpha,
@@ -139,7 +142,7 @@ plot.see_check_normality <- function(
     )
   } else if (type == "pp") {
     dat <- .residuals_pp(model)
-    .plot_diag_pp(
+    p <- .plot_diag_pp(
       dat,
       size_point = size_point,
       size_line = size_line,
@@ -153,6 +156,35 @@ plot.see_check_normality <- function(
       theme = theme
     )
   }
+
+  .add_alt_text(p, .normality_alt_text(x, type))
+}
+
+
+.normality_alt_text <- function(x, type) {
+  if (identical(attributes(x)$effects, "random")) {
+    return("Q-Q plots of the random effects estimates against normal quantiles.")
+  }
+  plot_name <- switch(
+    type,
+    qq = "Q-Q plot of the model residuals against normal quantiles.",
+    pp = "P-P plot of the model residuals against the normal distribution.",
+    "Density plot of the model residuals with an overlaid normal curve."
+  )
+  p <- suppressWarnings(as.numeric(x))[1]
+  if (is.na(p)) {
+    return(plot_name)
+  }
+  sprintf(
+    "%s The test of normality has %s, so %s.",
+    plot_name,
+    .alt_p(p),
+    if (p < 0.05) {
+      "the residuals deviate from normality"
+    } else {
+      "the residuals are consistent with normality"
+    }
+  )
 }
 
 

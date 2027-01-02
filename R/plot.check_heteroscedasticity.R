@@ -13,6 +13,9 @@
 #'
 #' @return A ggplot2-object.
 #'
+#' @details The plot includes alternative text that reports the p-value of the
+#' test for non-constant error variance.
+#'
 #' @seealso See also the vignette about [`check_model()`](https://easystats.github.io/performance/articles/check_model.html).
 #'
 #' @examples
@@ -112,7 +115,7 @@ plot.see_check_heteroscedasticity <- function(
     x = stats::fitted(model),
     y = sqrt(abs(r))
   )
-  .plot_diag_homogeneity(
+  p <- .plot_diag_homogeneity(
     dat,
     size_point = size_point,
     size_line = size_line,
@@ -122,6 +125,30 @@ plot.see_check_heteroscedasticity <- function(
     theme = theme,
     show_smooth = show_smooth,
     ...
+  )
+
+  .add_alt_text(p, .heteroscedasticity_alt_text(x))
+}
+
+
+.heteroscedasticity_alt_text <- function(x) {
+  alt <- paste(
+    "Scatter plot of the square root of the absolute standardized residuals",
+    "against the fitted values."
+  )
+  p <- suppressWarnings(as.numeric(x))[1]
+  if (is.na(p)) {
+    return(alt)
+  }
+  sprintf(
+    "%s The test for non-constant error variance has %s, so %s.",
+    alt,
+    .alt_p(p),
+    if (p < 0.05) {
+      "heteroscedasticity is detected"
+    } else {
+      "the residual variance is consistent with homoscedasticity"
+    }
   )
 }
 

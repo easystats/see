@@ -20,6 +20,8 @@ plot.see_binned_residuals <- function(
     default_theme = ggplot2::theme_grey()
   )
 
+  # count the bins inside the error bounds before dots may be dropped
+  alt <- .binned_residuals_alt_text(x)
   x$se.lo <- -x$se
   if (length(unique(x$group)) > 1L) {
     ltitle <- "Within error bounds"
@@ -143,5 +145,22 @@ plot.see_binned_residuals <- function(
       )
   }
 
-  p
+  .add_alt_text(p, alt)
+}
+
+
+.binned_residuals_alt_text <- function(x) {
+  alt <- paste(
+    "Binned residuals plot. Points show the average residual of each bin",
+    "against the estimated value, with error bounds as grey lines."
+  )
+  if (!"group" %in% names(x) || insight::n_unique(x$group) < 2L) {
+    return(alt)
+  }
+  sprintf(
+    "%s %d of %d bins are within the error bounds.",
+    alt,
+    sum(x$group == "yes", na.rm = TRUE),
+    nrow(x)
+  )
 }

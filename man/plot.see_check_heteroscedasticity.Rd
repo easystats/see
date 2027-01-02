@@ -48,6 +48,10 @@ A ggplot2-object.
 The \code{plot()} method for the
 \code{performance::check_heteroscedasticity()} function.
 }
+\details{
+The plot includes alternative text that reports the p-value of the
+test for non-constant error variance.
+}
 \examples{
 m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
 result <- performance::check_heteroscedasticity(m)
