@@ -32,7 +32,7 @@
 )
 
 .vif_mtcars_model <- function() {
-  lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  lm_mtcars()
 }
 
 # the intervals of performance 0.18.2

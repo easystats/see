@@ -18,7 +18,7 @@ skip_if_not_installed("performance")
 }
 
 loess_model <- lm(mpg ~ wt, data = mtcars)
-cell_model <- lm(mpg ~ factor(am), data = mtcars)
+cell_model <- lm_mpg_am()
 
 no_line_subtitles <- c(
   NCV = "Residuals should spread evenly around zero",

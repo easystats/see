@@ -3,7 +3,7 @@ test_that("`check_model()` works with lm", {
   skip_if_not_installed("merDeriv")
 
   data(mtcars)
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   set.seed(123)
   x <- performance::check_model(m)
   # vdiffr test is too fragile for this complex of an output
@@ -17,7 +17,7 @@ test_that("plot() of check_model() says when the panels don't fit the device", {
   skip_on_cran()
   skip_if_not_installed("performance")
 
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   set.seed(123)
   x <- performance::check_model(m)
   # stop the message lines from wrapping, so fixed matches work
@@ -84,7 +84,7 @@ test_that("plot() of check_model() skips the size message on ark's hidden device
   skip_on_cran()
   skip_if_not_installed("performance")
 
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   set.seed(123)
   x <- performance::check_model(m)
 
@@ -106,7 +106,7 @@ test_that("plot() of check_model() skips the size message on ark's hidden device
 
 test_that("`check_model()` plots use base_size and the title sizes", {
   skip_on_cran()
-  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  m <- lm_mtcars()
   x <- performance::check_model(
     m,
     base_size = 16,
