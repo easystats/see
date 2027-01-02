@@ -30,7 +30,7 @@ print.see_check_model <- function(
     style = style,
     colors = colors,
     type = type,
-    n_colums = n_columns,
+    n_columns = n_columns,
     ...
   )))
   # plot() returns the panels without drawing them
