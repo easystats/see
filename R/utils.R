@@ -1,6 +1,7 @@
 # Helper function to sample large datasets for performance
 # See issue #420: https://github.com/easystats/see/issues/420
-.sample_for_plot <- function(data, maximum_dots = 2000, ...) {
+# `keep` are row names that stay in the sample (observations to label)
+.sample_for_plot <- function(data, maximum_dots = 2000, keep = NULL, ...) {
   if (is.null(data) || !is.data.frame(data)) {
     return(data)
   }
@@ -17,6 +18,9 @@
     # Otherwise use simple random sampling
     set.seed(123) # For reproducibility in plots
     sample_indices <- sample.int(n_obs, maximum_dots, replace = FALSE)
+    if (!is.null(keep)) {
+      sample_indices <- union(sample_indices, which(rownames(data) %in% keep))
+    }
     data <- data[sample_indices, , drop = FALSE]
 
     # Add attribute to track sampling
