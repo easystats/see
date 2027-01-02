@@ -8,6 +8,7 @@ reference:
   - title: "Plotting Functions"
     contents:
       - contains("plot")
+      - scatmat
 
   - title: "Geoms"
     contents:
