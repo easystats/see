@@ -41,7 +41,9 @@ affected.}
 \item{...}{Arguments passed to or from other methods.}
 }
 \value{
-A ggplot2-object.
+A patchwork object of the panels, or a list of ggplot2-objects if
+\code{panel = FALSE}. The patchwork object is not drawn when it is returned,
+so it can be extended, for example with \code{plot(check_model(model)) & theme_bw()}. Printing it draws the panels.
 }
 \description{
 The \code{plot()} method for the \code{performance::check_model()} function.

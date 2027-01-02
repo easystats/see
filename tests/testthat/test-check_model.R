@@ -35,7 +35,7 @@ test_that("plot() of check_model() says when the panels don't fit the device", {
 
   # 7 x 5 in, the default figure size of HTML output in Quarto and R Markdown
   grDevices::pdf(NULL, width = 7, height = 5)
-  msg <- size_message(plot(x))
+  msg <- size_message(print(plot(x)))
   expect_length(msg, 1)
   expect_match(
     msg,
@@ -55,7 +55,7 @@ test_that("plot() of check_model() says when the panels don't fit the device", {
   old <- options(knitr.in.progress = TRUE)
   on.exit(options(old), add = TRUE)
   expect_match(
-    size_message(plot(x)),
+    size_message(print(plot(x))),
     "Set the chunk option `fig.height` to at least 7 (`fig-height` in Quarto)",
     fixed = TRUE
   )
@@ -64,18 +64,18 @@ test_that("plot() of check_model() says when the panels don't fit the device", {
   # no message and no error if the drawn grid can't be read
   grid::grid.display.list(FALSE)
   on.exit(grid::grid.display.list(TRUE), add = TRUE)
-  expect_no_message(plot(x), message = "panels are too small")
+  expect_no_message(print(plot(x)), message = "panels are too small")
   grid::grid.display.list(TRUE)
   grDevices::dev.off()
 
   # too narrow for two columns
   grDevices::pdf(NULL, width = 3, height = 12)
-  expect_message(plot(x), "at least 4 inches wide", fixed = TRUE)
+  expect_message(print(plot(x)), "at least 4 inches wide", fixed = TRUE)
   grDevices::dev.off()
 
   # large enough
   grDevices::pdf(NULL, width = 7, height = 10)
-  expect_no_message(plot(x), message = "panels are too small")
+  expect_no_message(print(plot(x)), message = "panels are too small")
   grDevices::dev.off()
 })
 
@@ -96,11 +96,11 @@ test_that("plot() of check_model() skips the size message on ark's hidden device
     .device_name = function() ".ark.graphics.device",
     .device_pixels = function() c(480, 480)
   )
-  expect_no_message(plot(x), message = "panels are too small")
+  expect_no_message(print(plot(x)), message = "panels are too small")
 
   # ark that reports the Plots pane size: the check still runs
   local_mocked_bindings(.device_pixels = function() c(504, 360))
-  expect_message(plot(x), "panels are too small", fixed = TRUE)
+  expect_message(print(plot(x)), "panels are too small", fixed = TRUE)
 })
 
 
@@ -130,4 +130,33 @@ test_that("`check_model()` plots use base_size and the title sizes", {
     panel = FALSE
   )
   expect_identical(plot(x)[[1]]$theme$text$size, 20)
+})
+
+
+test_that("plot() of check_model() returns an object that can be extended", {
+  skip_on_cran()
+  skip_if_not_installed("performance")
+
+  m <- lm(mpg ~ wt + cyl + gear + disp, data = mtcars)
+  set.seed(123)
+  x <- performance::check_model(m)
+
+  grDevices::pdf(NULL, width = 7, height = 10)
+  on.exit(grDevices::dev.off(), add = TRUE)
+
+  # plot() draws nothing
+  p <- expect_no_message(plot(x), message = "panels are too small")
+  expect_s3_class(p, c("see_check_model_panel", "patchwork", "ggplot"))
+  expect_length(grid::grid.ls(print = FALSE)$name, 0)
+
+  # `&` and `+` keep the class, and printing draws the panels once
+  p2 <- p & ggplot2::theme_bw()
+  expect_s3_class(p2, "see_check_model_panel")
+  expect_s3_class(p + ggplot2::theme_bw(), "see_check_model_panel")
+  expect_identical(
+    p2$patches$plots[[1]]$theme$panel.background,
+    ggplot2::theme_bw()$panel.background
+  )
+  expect_identical(print(p2), p2)
+  expect_length(grid::grid.ls(recursive = FALSE, print = FALSE)$name, 1)
 })

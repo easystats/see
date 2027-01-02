@@ -7,6 +7,14 @@
   `residual_type = "normal"`. The type is now right with performance 0.20.0.56
   or later, which tells see what to draw (easystats/performance#1145).
 
+## Changes
+
+- `plot()` for `check_model()` and for lists of visualization recipes now returns
+  the plot without drawing it, so it can be extended, for example with
+  `plot(check_model(model)) & theme_bw()`. Printing the returned object draws
+  the panels. `print()` for `check_model()` still draws the plot (@M-Colley,
+  #119).
+
 # see 0.16.0
 
 ## Changes
