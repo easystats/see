@@ -30,7 +30,7 @@ print.see_check_model <- function(
     style = style,
     colors = colors,
     type = type,
-    n_colums = n_columns,
+    n_columns = n_columns,
     ...
   )))
   # the size message is muted above, so check again

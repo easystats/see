@@ -21,12 +21,14 @@ test_that("`plot()` for simulate_parameters", {
   set.seed(1234)
   vdiffr::expect_doppelganger(
     title = "plot.simulate_parameters works",
-    fig = plot(ms)
+    fig = plot(ms),
+    variant = snapshot_variant()
   )
   set.seed(1234)
   vdiffr::expect_doppelganger(
     title = "plot.simulate_parameters works-2",
-    fig = plot(ms, stack = FALSE)
+    fig = plot(ms, stack = FALSE),
+    variant = snapshot_variant()
   )
   set.seed(1234)
   vdiffr::expect_doppelganger(
@@ -36,11 +38,18 @@ test_that("`plot()` for simulate_parameters", {
       stack = FALSE,
       show_intercept = TRUE,
       normalize_height = TRUE
-    )
+    ),
+    variant = snapshot_variant()
   )
   set.seed(1234)
   vdiffr::expect_doppelganger(
     title = "plot.simulate_parameters works-4",
-    fig = plot(ms, stack = TRUE, show_intercept = TRUE, normalize_height = TRUE)
+    fig = plot(
+      ms,
+      stack = TRUE,
+      show_intercept = TRUE,
+      normalize_height = TRUE
+    ),
+    variant = snapshot_variant()
   )
 })

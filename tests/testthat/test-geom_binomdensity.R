@@ -19,7 +19,8 @@ test_that("geom_binomdensity() works correctly", {
         fill = "steelblue",
         color = NA
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # Auto scaling (default)
@@ -40,7 +41,8 @@ test_that("geom_binomdensity() works correctly", {
         fill = "darkred",
         alpha = 0.7
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # Proportion scaling
@@ -56,7 +58,8 @@ test_that("geom_binomdensity() works correctly", {
         fill = "darkgreen",
         alpha = 0.7
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # Density scaling
@@ -72,7 +75,8 @@ test_that("geom_binomdensity() works correctly", {
         fill = "purple",
         alpha = 0.7
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # Custom scale list
@@ -88,7 +92,8 @@ test_that("geom_binomdensity() works correctly", {
         fill = "orange",
         alpha = 0.7
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 
   # With iris data (binary subset)
@@ -112,7 +117,8 @@ test_that("geom_binomdensity() works correctly", {
         x = "Sepal Length (cm)",
         y = "Species"
       ) +
-      theme_modern()
+      theme_modern(),
+    variant = snapshot_variant()
   )
 })
 

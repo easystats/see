@@ -16,7 +16,8 @@ test_that("`plot.see_equivalence_test()` snapshot", {
 
   vdiffr::expect_doppelganger(
     title = "plot.equivalence_test",
-    fig = p
+    fig = p,
+    variant = snapshot_variant()
   )
 })
 

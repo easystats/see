@@ -1,7 +1,7 @@
 Type: Package
 Package: see
 Title: Model Visualisation Toolbox for 'easystats' and 'ggplot2'
-Version: 0.15.0.14
+Version: 0.16.0.3
 Authors@R:
     c(person(given = "Daniel",
              family = "Lüdecke",
@@ -119,6 +119,7 @@ Suggests:
     rlang,
     rmarkdown,
     rstanarm,
+    rtdists,
     scales (>= 1.4.0),
     splines,
     testthat (>= 3.3.0),
@@ -132,3 +133,4 @@ Config/testthat/parallel: false
 Config/Needs/website: easystats/easystatstemplate
 Config/rcmdcheck/ignore-inconsequential-notes: true
 Config/roxygen2/version: 8.1.1
+Remotes: easystats/insight, easystats/parameters, easystats/bayestestR, easystats/performance, easystats/modelbased, florianhartig/DHARMa/DHARMa

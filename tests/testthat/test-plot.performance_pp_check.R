@@ -7,7 +7,8 @@ test_that("`print.see_performance_pp_check()` works", {
 
   vdiffr::expect_doppelganger(
     title = "pp check - lm",
-    fig = plot(result)
+    fig = plot(result),
+    variant = snapshot_variant()
   )
 })
 
@@ -65,24 +66,28 @@ test_that("plot check_predictions, proportion and cbind binomial", {
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "pp check - glm - cbind binomial 1",
-    fig = plot(out1)
+    fig = plot(out1),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "pp check - glm - cbind binomial 2",
-    fig = plot(out2)
+    fig = plot(out2),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "pp check - glm - cbind binomial 3",
-    fig = plot(out3)
+    fig = plot(out3),
+    variant = snapshot_variant()
   )
 
   set.seed(123)
   vdiffr::expect_doppelganger(
     title = "pp check - glm - cbind binomial 4",
-    fig = plot(out4)
+    fig = plot(out4),
+    variant = snapshot_variant()
   )
 })

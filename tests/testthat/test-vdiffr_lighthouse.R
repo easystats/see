@@ -2,6 +2,16 @@ skip_if_not_installed("vdiffr")
 skip_if_not_installed("modelbased")
 skip_if_not_installed("marginaleffects")
 
+# Helper function for reproducible vdiffr tests
+expect_doppelganger_with_seed <- function(title, fig, seed = 123) {
+  set.seed(seed)
+  vdiffr::expect_doppelganger(
+    title = title,
+    fig = fig,
+    variant = snapshot_variant()
+  )
+}
+
 test_that("lighthouse plots render correctly", {
   data(iris)
 
@@ -9,14 +19,12 @@ test_that("lighthouse plots render correctly", {
   contrasts <- modelbased::estimate_contrasts(model, contrast = "Species")
   means <- modelbased::estimate_means(model, by = "Species")
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` works - lighthouse",
     fig = plot(contrasts, means)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` works - lighthouse, with data",
     fig = plot(contrasts, means, show_data = TRUE)
   )
@@ -29,14 +37,12 @@ test_that("lighthouse plots render correctly", {
     contrast = c("am", "cyl")
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` works - lighthouse multiple",
     fig = plot(contrasts, means)
   )
 
-  set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` works - lighthouse multiple, with data",
     fig = plot(contrasts, means, show_data = TRUE)
   )
@@ -50,13 +56,13 @@ test_that("lighthouse for proportions render correctly", {
   contrasts <- modelbased::estimate_contrasts(model, contrast = "am")
 
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` proportions",
     fig = plot(contrasts, means)
   )
 
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` proportions, with data",
     fig = plot(contrasts, means, show_data = TRUE)
   )
@@ -85,22 +91,22 @@ test_that("lighthouse plots match the labels of emmeans contrasts", {
   }
 
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` emmeans labels-1",
     fig = plot_lighthouse(c("four", "six", "eight"), TRUE)
   )
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` emmeans labels-2",
     fig = plot_lighthouse(c("four", "six", "eight"), FALSE)
   )
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` emmeans labels-3",
     fig = plot_lighthouse(c("4", "6", "8"), TRUE)
   )
   set.seed(123)
-  vdiffr::expect_doppelganger(
+  expect_doppelganger_with_seed(
     title = "`plot.estimate_contrasts()` emmeans labels-4",
     fig = plot_lighthouse(c("4", "6", "8"), FALSE)
   )
