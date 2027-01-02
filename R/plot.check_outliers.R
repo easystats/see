@@ -13,6 +13,15 @@
 #'   data point.
 #' - `"count"` for a "histogram"-style plot of outlier, where bins represent
 #'   the outliers' distance values.
+#' - `"violin"` for univariate methods (`"zscore"`, `"zscore_robust"`,
+#'   `"iqr"`, `"ci"`, `"eti"`, `"hdi"`, `"bci"`). Draws a half violin and the
+#'   observations as dots for each variable, with outliers highlighted and
+#'   labelled by their ID (if `ID` was used in `check_outliers()`) or row
+#'   number. For data grouped with `datawizard::data_group()` or
+#'   `dplyr::group_by()`, the plot shows one half violin per group. Dashed and
+#'   dotted lines show the lower and upper bounds of each method on the scale of
+#'   the data, computed per variable and group. The legend names each method
+#'   and its threshold.
 #'
 #' `type = "dots"` is only used for outlier plots of fitted models; for
 #' outlier plots of raw data values, `type` should be one of the other options.
@@ -63,6 +72,9 @@
 #' plot(check_outliers(mt2$mpg, method = "zscore"), type = "bars")
 #' @examplesIf require("ggrepel")
 #' plot(check_outliers(mt2[-3], method = "mahalanobis", ID = "ID"))
+#' @examplesIf require("ggrepel")
+#' violin_data <- mt2[c("mpg", "disp", "ID")]
+#' plot(check_outliers(violin_data, method = "zscore_robust", ID = "ID"), type = "violin")
 #' @export
 plot.see_check_outliers <- function(
   x,
@@ -113,10 +125,26 @@ plot.see_check_outliers <- function(
   # }
 
   # validate arguments
-  type <- insight::validate_argument(type, c("dots", "scree", "count", "bars"))
+  type <- insight::validate_argument(
+    type,
+    c("dots", "scree", "count", "bars", "violin")
+  )
   influential_obs <- attributes(x)$influential_obs
 
-  if (length(outlier_methods) > 1 || type == "bars") {
+  if (type == "violin") {
+    p <- .plot_outliers_violin(
+      x,
+      methods = outlier_methods,
+      size_text = size_text,
+      size_axis_title = size_axis_title,
+      size_title = size_title,
+      base_size = base_size,
+      alpha_dot = alpha_dot,
+      show_labels = show_labels,
+      theme = theme,
+      colors = colors
+    )
+  } else if (length(outlier_methods) > 1 || type == "bars") {
     p <- .plot_outliers_multimethod(x, rescale_distance = rescale_distance)
   } else if (type == "dots" && !is.null(influential_obs)) {
     p <- .plot_diag_outliers_dots(

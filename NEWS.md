@@ -1,5 +1,15 @@
 # see (devel)
 
+## Changes
+
+- `plot()` for `check_outliers()` gets `type = "violin"` for univariate methods
+  (`zscore`, `zscore_robust`, `iqr`, `ci`, `eti`, `hdi`, `bci`). It shows a half
+  violin and the observations as dots for each variable, highlights outliers
+  and labels them with their ID or row number. For grouped data frames, it
+  shows one half violin per group. Lines show the lower and upper bounds that
+  `check_outliers()` uses to flag values, per variable and group, with a legend
+  that names each method and its threshold (#262).
+
 ## Bug fixes
 
 - `check_model()` drew the wrong Q-Q plot type for `zeroinfl()` and `hurdle()`
