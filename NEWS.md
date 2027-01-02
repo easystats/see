@@ -2,6 +2,9 @@
 
 ## Bug fixes
 
+- `plot()` for `model_parameters()` labels negative axis values with a
+  typographic minus sign (U+2212) instead of a hyphen (#191).
+
 - `check_model()` drew the wrong Q-Q plot type for `zeroinfl()` and `hurdle()`
   models, and for GLMs such as Gamma and inverse Gaussian models with
   `residual_type = "normal"`. The type is now right with performance 0.20.0.56
